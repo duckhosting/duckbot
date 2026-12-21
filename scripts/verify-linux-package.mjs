@@ -397,7 +397,7 @@ const fields = execFileSync(
 for (const expected of [
   "Package: duskbot",
   "Architecture: amd64",
-  "Maintainer: DuckBot <hello@dusk.bot>",
+  "Maintainer: DuckHost <support@duckhost.top>",
   "Section: utils",
   "Priority: optional",
 ]) {
