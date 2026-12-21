@@ -1,0 +1,67 @@
+# Sideload Android APK, built on a Linux runner and uploaded as a workflow
+# artifact. The APK is signed with a throwaway key (fine for sideloading and
+# testing; a Play upload or an in-place update needs the release key).
+#   gh workflow run android-apk.yml -R duckhosting/duckbot --ref main
+name: Package Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit/tag/branch to build (defaults to the branch this is run from)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Sideload APK (arm64-v8a + armeabi-v7a)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            apps/mobile/android/**/*.gradle*
+            apps/mobile/android/gradle/wrapper/gradle-wrapper.properties
+      - run: pnpm install --frozen-lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Build the APK
+        run: |
+          set -euo pipefail
+          export DUSK_ANDROID_KEYSTORE="$RUNNER_TEMP/package.keystore"
+          export DUSK_ANDROID_KEYSTORE_PASSWORD="package-$GITHUB_RUN_ID" DUSK_ANDROID_KEY_PASSWORD="package-$GITHUB_RUN_ID" DUSK_ANDROID_KEY_ALIAS=package
+          keytool -genkeypair -keystore "$DUSK_ANDROID_KEYSTORE" -alias package -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$DUSK_ANDROID_KEYSTORE_PASSWORD" -keypass "$DUSK_ANDROID_KEY_PASSWORD" -dname "CN=DuckHost DuckBot" > /dev/null
+          export DUSK_ANDROID_GOOGLE_SERVICES="$RUNNER_TEMP/google-services.json"
+          cat > "$DUSK_ANDROID_GOOGLE_SERVICES" <<'JSON'
+          {"project_info":{"project_number":"000000000000","project_id":"duckbot-apk","storage_bucket":"duckbot-apk.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name": "com.duckhosting.duckbot"}},
+           "oauth_client":[],"api_key":[{"current_key":"package-check"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],
+           "configuration_version":"1"}
+          JSON
+          DUSK_ANDROID_VERSION_NAME="$(node -p "require('./package.json').version")" \
+          DUSK_ANDROID_VERSION_CODE="${GITHUB_RUN_NUMBER:-1}" \
+          DUSK_ANDROID_APK_OUT="$RUNNER_TEMP/apk" apps/mobile/scripts/build-android-apk.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: duckbot-apk
+          path: ${{ runner.temp }}/apk/DuckBot-*.apk
+          if-no-files-found: error
+          retention-days: 14
