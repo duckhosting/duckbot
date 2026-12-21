@@ -203,7 +203,7 @@ function readApps(given: string[] | undefined, state: string): CaptureApp[] {
     return { state: named ? named[1]! : state, root: resolve(named ? named[2]! : value) };
   });
   for (const app of apps) {
-    if (!existsSync(join(app.root, "scripts/control-dusk.ts"))) throw new UsageError(`--app ${app.root} is not a dusk bot checkout`);
+    if (!existsSync(join(app.root, "scripts/control-dusk.ts"))) throw new UsageError(`--app ${app.root} is not a DuckBot checkout`);
   }
   if (new Set(apps.map((app) => app.state)).size !== apps.length) throw new UsageError("give each --app its own state, as before=DIR and after=DIR");
   return apps;

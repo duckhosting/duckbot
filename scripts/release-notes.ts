@@ -28,7 +28,7 @@ export interface Commit { sha: string; subject: string; files: string[] }
 export const AREA_ORDER: readonly Area[] = ["all", "desktop", "phone", "server", "cli"];
 export const AREA_LABEL: Record<Area, string> = { all: "Everywhere", desktop: "Desktop app", phone: "Phone app", server: "Server and bots", cli: "CLI" };
 
-// commits that change how dusk bot is built or tested, not what a person sees
+// commits that change how DuckBot is built or tested, not what a person sees
 const INTERNAL_SCOPE = /^(release|ci|ci scope|test|tests|e2e|user-sim|locale lines|locale(?:s)|lint|ratchet|agents catalog|wake hold test|brand screen studio|store launch|asc helper|docs|site|chore|build|deps|typecheck|bench|eval|stress)\b/i;
 const INTERNAL_PATH = /^(\.github\/|scripts\/|docs\/|apps\/site\/|tests?\/|e2e\/|benchmarks?\/)|\.test\.|\.node-test\.|\.e2e\./;
 
@@ -119,7 +119,7 @@ export function releaseBody(o: { entry: Entry; drafts: readonly Item[]; g: Gathe
   const rows = stable.map(a => `| ${a.label}${a.kind === "android" && o.apk ? ` (${o.apk.version})` : ""} | [${a.name}](${dl(a.name)}) |`);
   const stats = [`${g.commits.length} changes`, g.prs.length ? `${g.prs.length} pull requests` : "", g.issues.length ? `${g.issues.length} issues closed` : ""].filter(Boolean).join(" · ");
   return [
-    `**dusk bot ${v}**${entry.title ? `: ${entry.title}` : ""} · ${stats}`,
+    `**DuckBot ${v}**${entry.title ? `: ${entry.title}` : ""} · ${stats}`,
     "",
     "## What's new",
     "",
@@ -136,7 +136,7 @@ export function releaseBody(o: { entry: Entry; drafts: readonly Item[]; g: Gathe
     "## Updating",
     "",
     "- **Mac, Windows and Linux apps** update themselves; Settings > Updates checks now.",
-    "- **Android**: install the new DuskBot.apk over the old one; your pairing stays. **iPhone**: the App Store.",
+    "- **Android**: install the new DuckBot.apk over the old one; your pairing stays. **iPhone**: the App Store.",
     "- **Server installed with the app's one line** (systemd): it updates itself within about 15 minutes, once no bot is working. `duskbot update` shows what's new and starts it now.",
     `- **Server or CLI installed with npm**: \`duskbot update\`, or \`npm install -g ${dl(`duskbot-${v}.tgz`)}\`.`,
     "- **Docker**: `docker compose pull dusk && docker compose up -d`.",
@@ -224,7 +224,7 @@ async function main() {
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, `${version}.md`), body);
   writeFileSync(join(out, `${version}.json`), `${JSON.stringify(entry, null, 2)}\n`);
-  console.log(`dusk bot ${version} since ${since}: ${commits.length} commits, ${github.prs.length} PRs, ${github.issues.length} issues closed`);
+  console.log(`DuckBot ${version} since ${since}: ${commits.length} commits, ${github.prs.length} PRs, ${github.issues.length} issues closed`);
   console.log(`  ${entry.items.length} curated lines, ${drafts.length} draft lines (Also in this release)`);
   console.log(`  ${join(out, `${version}.md`)}\n  ${join(out, `${version}.json`)}`);
   if (values.apply) {

@@ -226,7 +226,7 @@ describe("file refs on a Windows server, by the path rules alone", () => {
   it("refuses hidden files and the secrets folder whatever their case", () => {
     for (const target of [
       "C:\\Users\\sid\\work\\.env", "C:\\Users\\sid\\work\\.ENV", "C:\\Users\\sid\\work\\notes\\.Config\\gcloud\\creds.json",
-      "C:\\Users\\sid\\work\\.duskbot-secrets\\key.txt", "C:\\Users\\sid\\work\\notes\\.DuskBot-Secrets\\key.txt",
+      "C:\\Users\\sid\\work\\.duskbot-secrets\\key.txt", "C:\\Users\\sid\\work\\notes\\.DuckBot-Secrets\\key.txt",
     ]) expect(hiddenOrSecret(ROOT, target, "win32"), target).toBe(true);
     expect(hiddenOrSecret(ROOT, "C:\\Users\\sid\\work\\notes\\quote.txt", "win32")).toBe(false);
   });

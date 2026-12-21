@@ -1,12 +1,12 @@
 // an AppImage is one file with no installer, so nothing puts it in the app menu: on its launches the app keeps a
 // per-user desktop entry and icon in step with where the AppImage is now (freedesktop Desktop Entry Specification 1.5,
-// XDG_DATA_HOME). a .deb install already has /usr/share/applications/bot.dusk.app.desktop, which a per-user file of
+// XDG_DATA_HOME). a .deb install already has /usr/share/applications/com.duckhosting.duckbot.desktop, which a per-user file of
 // the same name would hide, so none is written then. Settings can take it out, and a removed entry stays removed.
 import fs from "node:fs";
 import path from "node:path";
 
-export const ENTRY_NAME = "bot.dusk.app.desktop";
-export const DEB_ENTRY = "/usr/share/applications/bot.dusk.app.desktop";
+export const ENTRY_NAME = "com.duckhosting.duckbot.desktop";
+export const DEB_ENTRY = "/usr/share/applications/com.duckhosting.duckbot.desktop";
 const MARK = "X-Dusk-AppImage=true";
 // oxlint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u001f\u007f]/;
@@ -14,7 +14,7 @@ const CONTROL = /[\u0000-\u001f\u007f]/;
 export function menuEntryPaths({ home, env = {} }) {
   // XDG paths on a Linux desktop: always POSIX, whichever host computes them
   const data = env.XDG_DATA_HOME && path.posix.isAbsolute(env.XDG_DATA_HOME) ? env.XDG_DATA_HOME : path.posix.join(home, ".local", "share");
-  return { entry: path.posix.join(data, "applications", ENTRY_NAME), icon: path.posix.join(data, "icons", "hicolor", "scalable", "apps", "bot.dusk.app.svg") };
+  return { entry: path.posix.join(data, "applications", ENTRY_NAME), icon: path.posix.join(data, "icons", "hicolor", "scalable", "apps", "com.duckhosting.duckbot.svg") };
 }
 
 /**
@@ -30,8 +30,8 @@ export function execArg(value) {
 export function menuEntryText({ appImage, icon }) {
   const exec = execArg(appImage);
   if (!exec || CONTROL.test(icon)) return null;
-  return ["[Desktop Entry]", "Type=Application", "Name=dusk bot", "Comment=Your own team of AI bots, in a chat app", `Exec=${exec} %U`,
-    `Icon=${icon}`, "Terminal=false", "Categories=Utility;", "Keywords=AI;Agents;Chat;Productivity;", "StartupWMClass=bot.dusk.app",
+  return ["[Desktop Entry]", "Type=Application", "Name=DuckBot", "Comment=Your own team of AI bots, in a chat app", `Exec=${exec} %U`,
+    `Icon=${icon}`, "Terminal=false", "Categories=Utility;", "Keywords=AI;Agents;Chat;Productivity;", "StartupWMClass=com.duckhosting.duckbot",
     "MimeType=x-scheme-handler/duskbot;x-scheme-handler/openmausbot;", MARK, ""].join("\n");
 }
 

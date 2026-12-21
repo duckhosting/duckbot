@@ -23,7 +23,7 @@ const REASON: Record<string, string> = {
   signup_closed: "there's no account for this email, and new accounts aren't open yet.",
   device_limit: "this account is signed in on too many devices. sign out somewhere else and try again.",
   rate_limited: "too many tries. wait a minute, then try again.",
-  offline: "can't reach dusk bot. check your connection and try again.",
+  offline: "can't reach DuckBot. check your connection and try again.",
 };
 
 const OAUTH: IdentityProvider[] = ["google", "apple"];
@@ -39,7 +39,7 @@ const OAUTH_ERROR: Record<string, string> = {
   oauth_expired: "that sign-in took too long. start again.",
   provider_unavailable: "that sign-in option isn't available right now. use your email instead.",
   signup_closed: "new accounts aren't open yet.",
-  identity_taken: "that account is already linked to another dusk bot account. sign in with it instead.",
+  identity_taken: "that account is already linked to another DuckBot account. sign in with it instead.",
 };
 
 type Mode = "signin" | "signup";

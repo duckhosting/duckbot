@@ -21,12 +21,12 @@ export type Read = { ok: true; artifact: ArtifactMeta; version: number; content:
 export type Exported = { ok: true; artifact: ArtifactMeta | null; bytes: Buffer; extension: "md" | "html" | "docx" };
 export type Listed = { ok: true; artifacts: ArtifactMeta[]; cursor: string | null };
 
-export const SIGN_IN_MESSAGE = "Making an artifact needs a dusk bot account. Sign in to dusk bot in the app's Settings, then ask again.";
+export const SIGN_IN_MESSAGE = "Making an artifact needs a DuckBot account. Sign in to DuckBot in the app's Settings, then ask again.";
 const UNAVAILABLE = "Artifacts aren't available right now. Try again in a few minutes.";
 const NOT_TURNED_ON = "Artifacts aren't turned on for this account yet. There is no setting the person can change for it, so don't send them to Settings: use create_document instead.";
-export const NOT_LINKED_MESSAGE = "Nothing was saved: artifacts live on the person's dusk bot account, and this server isn't linked to it yet. Tell them to open this server once in the dusk bot app on their computer while signed in, which links it by itself, then ask again. Don't tell them artifacts can't be saved here.";
-const LINK_ENDED = "Nothing was saved: this server's link to the person's dusk bot account stopped working. Tell them to open this server once in the dusk bot app on their computer while signed in, which links it again by itself, then ask again.";
-const ENDED = "Your dusk bot sign-in has ended. Sign in to dusk bot again in the app's Settings, then ask again.";
+export const NOT_LINKED_MESSAGE = "Nothing was saved: artifacts live on the person's DuckBot account, and this server isn't linked to it yet. Tell them to open this server once in the DuckBot app on their computer while signed in, which links it by itself, then ask again. Don't tell them artifacts can't be saved here.";
+const LINK_ENDED = "Nothing was saved: this server's link to the person's DuckBot account stopped working. Tell them to open this server once in the DuckBot app on their computer while signed in, which links it again by itself, then ask again.";
+const ENDED = "Your DuckBot sign-in has ended. Sign in to DuckBot again in the app's Settings, then ask again.";
 // FRESH_GAP_MS: a Cloud home mints for Try again at most this often
 const TOKEN_TIMEOUT_MS = 15_000, CALL_TIMEOUT_MS = 60_000, EXPIRY_MARGIN_MS = 60_000, FRESH_GAP_MS = 10_000;
 

@@ -323,7 +323,7 @@ public class GlassChromePlugin: CAPPlugin, CAPBridgedPlugin {
 }
 
 /// Each keyboard step with the native clock in the device log, when the app's defaults have DuskKeyboardTrace
-/// (`xcrun simctl spawn booted defaults write bot.dusk.mobile DuskKeyboardTrace -bool YES`).
+/// (`xcrun simctl spawn booted defaults write com.duckhosting.duckbot DuskKeyboardTrace -bool YES`).
 enum KeyboardTrace {
     static let on = UserDefaults.standard.bool(forKey: "DuskKeyboardTrace")
 

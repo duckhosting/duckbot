@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// The share sheet's dusk bot: pick a bot (none to pick with one bot or none known), then the app opens on its chat with
+/// The share sheet's DuckBot: pick a bot (none to pick with one bot or none known), then the app opens on its chat with
 /// what was shared in the composer. The extension only hands the content over; the app does the sending.
 final class ShareViewController: UIViewController {
     private var handed = false

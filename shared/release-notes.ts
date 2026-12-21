@@ -4,7 +4,7 @@
 export const CHANGELOG_URL = "https://dusk.bot/releases/changelog.json";
 export const LATEST_URL = "https://dusk.bot/releases/latest.json";
 /** always the newest APK: every release carries it forward */
-export const LATEST_APK_URL = "https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot.apk";
+export const LATEST_APK_URL = "https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot.apk";
 
 export type ReleaseArea = "desktop" | "phone" | "server" | "cli" | "all";
 /** which heading a change sits under in the apps' What's new; a release with none set is one plain list */
@@ -91,7 +91,7 @@ export function parseLatestFeed(body: unknown): LatestFeed {
   const version = typeof raw?.version === "string" && VERSION.test(raw.version) ? raw.version : null;
   const android = raw?.android;
   const androidVersion = typeof android?.version === "string" && VERSION.test(android.version) ? android.version : null;
-  const url = typeof android?.url === "string" && /^https:\/\/(github\.com\/DuskBotAI\/|dusk\.bot\/)/.test(android.url) ? android.url : LATEST_APK_URL;
+  const url = typeof android?.url === "string" && /^https:\/\/(github\.com\/duckhosting\/|dusk\.bot\/)/.test(android.url) ? android.url : LATEST_APK_URL;
   return { version, android: androidVersion ? { version: androidVersion, code: count(android?.code) ?? null, url } : null };
 }
 

@@ -312,7 +312,7 @@ export type PartState =
 /** Tries after a failure: soon, then less often; offline it keeps trying every ten minutes. */
 export const PART_RETRY_MS = [5_000, 30_000, 120_000, 600_000];
 
-const DOWNLOADS_PART = /^https:\/\/github\.com\/DuskBotAI\/duskbot-releases\/releases\/download\/v(\d+\.\d+\.\d+)\/(DuskBot-\1-[A-Za-z0-9_.-]+\.zip)$/;
+const DOWNLOADS_PART = /^https:\/\/github\.com\/duckhosting\/duckbot\/releases\/releases\/download\/v(\d+\.\d+\.\d+)\/(DuckBot-\1-[A-Za-z0-9_.-]+\.zip)$/;
 /** where a part can come from, tried in turn after each failure: its pinned url, then dusk.bot's copy of a downloads-repo
  * part (scripts/mirror-release.sh puts it there). either is checked against the same pinned size and SHA-256 */
 export function partSources(url: string): string[] {
@@ -372,7 +372,7 @@ export function createPartsDownloader(options: {
     try {
       options.log?.(`app parts: getting ${part.name} ${part.id} (${Math.round(part.bytes / 1024 / 1024)} MB, digest pinned)`);
       const sources = partSources(part.url);
-      const lock = await partLock(options.root, part, { signal: controller.signal, onWait: () => options.log?.(`app parts: another dusk bot process is getting ${part.name}; waiting for it`) });
+      const lock = await partLock(options.root, part, { signal: controller.signal, onWait: () => options.log?.(`app parts: another DuckBot process is getting ${part.name}; waiting for it`) });
       let directory = partDirectory(options.root, part);
       if (lock.kind === "mine") {
         try {

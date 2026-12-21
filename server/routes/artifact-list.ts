@@ -15,7 +15,7 @@ export function createArtifactListRoutes({ client, serverLink = null }: { client
   return async ({ req, res, url, path, method, auth, json, readBody }) => {
     if (path === ARTIFACT_LINK_PATH) {
       if (!ownerOrAdmin(auth)) return json(res, 403, { error: "Only the owner of this server can link it." });
-      if (!serverLink) return json(res, 404, { error: "This server signs in to dusk bot another way." });
+      if (!serverLink) return json(res, 404, { error: "This server signs in to DuckBot another way." });
       if (method === "GET") return json(res, 200, serverLink.status());
       if (method !== "PUT") return json(res, 405, { error: "method not allowed" });
       const body = await readBody(req, 4096).catch(() => null) as { origin?: unknown; grant?: unknown; account?: unknown } | null;

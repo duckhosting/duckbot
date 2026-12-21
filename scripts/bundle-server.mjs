@@ -98,7 +98,7 @@ await build({
   banner: NODE_REQUIRE,
   // every entry reads the old env names first, whichever process starts it
   inject: [join(root, "electron", "legacy-names.mjs")],
-  // dusk bot's own OAuth clients (shared/native-connectors.json), from the release environment
+  // DuckBot's own OAuth clients (shared/native-connectors.json), from the release environment
   define: { DUSK_BUILD_DEVICE_CLIENTS: JSON.stringify(JSON.stringify(nativeClients())) },
 });
 

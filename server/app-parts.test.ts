@@ -222,8 +222,8 @@ describe("createPartsDownloader", () => {
   it("GitHub failing for a downloads-repo part takes dusk.bot's copy on the next try, resuming the kept bytes", async () => {
     const root = temp();
     const zip = bundleZip();
-    const github = "https://github.com/DuskBotAI/duskbot-releases/releases/download/v0.2.20/DuskBot-0.2.20-browser-darwin-arm64.zip";
-    const mirror = "https://dusk.bot/releases/0.2.20/DuskBot-0.2.20-browser-darwin-arm64.zip";
+    const github = "https://github.com/duckhosting/duckbot/releases/download/v0.2.20/DuckBot-0.2.20-browser-darwin-arm64.zip";
+    const mirror = "https://dusk.bot/releases/0.2.20/DuckBot-0.2.20-browser-darwin-arm64.zip";
     expect(partSources(github)).toEqual([github, mirror]);
     expect(partSources("https://example.test/part.zip")).toEqual(["https://example.test/part.zip"]);
     const cut = Math.floor(zip.length / 2);

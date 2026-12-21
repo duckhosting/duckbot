@@ -23,10 +23,10 @@ import { failReason, UpdateError } from "./app-update-download.mjs";
 
 export const DESKTOP_MANIFEST_URL = "https://dusk.bot/releases/latest.json";
 export const sumsUrl = (version) => `https://dusk.bot/releases/${version}/SHA256SUMS`;
-export const zipUrl = (version, name) => `https://github.com/DuskBotAI/duskbot-releases/releases/download/v${version}/${name}`;
+export const zipUrl = (version, name) => `https://github.com/duckhosting/duckbot/releases/download/v${version}/${name}`;
 /** where a signed latest.json can come from: dusk.bot, and the downloads repo's latest release
  * (scripts/publish-downloads.sh uploads the same signed file there). the newer one a pinned key signed is used */
-export const MANIFEST_SOURCES = Object.freeze([DESKTOP_MANIFEST_URL, "https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/latest.json"]);
+export const MANIFEST_SOURCES = Object.freeze([DESKTOP_MANIFEST_URL, "https://github.com/duckhosting/duckbot/releases/latest/download/latest.json"]);
 /** where a release's SHA256SUMS can come from; either copy must hash to the signed manifest's sha256 */
 export const sumsSources = (version) => [sumsUrl(version), zipUrl(version, "SHA256SUMS")];
 /** a lookup tries every source once per round, waiting this long before each next round */
@@ -141,9 +141,9 @@ export function newer(a, b) {
 }
 
 /** this arch's zip in a SHA256SUMS text: `{ name, sha256 }`, or null */
-export const zipIn = (sums, version, arch) => assetIn(sums, `DuskBot-${version}-${arch}.zip`);
+export const zipIn = (sums, version, arch) => assetIn(sums, `DuckBot-${version}-${arch}.zip`);
 /** the windows installer in a SHA256SUMS text: `{ name, sha256 }`, or null */
-export const setupIn = (sums, version) => assetIn(sums, `DuskBot-${version}-setup.exe`);
+export const setupIn = (sums, version) => assetIn(sums, `DuckBot-${version}-setup.exe`);
 
 /** `name` in a SHA256SUMS text: `{ name, sha256 }`, or null */
 export function assetIn(sums, name) {
@@ -202,7 +202,7 @@ export function squirrelBytes(root, bundleId, since, fs = { readdirSync, statSyn
 
 /** the CFBundleIdentifier of the app at `bundle`, which names Squirrel.Mac's folders */
 export function macBundleId(bundle, read = (file) => readFileSync(file, "utf8")) {
-  try { return /<key>CFBundleIdentifier<\/key>\s*<string>([^<]+)<\/string>/.exec(read(join(bundle, "Contents", "Info.plist")))?.[1] ?? "bot.dusk.app"; } catch { return "bot.dusk.app"; }
+  try { return /<key>CFBundleIdentifier<\/key>\s*<string>([^<]+)<\/string>/.exec(read(join(bundle, "Contents", "Info.plist")))?.[1] ?? "com.duckhosting.duckbot"; } catch { return "com.duckhosting.duckbot"; }
 }
 
 /** an install that went nowhere for its whole timeout; each says where, and all of them are tried again quietly */
@@ -330,16 +330,16 @@ const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** where a release's windows installer can come from: dusk.bot's copy, then the downloads repo's stable name (the same
  * bytes, checked against the same sha256) */
-export const setupSources = (version, name) => [mirrorUrl(version, name), zipUrl(version, "DuskBot-setup.exe")];
+export const setupSources = (version, name) => [mirrorUrl(version, name), zipUrl(version, "DuckBot-setup.exe")];
 
 // the downloads repo keeps the installers under the stable names dusk.bot/download links to
-const STABLE = { "setup.exe": "DuskBot-setup.exe", "x86_64.AppImage": "DuskBot.AppImage", "amd64.deb": "DuskBot-amd64.deb" };
+const STABLE = { "setup.exe": "DuckBot-setup.exe", "x86_64.AppImage": "DuckBot.AppImage", "amd64.deb": "DuckBot-amd64.deb" };
 
 /** the installer someone on `platform` runs by hand, named as SHA256SUMS names it, or null */
 export function installerIn(sums, version, platform, { appImage = false } = {}) {
   const end = platform === "win32" ? "setup.exe" : platform === "linux" ? (appImage ? "x86_64.AppImage" : "amd64.deb") : null;
   if (!end) return null;
-  const name = `DuskBot-${version}-${end}`;
+  const name = `DuckBot-${version}-${end}`;
   return String(sums).split("\n").some((line) => /^[0-9a-f]{64} {2}/.test(line.trim()) && line.trim().slice(66) === name) ? name : null;
 }
 
@@ -350,7 +350,7 @@ export async function installerUrl(version, name, fetchImpl = fetch) {
     const answer = await fetchImpl(mirrorUrl(version, name), { method: "HEAD", signal: AbortSignal.timeout(15_000) });
     if (answer.ok) return mirrorUrl(version, name);
   } catch { /* the downloads repo then */ }
-  const stable = STABLE[name.slice(`DuskBot-${version}-`.length)];
+  const stable = STABLE[name.slice(`DuckBot-${version}-`.length)];
   return stable ? zipUrl(version, stable) : DOWNLOAD_PAGE;
 }
 

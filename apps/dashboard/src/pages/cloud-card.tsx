@@ -136,7 +136,7 @@ export function MoveGuide({ cloud, rows, cloudBots }: { cloud: CloudDesktop; row
   if (hidden || !left.length || cloudBots === null) return null;
   const hide = () => { try { localStorage.setItem(HIDE, cloud.id); } catch {} setHidden(true); };
   const steps = [
-    { title: "open dusk bot on your mac", body: "the one signed in to this account. it asks if you want to move your bots." },
+    { title: "open DuckBot on your mac", body: "the one signed in to this account. it asks if you want to move your bots." },
     { title: "pick move my bots", body: "chats, memory and routines go over. your mac keeps its copy until dusk cloud has checked it all arrived." },
     { title: "that's it", body: `they keep working on ${cloud.name}, even with your mac shut.` },
   ];
@@ -161,7 +161,7 @@ export function MoveGuide({ cloud, rows, cloudBots }: { cloud: CloudDesktop; row
         ))}
       </ol>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Button variant="primary" onClick={() => openApp(appLink.cloud)}><Laptop size={16} strokeWidth={1.5} aria-hidden />open dusk bot on my mac</Button>
+        <Button variant="primary" onClick={() => openApp(appLink.cloud)}><Laptop size={16} strokeWidth={1.5} aria-hidden />open DuckBot on my mac</Button>
       </div>
     </Card>
   );

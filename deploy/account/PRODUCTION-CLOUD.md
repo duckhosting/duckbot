@@ -157,10 +157,10 @@ push registrations, or in the phone's Settings, Notifications diagnostics):
 
 ```sh
 curl -s https://link.dusk.bot/v1/push -H 'content-type: application/json' -d '{"service":"apns","environment":"production","token":"<DEVICE_TOKEN>",
-  "message":{"id":"push-test-1","kind":"message","botId":"push-test","threadId":"push-test","botName":"dusk bot"}}'
+  "message":{"id":"push-test-1","kind":"message","botId":"push-test","threadId":"push-test","botName":"DuckBot"}}'
 ```
 
-`{"outcome":"sent"}` means APNs took it; the phone shows "dusk bot: New message".
+`{"outcome":"sent"}` means APNs took it; the phone shows "DuckBot: New message".
 
 ## 7. FCM on the link service
 
@@ -192,5 +192,5 @@ registrations):
 
 ```sh
 curl -s https://link.dusk.bot/v1/push -H 'content-type: application/json' -d '{"service":"fcm","token":"<FCM_TOKEN>",
-  "message":{"id":"push-test-1","kind":"message","botId":"push-test","threadId":"push-test","botName":"dusk bot"}}'
+  "message":{"id":"push-test-1","kind":"message","botId":"push-test","threadId":"push-test","botName":"DuckBot"}}'
 ```

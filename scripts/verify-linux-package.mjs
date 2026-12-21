@@ -397,7 +397,7 @@ const fields = execFileSync(
 for (const expected of [
   "Package: duskbot",
   "Architecture: amd64",
-  "Maintainer: dusk bot <hello@dusk.bot>",
+  "Maintainer: DuckBot <hello@dusk.bot>",
   "Section: utils",
   "Priority: optional",
 ]) {
@@ -432,7 +432,7 @@ try {
     "usr",
     "share",
     "applications",
-    "bot.dusk.app.desktop",
+    "com.duckhosting.duckbot.desktop",
   );
   const scalableIcon = path.join(
     extracted,
@@ -448,10 +448,10 @@ try {
   requireFile(scalableIcon);
   const desktop = readFileSync(desktopFile, "utf8");
   for (const expected of [
-    "Name=dusk bot",
+    "Name=DuckBot",
     "Exec=/opt/dusk-bot/duskbot %U",
     "Icon=duskbot",
-    "StartupWMClass=bot.dusk.app",
+    "StartupWMClass=com.duckhosting.duckbot",
     "Categories=Utility;",
   ]) {
     if (!desktop.includes(expected)) fail(`desktop entry is missing ${JSON.stringify(expected)}`);

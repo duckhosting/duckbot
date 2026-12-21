@@ -62,7 +62,7 @@ describe("a bot's private secret files", () => {
 
 describe("the secret folder's name", () => {
   it("matches whatever the case on a filesystem that ignores case, and only exactly on one that does not", () => {
-    for (const path of [`workspaces/atlas/${SECRET_FOLDER}/t/c`, "workspaces/atlas/.DUSKBOT-SECRETS/t/c", ".DuskBot-Secrets/card"]) {
+    for (const path of [`workspaces/atlas/${SECRET_FOLDER}/t/c`, "workspaces/atlas/.DUSKBOT-SECRETS/t/c", ".DuckBot-Secrets/card"]) {
       expect(inSecretFolder(path, "darwin"), path).toBe(true);
       expect(inSecretFolder(path, "win32"), path).toBe(true);
     }

@@ -6,21 +6,20 @@ import { locales } from "./index";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 
-/** The two lines that send the person to System Settings, which lists the app by its bundle name, "Dusk Bot". */
-const SETTINGS_NAME = new Set(["composer.dictation.micFailed", "computer.problem.localMac"]);
-
 /** Words people read outside the locale packs: the OS prompt, the site's titles and the Linux installer's lines. */
 const SHOWN = [
   "src/lib/user-presence.ts", "apps/site/public/app/index.html", "apps/site/public/dev/index.html",
   "apps/site/public/landing/pages.js", "apps/site/public/landing/waitlist.js", "build/linux-after-install.sh", "build/linux-after-remove.sh",
 ];
-// a path or the bundle itself (Dusk Bot.app, Logs/Dusk Bot), and comments, keep the bundle's name
-const NOT_SHOWN = /^\s*(?:#|\/\/|\/?\*)|Dusk Bot\.app|\/Dusk Bot\b/;
+// comments and paths keep working names; only strings people read are checked here
+const NOT_SHOWN = /^\s*(?:#|\/\/|\/?\*)/;
+// the `duskbot` CLI command and module names stay as they are; this guard looks for the old display name only
+const OLD_NAME = /\bdusk\s+bot\b|\bDuskBot\b/i;
 
-describe("the name is dusk bot, lowercase", () => {
-  it("in every locale, except where it names the app as System Settings lists it", () => {
+describe("the app name is DuckBot", () => {
+  it("in every locale, always written DuckBot", () => {
     const offending = Object.entries(locales).flatMap(([code, pack]) => Object.entries(pack)
-      .filter(([key, value]) => /dusk bot/i.test(value ?? "") && /Dusk Bot|Dusk bot|dusk Bot/.test(value!) && !SETTINGS_NAME.has(key))
+      .filter(([, value]) => OLD_NAME.test((value ?? "").replace(/`[^`]*`/g, "")))
       .map(([key]) => `${code}:${key}`));
     expect(offending).toEqual([]);
   });
@@ -28,7 +27,7 @@ describe("the name is dusk bot, lowercase", () => {
   it("in the OS prompt, the site's titles and the installer's lines", () => {
     const offending = SHOWN.flatMap((file) => readFileSync(join(ROOT, file), "utf8").split("\n")
       .map((line, index) => [line, index + 1] as const)
-      .filter(([line]) => /Dusk Bot/.test(line) && !NOT_SHOWN.test(line))
+      .filter(([line]) => OLD_NAME.test(line) && !NOT_SHOWN.test(line))
       .map(([, at]) => `${file}:${at}`));
     expect(offending).toEqual([]);
   });

@@ -1,4 +1,4 @@
-// Stress eval: many realistic conversations (scenarios.ts) against real dusk bot servers started from --repo, each
+// Stress eval: many realistic conversations (scenarios.ts) against real DuckBot servers started from --repo, each
 // with its own data dir under --tmp and a port pair in 8900-8999, bots on one OpenAI-compatible engine pointed at the
 // gateway. Conversations run several at a time per server and on several servers at once, through the app's HTTP
 // routes and its live event stream. Each is scored by hard checks (files and links open, no tool or step text in chat,

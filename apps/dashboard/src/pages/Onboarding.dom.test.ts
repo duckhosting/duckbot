@@ -75,12 +75,12 @@ test("signed up here, the app step offers this computer's download as the one bi
   state.query = "step=app";
   const host = await open();
   const own = [...host.querySelectorAll("a")].find((a) => a.textContent?.includes("download for windows"))!;
-  expect(own.getAttribute("href")).toMatch(/DuskBot-setup\.exe$/);
+  expect(own.getAttribute("href")).toMatch(/DuckBot-setup\.exe$/);
   expect(host.textContent).not.toContain("protected your pc");
   await act(async () => { own.addEventListener("click", (e) => e.preventDefault()); own.click(); });
   const steps = [...host.querySelectorAll("ol li")].map((li) => li.textContent);
   expect(steps).toHaveLength(3);
-  expect(steps[0]).toContain("DuskBot-setup.exe");
+  expect(steps[0]).toContain("DuckBot-setup.exe");
   expect(steps[1]).toContain("more info, then run anyway");
   expect(steps[2]).toContain("sam@qa.dusk.test");
   await act(async () => press(host, "go to the dashboard").click());

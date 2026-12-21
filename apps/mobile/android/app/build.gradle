@@ -12,10 +12,10 @@ def uploadSigning = uploadKeystore && file(uploadKeystore).exists() &&
         releaseValue('ANDROID_UPLOAD_KEY_ALIAS') && releaseValue('ANDROID_UPLOAD_STORE_PASSWORD') && releaseValue('ANDROID_UPLOAD_KEY_PASSWORD')
 
 android {
-    namespace = "bot.dusk.mobile"
+    namespace = "com.duckhosting.duckbot"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "bot.dusk.mobile"
+        applicationId "com.duckhosting.duckbot"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // every Play upload needs a higher versionCode: DUSK_ANDROID_VERSION_CODE=2 scripts/build-android-release.sh

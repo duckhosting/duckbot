@@ -149,7 +149,7 @@ const PROXY_LITERAL_ENV = ["NODE_USE_ENV_PROXY", "NO_PROXY", "no_proxy"];
 const SHELL_ESSENTIALS = new Set(["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "TERM", "LANG", "TZ"]);
 
 const DENY_TIMEOUT_NOTE =
-  "dusk bot: nobody answered this permission request in time. Skip this action and finish what you can without it.";
+  "DuckBot: nobody answered this permission request in time. Skip this action and finish what you can without it.";
 
 const renamedMcpServers = new Set<string>();
 function noteRenamedMcpServer(name: string, mountName: string): void {
@@ -590,7 +590,7 @@ export const CodexDriver: ProviderDriver<CodexConfig> = {
         const literalEnvs = new Map<string, Record<string, string>>();
         const scopedServer = (name: string, mountName: string, server: McpServerSpec): StdioMcpSpec | null => {
           if (!canUseMcpServer(turn.toolScope, name)) return null;
-          // Every URL server goes through dusk bot's remote proxy: Codex's own client adds fields
+          // Every URL server goes through DuckBot's remote proxy: Codex's own client adds fields
           // strict servers refuse (codex-cli 0.160.1 sends elicitation.form/url; rmcp 3.2 can add
           // schemaValidation), and Codex does not speak SSE. A plan turn has no tool_search, so its URL
           // servers use the proxy's tool directory.
@@ -625,7 +625,7 @@ export const CodexDriver: ProviderDriver<CodexConfig> = {
         if (turn.integrations?.composio) mountSelected("composio", "duskbot_connectors", turn.integrations.composio);
         if (turn.integrations?.composioOwn) mountSelected(OWN_APPS_SERVER, `duskbot_${OWN_APPS_SERVER}`, turn.integrations.composioOwn);
         if (turn.integrations?.agents) {
-          // dusk bot's own coordination tools never ask: "auto" quiets only read-only tools.
+          // DuckBot's own coordination tools never ask: "auto" quiets only read-only tools.
           mountSelected("agents", "agents", turn.integrations.agents, "approve"); if (selectedMcp.has("agents")) appServerArgs.push("-c", `mcp_servers.agents.tool_timeout_sec=${AGENTS_TOOL_TIMEOUT_SECONDS}`);
         }
         if (turn.integrations?.localComputer) {
@@ -634,7 +634,7 @@ export const CodexDriver: ProviderDriver<CodexConfig> = {
         }
         if (turn.integrations?.browser) {
           // OpenAI's Responses API refuses a tool namespace named "browser" (400 "reserved namespace 'browser'", 2026-11).
-          // codex ends an mcp call after 60 s by default, while dusk bot may take up to its 120 s budget to answer one; a
+          // codex ends an mcp call after 60 s by default, while DuckBot may take up to its 120 s budget to answer one; a
           // call codex gave up on still holds the browser, so every next call waited behind it and was refused as busy
           mountSelected("browser", "duskbot_browser", turn.integrations.browser); if (selectedMcp.has("duskbot_browser")) appServerArgs.push("-c", `mcp_servers.duskbot_browser.tool_timeout_sec=${COMPUTER_TOOL_TIMEOUT_SECONDS}`);
         }
@@ -826,7 +826,7 @@ export const CodexDriver: ProviderDriver<CodexConfig> = {
         if (state.settled) return;
         state.settled = true;
         reportCodexTurn(server, config.cli, ok, stopReason);
-        for (const finish of Array.from(asks.values())) finish("deny", "dusk bot: the turn ended", "system");
+        for (const finish of Array.from(asks.values())) finish("deny", "DuckBot: the turn ended", "system");
         for (const p of rpcPending.values()) p.reject(new Error("turn settled"));
         rpcPending.clear();
         const complete = () => {

@@ -248,10 +248,10 @@ export async function release(r: Release, opt: ReleaseOptions): Promise<"done" |
     const dir = mkdtempSync(join(tmpdir(), "dusk-mac-sig-"));
     try {
       for (const arch of ["arm64", "x64"]) {
-        const zip = `DuskBot-${version}-${arch}.zip`, out = join(dir, arch);
+        const zip = `DuckBot-${version}-${arch}.zip`, out = join(dir, arch);
         r.sh("gh", ["release", "download", V, "--repo", SOURCE_REPO, "-p", zip, "-D", dir, "--clobber"]);
         r.sh("ditto", ["-x", "-k", join(dir, zip), out]);
-        const said = r.sh("sh", ["-c", 'codesign -dv --verbose=4 "$1" 2>&1', "codesign", join(out, "Dusk Bot.app")]);
+        const said = r.sh("sh", ["-c", 'codesign -dv --verbose=4 "$1" 2>&1', "codesign", join(out, "DuckBot.app")]);
         if (!macUpdateSigned(said)) throw new Error(`${zip} is not signed by Developer ID team ${MAC_TEAM_ID} (a CI build without the certificate is ad-hoc signed, and installs cannot update to it): build it with scripts/release-mac-local.sh, replace the release's Mac files, then rerun`);
         r.log(`  ${zip}: Developer ID ${MAC_TEAM_ID}`);
       }

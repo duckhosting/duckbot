@@ -2,7 +2,7 @@
   "released": true,
   "version": "0.2.42",
   "date": "2026-12-04",
-  "base": "https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/",
+  "base": "https://github.com/duckhosting/duskbot-releases/releases/latest/download/",
   "files": {
     "mac-arm64": "DuskBot.dmg",
     "mac-x64": "DuskBot-intel.dmg",

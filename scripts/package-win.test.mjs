@@ -20,17 +20,17 @@ describe("windows signing", () => {
   });
 
   it("turns on Azure Artifact Signing only when every value is set", () => {
-    expect(winSigningArgs({ ...azure, WIN_PUBLISHER_NAME: "dusk bot, Inc." })).toEqual([
+    expect(winSigningArgs({ ...azure, WIN_PUBLISHER_NAME: "DuckBot, Inc." })).toEqual([
       "-c.win.azureSignOptions.endpoint=AZURE_SIGNING_ENDPOINT-value",
       "-c.win.azureSignOptions.codeSigningAccountName=AZURE_SIGNING_ACCOUNT-value",
       "-c.win.azureSignOptions.certificateProfileName=AZURE_SIGNING_PROFILE-value",
-      "-c.win.azureSignOptions.publisherName=dusk bot, Inc.",
+      "-c.win.azureSignOptions.publisherName=DuckBot, Inc.",
     ]);
     expect(() => winSigningArgs({ ...azure, AZURE_CLIENT_SECRET: "" })).toThrow(/missing AZURE_CLIENT_SECRET/);
   });
 
   it("signs the app, installer, uninstaller and derived cua daemon, never a pinned or vendor-signed executable", () => {
-    for (const file of ["Dusk Bot.exe", "DuskBot-0.2.25-setup.exe", "__uninstaller-nsis-duskbot.exe", "C:\\r\\resources\\cua-driver-background.exe", "elevate.exe"]) {
+    for (const file of ["DuckBot.exe", "DuckBot-0.2.25-setup.exe", "__uninstaller-nsis-duskbot.exe", "C:\\r\\resources\\cua-driver-background.exe", "elevate.exe"]) {
       expect(signs(file), file).toBe(true);
     }
     const browser = browserBundleSpec("win32-x64");

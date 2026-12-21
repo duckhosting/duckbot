@@ -39,7 +39,7 @@ try {
   for (const name of ["Nova", "Quill"]) await api("POST", "/api/bots", { name }).catch(() => {});
   const desk = await mountPreview(fixture, { entry: "/scripts/testing/advanced-tab-preview.tsx", route: "/__advanced.html", title: "Advanced", logLevel: "warn" });
   closers.push(desk.close);
-  const phone = await mountPreview(fixture, { entry: "/scripts/testing/updates-ui-phone.tsx", route: "/__advanced-phone.html", title: "dusk bot", logLevel: "warn",
+  const phone = await mountPreview(fixture, { entry: "/scripts/testing/updates-ui-phone.tsx", route: "/__advanced-phone.html", title: "DuckBot", logLevel: "warn",
     viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" });
   closers.push(phone.close);
   mkdirSync(shots, { recursive: true });

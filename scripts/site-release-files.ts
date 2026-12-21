@@ -12,8 +12,8 @@ import { verifyPolicy } from "../apps/cloud-service/src/update-policy.ts";
 
 export const SOURCES = {
   site: "https://dusk.bot/releases",
-  downloads: "https://github.com/DuskBotAI/duskbot-releases/releases",
-  api: "https://api.github.com/repos/DuskBotAI/duskbot-releases/releases/tags",
+  downloads: "https://github.com/duckhosting/duckbot/releases",
+  api: "https://api.github.com/repos/duckhosting/duckbot/releases/tags",
 };
 
 interface Manifest { version: string; sha256sums: string; signature: string }

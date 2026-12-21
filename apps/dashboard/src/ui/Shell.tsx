@@ -282,9 +282,9 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 rounded-full px-2.5 py-1" aria-label="dusk bot, home">
+    <Link to="/" className="flex items-center gap-2 rounded-full px-2.5 py-1" aria-label="DuckBot, home">
       <img src={mark} alt="" width={26} height={26} className="size-[26px]" />
-      <span className="text-[17px] font-[550] tracking-[-0.02em] text-ink">dusk bot</span>
+      <span className="text-[17px] font-[550] tracking-[-0.02em] text-ink">DuckBot</span>
     </Link>
   );
 }

@@ -17,7 +17,7 @@ const android = { kind: "android", native: true, appVersion: "1.2.9", openExtern
 async function show(answers: { old: boolean; apk: boolean }) {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     if (url === "/.well-known/duskbot/environment") return Response.json({ capabilities: { api: 1, minMobile: answers.old ? 99 : 1 } });
-    if (url.startsWith("https://dusk.bot/releases/latest.json")) return Response.json({ v: 1, version: "0.2.31", ...(answers.apk ? { android: { version: "1.2.12", code: 13, url: "https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot.apk" } } : {}) });
+    if (url.startsWith("https://dusk.bot/releases/latest.json")) return Response.json({ v: 1, version: "0.2.31", ...(answers.apk ? { android: { version: "1.2.12", code: 13, url: "https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot.apk" } } : {}) });
     return new Response("no", { status: 404 });
   }));
   const host = document.createElement("div");
@@ -43,7 +43,7 @@ describe("update cards on the home list", () => {
   it("the newer-APK card is part of the list too, and closes for that version", async () => {
     const { host, root } = await show({ old: false, apk: true });
     const card = host.querySelector<HTMLElement>("[data-apk-update]");
-    expect(card?.textContent).toContain("dusk bot 1.2.12 is out.");
+    expect(card?.textContent).toContain("DuckBot 1.2.12 is out.");
     expect(card!.className).not.toMatch(/\b(fixed|absolute|sticky)\b|\bz-\d/);
     act(() => host.querySelector<HTMLButtonElement>('[aria-label="Not now"]')!.click());
     expect(host.querySelector("[data-apk-update]")).toBeNull();

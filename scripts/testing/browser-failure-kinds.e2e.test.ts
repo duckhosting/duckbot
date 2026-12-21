@@ -15,7 +15,7 @@ const executablePath = process.env.DUSK_VERIFY_BROWSER_CHROME;
 const stepsFile = process.env.DUSK_PROBE_STEPS;
 
 // each step's answer as the bot reads it: ok or not, a pattern its text must match, and at most how long it took
-const STOPPED = /^The site did not answer within 30 s, so dusk bot stopped loading it; the browser is free for your next call\.[\s\S]*The page showing now: /;
+const STOPPED = /^The site did not answer within 30 s, so DuckBot stopped loading it; the browser is free for your next call\.[\s\S]*The page showing now: /;
 const EXPECTED: Array<[string, Record<string, unknown>, boolean, RegExp, number?]> = [
   ["agent_browser_wait_ms", { ms: 300 }, true, /"waited":"timeout"/],
   ["agent_browser_open", { url: "ORIGIN/alert" }, true, /button "Confirm"/],

@@ -285,7 +285,7 @@ describe("Settings → Models → setup cards", () => {
 
     vi.stubGlobal("window", { duskDesktop: { remoteClient: { active: true } } });
     const remote = renderToStaticMarkup(createElement(EnginesSettings));
-    expect(remote).toContain("open settings → API keys on the computer running dusk bot");
+    expect(remote).toContain("open settings → API keys on the computer running DuckBot");
     expect(remote).not.toContain("data-key-row");
 
     vi.stubGlobal("window", {});

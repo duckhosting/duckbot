@@ -1,6 +1,6 @@
 # Stress eval
 
-Many realistic conversations, judged. `run.ts` starts real dusk bot servers from `--repo` (each with its own data
+Many realistic conversations, judged. `run.ts` starts real DuckBot servers from `--repo` (each with its own data
 folder under `--tmp` and a port pair in 8900-8999, never `~/.duskbot`), gives each conversation a new bot on one
 OpenAI-compatible engine pointed at the gateway (streaming, as the app runs it), and talks to it through the app's
 HTTP routes and live event stream (`/api/events`). Several conversations run at once on each server and several

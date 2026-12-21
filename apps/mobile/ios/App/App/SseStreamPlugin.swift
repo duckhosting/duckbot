@@ -139,7 +139,7 @@ public class SseStreamPlugin: CAPPlugin, CAPBridgedPlugin {
     private let queue: OperationQueue = {
         let q = OperationQueue()
         q.maxConcurrentOperationCount = 1
-        q.name = "bot.dusk.mobile.sse-stream"
+        q.name = "com.duckhosting.duckbot.sse-stream"
         return q
     }()
     private let delegate = SessionDelegate()

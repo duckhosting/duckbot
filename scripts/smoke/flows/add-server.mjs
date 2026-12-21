@@ -38,7 +38,7 @@ await runFlow(flow, async () => {
   try {
     await flow.step("launch", signedOut ? "a fresh app, no account" : "a fresh app starts at the account gate", async () => {
       await flow.launch();
-      await flow.waitText(signedOut ? /meet dusk bot|where should your bots live/i : /sign in to dusk bot/i, signedOut ? "the welcome" : "the account gate", { timeout: 120_000 });
+      await flow.waitText(signedOut ? /meet DuckBot|where should your bots live/i : /sign in to DuckBot/i, signedOut ? "the welcome" : "the account gate", { timeout: 120_000 });
     }, { critical: true });
 
     if (!signedOut) await flow.step("sign-in", "signs in with an emailed code", () => flow.signInAtGate(), { critical: true });
@@ -47,7 +47,7 @@ await runFlow(flow, async () => {
     await flow.step("install-line", "\"use your own server\" shows the one install line", async () => {
       // the first run asks for the AI (a server of one's own is then added from the rail's "+", the same sheet); builds
       // before that ask where the bots live and offer the server there
-      await flow.waitText(/meet dusk bot|pick the ai your bots think with|where should your bots live/i, "the welcome", { timeout: 60_000 });
+      await flow.waitText(/meet DuckBot|pick the ai your bots think with|where should your bots live/i, "the welcome", { timeout: 60_000 });
       await flow.click("get started", { timeout: 10_000 }).catch(() => {});
       const first = await flow.waitText(/pick the ai your bots think with|where should your bots live/i, "the first choice");
       const started = Date.now();
@@ -174,7 +174,7 @@ await runFlow(flow, async () => {
         const main = await import("/src/main.tsx").then(() => "ok", (e) => String(e?.stack ?? e).slice(0, 600)).catch(() => "n/a");
         return { main, href: location.href, ready: document.readyState, rootHtml: document.getElementById("root")?.innerHTML.length ?? null, bodyHtml: document.body?.innerHTML.slice(0, 300), scripts, loads };
       })()`).catch((error) => `error ${error.message}`);
-      if (/meet dusk bot|where should your bots live/i.test(flow.facts.serverScreen)) flow.friction("confusing", "after the move", "the server opens on the welcome from the start (\"meet dusk bot\", then \"where should your bots live?\" again), though the person already chose this server");
+      if (/meet DuckBot|where should your bots live/i.test(flow.facts.serverScreen)) flow.friction("confusing", "after the move", "the server opens on the welcome from the start (\"meet DuckBot\", then \"where should your bots live?\" again), though the person already chose this server");
       const running = await vm.exec("systemctl is-active duskbot.service", 30);
       flow.facts.serverService = running.stdout.trim();
       if (!running.stdout.startsWith("active")) throw new Error(`duskbot.service is ${running.stdout.split("\n")[0]}`);

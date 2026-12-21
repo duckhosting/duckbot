@@ -1,5 +1,5 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// How long dusk bot takes to open, on a disposable fake-engine fixture with the test bots, in headless Chrome. See
+// How long DuckBot takes to open, on a disposable fake-engine fixture with the test bots, in headless Chrome. See
 // docs/verification/speed.md ("Start time").
 //   node --experimental-strip-types scripts/bench-start.ts [--runs 5] [--rtt 300] [--only desktop,phone]
 //     [--chrome PATH] [--no-sandbox] [--ui-dist DIR] [--phone-dist DIR] [--delay-static] [--requests] [--json FILE]

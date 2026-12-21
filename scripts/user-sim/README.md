@@ -1,7 +1,7 @@
 # user-sim
 
-Simulated people get real work done with dusk bot, over several conversations and days, so changes to the bot are
-judged on facts. Each scenario gets its own headless dusk bot server from `--repo` (its own data folder under the
+Simulated people get real work done with DuckBot, over several conversations and days, so changes to the bot are
+judged on facts. Each scenario gets its own headless DuckBot server from `--repo` (its own data folder under the
 system temp folder, nothing from this Mac's real bots), the bot engine on `--model` through the gateway, and a person's
 world:
 
@@ -10,7 +10,7 @@ world:
   so every send, invite, post, comment, refund and note is ground truth. A step can make a tool fail N times.
 - **Home folder**: files the person keeps (`~/Documents/...`).
 - **Clock** (`clock.mjs`, preloaded into the server and the apps): the simulation starts on the world's weekday and
-  time in the person's time zone, and `advance` steps move days ahead in seconds. dusk bot's due timer reads the wall
+  time in the person's time zone, and `advance` steps move days ahead in seconds. DuckBot's due timer reads the wall
   clock every minute, so routines whose time passes run within a minute.
 - **The person** (`person.ts`): gpt-6.2-sol playing the persona toward each conversation's goal, typing in their style.
 

@@ -128,10 +128,10 @@ const OS_WORD = { macos: "mac", windows: "windows", linux: "linux" } as const;
  *  installer isn't code-signed yet, so that page is named before it shows */
 export function nextSteps(os: keyof typeof OS_WORD, file: string | null, email: string | null): string[] {
   const it = file ?? "the file";
-  const signIn = email ? `open dusk bot and sign in as ${email}. it picks up this account.` : "open dusk bot and sign in with this account.";
+  const signIn = email ? `open DuckBot and sign in as ${email}. it picks up this account.` : "open DuckBot and sign in with this account.";
   if (os === "windows") return [`open ${it} from your downloads.`, "if windows says it protected your pc, choose more info, then run anyway.", signIn];
-  if (os === "macos") return [`open ${it} and drag dusk bot into applications.`, "open it from applications. if your mac asks, choose open.", signIn.replace("open dusk bot and ", "")];
-  return [`open ${it}. if it won't start, allow it to run as a program first.`, signIn.replace("open dusk bot and ", "")];
+  if (os === "macos") return [`open ${it} and drag DuckBot into applications.`, "open it from applications. if your mac asks, choose open.", signIn.replace("open DuckBot and ", "")];
+  return [`open ${it}. if it won't start, allow it to run as a program first.`, signIn.replace("open DuckBot and ", "")];
 }
 
 /** the last step for someone who signed up here: their computer's download as the one big button, what to do once it

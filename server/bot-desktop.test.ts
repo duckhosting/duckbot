@@ -231,7 +231,7 @@ describe("bot desktop isolation checks", () => {
     expect(workflow).toContain('-t "$IMAGE-$ARCH" --push deploy/bot-desktop');
     expect(workflow).toContain('imagetools create -t "$IMAGE" "$IMAGE-amd64" "$IMAGE-arm64"');
     expect(workflow).toContain("node scripts/check-bot-desktop-published.mjs");
-    // GITHUB_TOKEN of DuskBotAI/duskbot can push only under ghcr.io/duskbotai
+    // GITHUB_TOKEN of duckhosting/duckbot can push only under ghcr.io/duskbotai
     expect(BOT_DESKTOP_IMAGE).toMatch(/^ghcr\.io\/duskbotai\/[a-z0-9-]+:v\d+$/);
     const gate = readFileSync(new URL("../apps/link-service/docker-gate.mjs", import.meta.url), "utf8");
     expect(/^export const DEFAULT_PULL = (\[.*\]);$/m.exec(gate)?.[1]).toContain(`"${BOT_DESKTOP_IMAGE.slice(0, BOT_DESKTOP_IMAGE.lastIndexOf(":"))}"`);

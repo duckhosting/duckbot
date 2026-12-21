@@ -15,7 +15,7 @@ VERSION="${TAG#v}"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a release tag: $TAG" >&2; exit 2; }
 
 ssh "${MIRROR_HOST:-contabo}" env VERSION="$VERSION" ROOT="${MIRROR_ROOT:-/var/lib/dusk-releases}" KEEP="${MIRROR_KEEP:-3}" SPARE_GB="${MIRROR_SPARE_GB:-10}" \
-  REPO="${DUSK_DOWNLOADS_REPO:-DuskBotAI/duskbot-releases}" bash -s <<'REMOTE'
+  REPO="${DUSK_DOWNLOADS_REPO:-duckhosting/duckbot}" bash -s <<'REMOTE'
 set -euo pipefail
 mkdir -p "$ROOT"
 incoming="$ROOT/.incoming-$VERSION"
@@ -58,7 +58,7 @@ while IFS=$'\t' read -r name size url pinned; do
   else real=$(awk -v s="$sum" '$1 == s { print $2; exit }' "$incoming/SHA256SUMS"); fi
   if [ -z "$real" ]; then echo "skip $name: its sha256 is not in SHA256SUMS" >&2; rm -f "$incoming/$name"; continue; fi
   # only what release-mirror.js MIRRORED serves; the phone apk stays on GitHub, where the download page links it
-  if ! [[ "$real" =~ ^DuskBot-${VERSION//./\\.}-[A-Za-z0-9_.-]+\.(zip|dmg|exe|deb|AppImage)(\.blocks)?$ ]]; then
+  if ! [[ "$real" =~ ^DuckBot-${VERSION//./\\.}-[A-Za-z0-9_.-]+\.(zip|dmg|exe|deb|AppImage)(\.blocks)?$ ]]; then
     echo "skip $real: dusk.bot/releases serves only versioned desktop files"; rm -f "$incoming/$name"; continue
   fi
   mv "$incoming/$name" "$incoming/files/$real"

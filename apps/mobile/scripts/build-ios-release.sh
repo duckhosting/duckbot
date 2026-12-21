@@ -6,7 +6,7 @@
 #   apps/mobile/scripts/build-ios-release.sh --upload     archive + upload straight to App Store Connect (TestFlight)
 #   apps/mobile/scripts/build-ios-release.sh --unsigned   archive with signing off, to prove the project compiles
 #
-# Signing is manual and needs no registered device: an Apple Distribution certificate and the "dusk bot App Store"
+# Signing is manual and needs no registered device: an Apple Distribution certificate and the "DuckBot App Store"
 # profile (both made with `node apps/mobile/scripts/asc.mjs dist-cert|store-profile`, docs/store-launch.md). The key
 # and certificate go into a throwaway keychain deleted on exit, never the login keychain. The overrides are passed to
 # xcodebuild only, so the project (and Debug) stays on automatic signing. From the environment, else dusk.env:
@@ -107,7 +107,7 @@ trap cleanup EXIT
 p12_password=$(openssl rand -hex 24)
 openssl x509 -inform DER -in "$cer_file" -out "$work/cert.pem" 2>/dev/null || cp "$cer_file" "$work/cert.pem"
 # 3DES/SHA1 so `security import` reads it (OpenSSL 3 defaults to AES, which macOS refuses)
-(umask 077; openssl pkcs12 -export -inkey "$key_file" -in "$work/cert.pem" -name "dusk bot distribution" \
+(umask 077; openssl pkcs12 -export -inkey "$key_file" -in "$work/cert.pem" -name "DuckBot distribution" \
   -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 -passout "pass:$p12_password" -out "$work/dist.p12")
 keychain="$work/dusk-ios-signing.keychain-db"
 kc_password=$(openssl rand -hex 24)
@@ -164,7 +164,7 @@ cat > "$options" <<PLIST
   <key>teamID</key><string>$APPLE_TEAM_ID</string>
   <key>signingStyle</key><string>manual</string>
   <key>signingCertificate</key><string>Apple Distribution</string>
-  <key>provisioningProfiles</key><dict><key>bot.dusk.mobile</key><string>$profile_name</string><key>bot.dusk.mobile.activity</key><string>$widget_profile_name</string><key>bot.dusk.mobile.notifications</key><string>$notification_profile_name</string><key>bot.dusk.mobile.share</key><string>$share_profile_name</string></dict>
+  <key>provisioningProfiles</key><dict><key>com.duckhosting.duckbot</key><string>$profile_name</string><key>com.duckhosting.duckbot.activity</key><string>$widget_profile_name</string><key>com.duckhosting.duckbot.notifications</key><string>$notification_profile_name</string><key>com.duckhosting.duckbot.share</key><string>$share_profile_name</string></dict>
   <key>destination</key><string>$destination</string>
   <key>uploadSymbols</key><true/>
   <key>manageAppVersionAndBuildNumber</key><false/>

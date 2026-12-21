@@ -278,7 +278,7 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
     const code = (await signed("/api/cloud/pairing", { label, ttlSeconds: 300 }, true)).body?.code as string;
     return (await fetch(`${url}/api/auth/pair`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }) }).then((res) => res.json())).token as string;
   };
-  const ownerToken = await signIn("dusk bot app (Cloud)");
+  const ownerToken = await signIn("DuckBot app (Cloud)");
   const made = await fetch(`${url}/api/bots`, { method: "POST", headers: { authorization: `Bearer ${ownerToken}`, "content-type": "application/json" }, body: JSON.stringify({ name: "Probe", modelSelection: { instanceId: "claude", model: "claude-sonnet-5" } }) }).then((res) => res.json()) as { bot?: { id: string } };
   const botId = made.bot?.id ?? "";
 

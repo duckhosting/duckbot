@@ -1,7 +1,7 @@
 # Changelog
 
 Notable changes to dusk bot, newest first. Installers and checksums for each version are on the
-[releases page](https://github.com/DuskBotAI/duskbot/releases) and at [dusk.bot/download](https://dusk.bot/download).
+[releases page](https://github.com/duckhosting/duskbot/releases) and at [dusk.bot/download](https://dusk.bot/download).
 
 ## 0.2.42
 

@@ -65,7 +65,7 @@ describe("artifact tools", () => {
   it("asks the person to sign in when this app has no dusk account, and writes nothing", async () => {
     const f = setup();
     const out = await f.call(doc);
-    expect(out).toEqual({ status: 401, body: { error: "Making an artifact needs a dusk bot account. Sign in to dusk bot in the app's Settings, then ask again." } });
+    expect(out).toEqual({ status: 401, body: { error: "Making an artifact needs a DuckBot account. Sign in to DuckBot in the app's Settings, then ask again." } });
     expect(f.service.requests).toEqual([]);
   });
 
@@ -101,7 +101,7 @@ describe("artifact tools", () => {
     const f = setup({ selfHosted: true, serverLink: link, grantRefused: () => true });
     const out = await f.call(doc);
     expect(out.status).toBe(401);
-    expect(out.body.error).toMatch(/link to the person's dusk bot account stopped working/);
+    expect(out.body.error).toMatch(/link to the person's DuckBot account stopped working/);
     expect(link.status()).toMatchObject({ linked: false, refused: true, account: "acct-server" });
     expect(createServerLink(file).status()).toMatchObject({ linked: false, refused: true });
     expect(f.artifacts.linkNeeded()).toBe(true);

@@ -306,7 +306,7 @@ describe("container images", () => {
   });
 
   // An init collects browser processes whose parents exit, and Chrome gets the
-  // shared memory dusk bot's desktop containers give it.
+  // shared memory DuckBot's desktop containers give it.
   it("runs the compose service of the server image with an init and Chrome's shared memory", () => {
     for (const file of ["../deploy/docker-compose.yml"]) {
       const service = parse(readFileSync(new URL(file, import.meta.url), "utf8")).services.dusk;

@@ -1740,7 +1740,7 @@
       ],
       "state": "completed",
       "ms": 4058,
-      "output": "On it, setting up your new bot Ledger to track your monthly spending.\n---\nDone, I've asked dusk bot to set up Ledger for your monthly spending."
+      "output": "On it, setting up your new bot Ledger to track your monthly spending.\n---\nDone, I've asked DuckBot to set up Ledger for your monthly spending."
     },
     {
       "model": "gemini-3.1-flash-lite",
@@ -2138,7 +2138,7 @@
       ],
       "state": "idle",
       "ms": 17971,
-      "output": "Got it, canceling your daily morning summary.\n---\nYou don't have any daily morning summary routine set up on your triggers list right now, so there was nothing active to cancel.\n---\nDone. There are no active daily morning summary routines or triggers set up on my end or on dusk bot."
+      "output": "Got it, canceling your daily morning summary.\n---\nYou don't have any daily morning summary routine set up on your triggers list right now, so there was nothing active to cancel.\n---\nDone. There are no active daily morning summary routines or triggers set up on my end or on DuckBot."
     },
     {
       "model": "gemini-3.1-flash-lite",

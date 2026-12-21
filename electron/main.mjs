@@ -218,7 +218,7 @@ function applyUnreadBadge(win = mainWindow) {
 // GNOME groups the window with its desktop entry only when both identities match; set before ready.
 if (process.platform === "linux") {
   if (linuxDisablesGpu()) app.disableHardwareAcceleration();
-  app.setDesktopName("bot.dusk.app.desktop");
+  app.setDesktopName("com.duckhosting.duckbot.desktop");
 }
 
 // a dev run keeps its electron folder (and so its single-instance lock) apart from the installed app's, unless it names one
@@ -244,7 +244,7 @@ if (!app.isPackaged && process.platform === "darwin") {
 }
 
 if (!app.requestSingleInstanceLock()) {
-  console.log("[desktop] dusk bot is already running: focusing that window");
+  console.log("[desktop] DuckBot is already running: focusing that window");
   process.exit(0);
 }
 
@@ -1187,7 +1187,7 @@ async function runCompanyBackup(kind, input, scheduled = null) {
     const status = await localBackupStatus(proc);
     if (status.pendingRestore) {
       publishCompanyBackupState({ busy: false, pendingRestore: true });
-      throw new Error("Restart dusk bot to finish the pending restore before starting another backup operation.");
+      throw new Error("Restart DuckBot to finish the pending restore before starting another backup operation.");
     }
     if (status.busy) throw companyBackupDeferred();
     const transfers = createCompanyBackups({
@@ -1371,7 +1371,7 @@ async function startServerPackaged() {
       stranded: (candidate) => strandedServerOn(candidate, { execPath: process.execPath }),
       log: slog,
     });
-    if (busy.length && !told) { told = true; startupScreen?.status("Another app is using dusk bot's port, so it's opening on a free one"); }
+    if (busy.length && !told) { told = true; startupScreen?.status("Another app is using DuckBot's port, so it's opening on a free one"); }
     for (const taken of busy) skipped.add(taken);
     const started = await startServerOn(port);
     if (started.proc) {
@@ -1461,7 +1461,7 @@ function notifyDesktopViewer(open) {
 }
 
 function openDesktopViewer(owner, rawUrl, rawTitle, contextId) {
-  if (!owner || owner.isDestroyed()) throw new Error("The dusk bot window is unavailable");
+  if (!owner || owner.isDestroyed()) throw new Error("The DuckBot window is unavailable");
   const url = desktopViewerUrl(rawUrl);
   const titleCandidate = Object.prototype.toString.call(rawTitle) === "[object String]" ? rawTitle.trim() : "";
   const title = titleCandidate ? titleCandidate.slice(0, 80) : "Live desktop";
@@ -1553,7 +1553,7 @@ function openDesktopViewer(owner, rawUrl, rawTitle, contextId) {
 }
 
 function ensureDesktopWorkspace(owner) {
-  if (!owner || owner.isDestroyed()) throw new Error("The dusk bot window is unavailable");
+  if (!owner || owner.isDestroyed()) throw new Error("The DuckBot window is unavailable");
   if (desktopWorkspaceManager) {
     if (desktopWorkspaceOwner !== owner) {
       throw new Error("The two-desktop view belongs to another app window");
@@ -1789,7 +1789,7 @@ async function switchLocalEnvironmentTo(targetDir, targetId, quiet = false, { st
   const failedSwitch = () => {
     if (!quiet) dialog.showErrorBox(
       "Could not switch environments",
-      "dusk bot could not switch to that environment. The app log has the details.",
+      "DuckBot could not switch to that environment. The app log has the details.",
     );
     return { ok: false, error: "switch-failed" };
   };
@@ -2034,7 +2034,7 @@ async function connectHostedWorkspace(input, name) {
     throw new Error("Enter an HTTPS server address or a full pairing link. Keep the pairing code after #, not in the URL query.");
   }
   if (isThisAppsServer(link.origin, SERVER_PORT)) {
-    throw new Error("That link is this computer's own dusk bot; on your computer run ssh -N -L 8790:127.0.0.1:8799 you@your-server, then paste http://127.0.0.1:8790 with the code.");
+    throw new Error("That link is this computer's own DuckBot; on your computer run ssh -N -L 8790:127.0.0.1:8799 you@your-server, then paste http://127.0.0.1:8790 with the code.");
   }
   const host = new URL(link.origin).host;
   const { response } = await dialog.showMessageBox({
@@ -3391,7 +3391,7 @@ app.whenReady().then(async () => {
       persistEnvironments({ ...environmentsState, activeId: LOCAL_ID }, "unusable");
       dialog.showErrorBox(
         "The environment's folder is missing",
-        `${boot.missingDir} is not there anymore, so dusk bot came up on this computer's default data folder instead. Restore or remount that folder, then choose the environment again from the Server menu.`,
+        `${boot.missingDir} is not there anymore, so DuckBot came up on this computer's default data folder instead. Restore or remount that folder, then choose the environment again from the Server menu.`,
       );
     }
     bootDataDir = boot.dataDir === desktopDataDir() ? startFolder() : boot.dataDir;
@@ -3405,8 +3405,8 @@ app.whenReady().then(async () => {
       runningDataDir = bootDataDir;
     } catch (error) {
       dialog.showErrorBox(
-        "dusk bot could not start safely",
-        error?.message ?? "Another process is using this dusk bot data folder.",
+        "DuckBot could not start safely",
+        error?.message ?? "Another process is using this DuckBot data folder.",
       );
       app.quit();
       return;
@@ -3574,8 +3574,8 @@ app.whenReady().then(async () => {
             runningDataDir = desktopDataDir();
           } catch (error) {
             dialog.showErrorBox(
-              "dusk bot could not start safely",
-              error?.message ?? "Another process is using this dusk bot data folder.",
+              "DuckBot could not start safely",
+              error?.message ?? "Another process is using this DuckBot data folder.",
             );
             app.quit();
             return;
@@ -3584,12 +3584,12 @@ app.whenReady().then(async () => {
           if (retried) {
             dialog.showErrorBox(
               "The environment was unhealthy",
-              `dusk bot could not start on ${bootDataDir} and came up on this computer's default data folder instead. Choose that environment again from the Server menu once it is available.`,
+              `DuckBot could not start on ${bootDataDir} and came up on this computer's default data folder instead. Choose that environment again from the Server menu once it is available.`,
             );
           } else {
             dialog.showErrorBox(
-              "dusk bot could not start",
-              `dusk bot could not start on ${bootDataDir} or on this computer's default data folder. Check that both folders are readable, then start the app again.`,
+              "DuckBot could not start",
+              `DuckBot could not start on ${bootDataDir} or on this computer's default data folder. Check that both folders are readable, then start the app again.`,
             );
             app.quit();
           }
@@ -3697,7 +3697,7 @@ function startDemoUpdates() {
 function linkedServerVersion() { try { return vpsLink.view().compat?.server ?? null; } catch { return null; } }
 function startAppUpdates(notice) {
   const updateDir = path.join(app.getPath("userData"), "app-update");
-  const installedHere = () => (process.env.APPIMAGE ? swappedVersion(updateDir) === app.getVersion() : fs.existsSync(path.join(updateDir, process.platform === "win32" ? `DuskBot-${app.getVersion()}-setup.exe` : `DuskBot-${app.getVersion()}-${process.arch}.zip`)));
+  const installedHere = () => (process.env.APPIMAGE ? swappedVersion(updateDir) === app.getVersion() : fs.existsSync(path.join(updateDir, process.platform === "win32" ? `DuckBot-${app.getVersion()}-setup.exe` : `DuckBot-${app.getVersion()}-${process.arch}.zip`)));
   if (justUpdated(jsonFile(path.join(app.getPath("userData"), "app-version.json")), app.getVersion(), installedHere)) {
     appUpdatedTo = app.getVersion();
     try { productEvents.action("app_updated", { how: installedHere() ? "self" : "manual" }); } catch {}

@@ -1,4 +1,4 @@
-package bot.dusk.mobile;
+package com.duckhosting.duckbot;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;

@@ -1,4 +1,4 @@
-package bot.dusk.mobile;
+package com.duckhosting.duckbot;
 
 import androidx.annotation.NonNull;
 import com.capacitorjs.plugins.pushnotifications.MessagingService;

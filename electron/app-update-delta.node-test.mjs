@@ -236,14 +236,14 @@ test("a source that fails a range gives way to the other, and a stalled range is
 
 test("the base is the newest other version of the asset in the folder, else a file given", (t) => {
   const dir = folder(t);
-  for (const name of ["DuskBot-0.2.9-setup.exe", "DuskBot-0.2.10-setup.exe", "DuskBot-0.2.12-setup.exe", "DuskBot-0.2.10-setup.exe.part", "DuskBot-0.2.11-arm64.zip", "installing.json"]) writeFileSync(join(dir, name), "x");
-  assert.equal(deltaBase(dir, "DuskBot-0.2.12-setup.exe", "0.2.12"), join(dir, "DuskBot-0.2.10-setup.exe"));
-  assert.equal(deltaBase(dir, "DuskBot-0.2.12-x64.zip", "0.2.12"), null);
+  for (const name of ["DuckBot-0.2.9-setup.exe", "DuckBot-0.2.10-setup.exe", "DuckBot-0.2.12-setup.exe", "DuckBot-0.2.10-setup.exe.part", "DuckBot-0.2.11-arm64.zip", "installing.json"]) writeFileSync(join(dir, name), "x");
+  assert.equal(deltaBase(dir, "DuckBot-0.2.12-setup.exe", "0.2.12"), join(dir, "DuckBot-0.2.10-setup.exe"));
+  assert.equal(deltaBase(dir, "DuckBot-0.2.12-x64.zip", "0.2.12"), null);
   writeFileSync(join(dir, "running.AppImage"), "x");
-  assert.equal(deltaBase(dir, "DuskBot-0.2.12-x86_64.AppImage", "0.2.12", ["/nowhere", join(dir, "running.AppImage")]), join(dir, "running.AppImage"));
-  assert.equal(deltaBase(join(dir, "missing"), "DuskBot-0.2.12-setup.exe", "0.2.12"), null);
-  assert.deepEqual(blocksSources("0.2.12", "DuskBot-0.2.12-setup.exe.blocks"), [
-    "https://dusk.bot/releases/0.2.12/DuskBot-0.2.12-setup.exe.blocks",
-    "https://github.com/DuskBotAI/duskbot-releases/releases/download/v0.2.12/DuskBot-0.2.12-setup.exe.blocks",
+  assert.equal(deltaBase(dir, "DuckBot-0.2.12-x86_64.AppImage", "0.2.12", ["/nowhere", join(dir, "running.AppImage")]), join(dir, "running.AppImage"));
+  assert.equal(deltaBase(join(dir, "missing"), "DuckBot-0.2.12-setup.exe", "0.2.12"), null);
+  assert.deepEqual(blocksSources("0.2.12", "DuckBot-0.2.12-setup.exe.blocks"), [
+    "https://dusk.bot/releases/0.2.12/DuckBot-0.2.12-setup.exe.blocks",
+    "https://github.com/duckhosting/duckbot/releases/download/v0.2.12/DuckBot-0.2.12-setup.exe.blocks",
   ]);
 });

@@ -609,7 +609,7 @@ describe("finding the browser engine", () => {
     expect(asset).toEqual({
       target: "win32-x64", version: "0.36.0-omb.3",
       asset: "agent-browser-win32-x64-0.36.0-omb.3.exe",
-      url: "https://github.com/DuskBotAI/duskbot/releases/download/browser-engine-v0.36.0-omb.3/agent-browser-win32-x64-0.36.0-omb.3.exe",
+      url: "https://github.com/duckhosting/duckbot/releases/download/browser-engine-v0.36.0-omb.3/agent-browser-win32-x64-0.36.0-omb.3.exe",
       bytes: 13806080, sha256: "015a819110e00108342fe7a2242c85e40eac169b4b0a933b0281564f695c5cb1",
     });
     expect(agentBrowserReleaseVersion(asset)).toBe("0.36.0-omb.3");
@@ -645,7 +645,7 @@ describe("finding the browser engine", () => {
 
   it.each(SUPPORTED_BROWSER_TARGETS)("uses the complete %s desktop bundle before old downloaded engines", (target) => {
     const [platform, arch] = target.split("-");
-    const env = { DUSK_RESOURCES_PATH: join(tmpdir(), "dusk bot resources"), PATH: "" };
+    const env = { DUSK_RESOURCES_PATH: join(tmpdir(), "DuckBot resources"), PATH: "" };
     const bundle = browserBundlePaths(join(env.DUSK_RESOURCES_PATH, "browser-engine"), target);
     const files = new Set([bundle.directory, bundle.engine, bundle.chrome, bundle.manifest, bundle.licenses]);
     const options = { env, platform: platform as NodeJS.Platform, arch, exists: (p: string) => files.has(p) };
@@ -716,7 +716,7 @@ describe("finding the browser engine", () => {
     expect(browserEngineStatus({ dataDir, env, exists, versionOf: () => AGENT_BROWSER_VERSION })).toMatchObject({ kind: "ready", binaryPath: pathBinary, managed: false });
   });
 
-  it("hands agent-browser the Chrome dusk bot prepared instead of the bundled shell, never when it attaches to the person's Chrome", () => {
+  it("hands agent-browser the Chrome DuckBot prepared instead of the bundled shell, never when it attaches to the person's Chrome", () => {
     const resources = mkdtempSync(join(tmpdir(), "dusk-browser-resources-"));
     scratch.push(resources);
     const host = { platform: "darwin" as const, arch: "arm64" };

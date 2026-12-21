@@ -727,7 +727,7 @@
       ],
       "state": "completed",
       "ms": 16660,
-      "output": "On it, stopping your daily morning summary.\n---\nI've asked dusk bot to help cancel your daily morning summary. I'll let you know as soon as it's sorted."
+      "output": "On it, stopping your daily morning summary.\n---\nI've asked DuckBot to help cancel your daily morning summary. I'll let you know as soon as it's sorted."
     },
     {
       "model": "gemini-3.1-flash-lite",

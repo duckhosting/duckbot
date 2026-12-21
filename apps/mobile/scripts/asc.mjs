@@ -22,7 +22,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 
-const BUNDLE_ID = "bot.dusk.mobile";
+const BUNDLE_ID = "com.duckhosting.duckbot";
 const GROUP = "dusk team";
 const API = "https://api.appstoreconnect.apple.com";
 
@@ -118,7 +118,7 @@ async function distCert(csrPath, outPath) {
 }
 
 /** makes (or remakes) the App Store profile for the app with one certificate and writes it */
-async function storeProfile(certId, outPath, name = "dusk bot App Store", identifier = BUNDLE_ID, appIdName = undefined) {
+async function storeProfile(certId, outPath, name = "DuckBot App Store", identifier = BUNDLE_ID, appIdName = undefined) {
   const bundle = await bundleIdRecord(identifier, appIdName);
   const { data: existing } = await call("GET", `/v1/profiles?filter[name]=${encodeURIComponent(name)}&limit=10`);
   for (const old of existing) await call("DELETE", `/v1/profiles/${old.id}`).then(() => console.log(`removed the old profile ${old.id}`));
@@ -337,9 +337,9 @@ const run = {
   get: async () => console.log(JSON.stringify(await call("GET", rest[0]), null, 1)),
   "dist-cert": () => distCert(rest[0], rest[1]),
   "store-profile": () => storeProfile(rest[0], rest[1], rest[2]),
-  "widget-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "dusk bot Live Activity App Store", `${BUNDLE_ID}.activity`, "dusk bot Live Activity"),
-  "notification-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "dusk bot Notifications App Store", `${BUNDLE_ID}.notifications`, "dusk bot Notifications"),
-  "share-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "dusk bot Share App Store", `${BUNDLE_ID}.share`, "dusk bot Share"),
+  "widget-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "DuckBot Live Activity App Store", `${BUNDLE_ID}.activity`, "DuckBot Live Activity"),
+  "notification-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "DuckBot Notifications App Store", `${BUNDLE_ID}.notifications`, "DuckBot Notifications"),
+  "share-profile": () => storeProfile(rest[0], rest[1], rest[2] ?? "DuckBot Share App Store", `${BUNDLE_ID}.share`, "DuckBot Share"),
   metadata: () => metadata(rest[0] ?? new URL("../store/app-store.json", import.meta.url).pathname),
   screenshots: () => screenshots(rest[0], rest[1] ?? "APP_IPHONE_67"),
   submit: () => submit(rest.includes("--yes")),

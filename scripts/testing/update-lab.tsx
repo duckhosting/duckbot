@@ -13,8 +13,8 @@ import "../../src/styles.css";
 const params = new URLSearchParams(location.search);
 const skin = params.get("skin");
 const VERSION = "0.2.16";
-const EXE = `https://dusk.bot/releases/${VERSION}/DuskBot-${VERSION}-setup.exe`;
-const DEB = `https://dusk.bot/releases/${VERSION}/DuskBot-${VERSION}-amd64.deb`;
+const EXE = `https://dusk.bot/releases/${VERSION}/DuckBot-${VERSION}-setup.exe`;
+const DEB = `https://dusk.bot/releases/${VERSION}/DuckBot-${VERSION}-amd64.deb`;
 
 type Flow = "mac" | "mac-drop" | "mac-fail" | "mac-move" | "windows" | "linux";
 const FLOWS: { id: Flow; label: string }[] = [

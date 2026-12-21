@@ -36,7 +36,7 @@ export interface CloudAccountState {
   addCloud?: { canAdd: true } | { canAdd: false; blocked: CloudAddBlock };
   /** With `clouds`, for the account a Team plan with organizations is billed to: whether ＋ may add one to it now. */
   organizations?: import("./cloud-list.mjs").CloudOrganizations;
-  /** The newest dusk bot release the Admin knows, while it follows releases (with `clouds`); absent otherwise. */
+  /** The newest DuckBot release the Admin knows, while it follows releases (with `clouds`); absent otherwise. */
   latestVersion?: string;
   /** Another Cloud this app is buying (in the last 24 hours): its id, name, swatch and plan, when its checkout opened,
    * whether main keeps that page (`link`), and `done` once it was opened or announced. */
@@ -275,7 +275,7 @@ export interface CloudPlanBridge {
   /** A code (and its QR) that logs a phone in to this account, after main's presence check; `renew` swaps the one on
    * screen without asking again for about an hour. Absent on an older app. */
   phoneSignIn?(renew?: boolean): Promise<CloudPhoneSignIn>;
-  /** Whether this computer is signed in to a dusk bot account. Absent on an older app. */
+  /** Whether this computer is signed in to a DuckBot account. Absent on an older app. */
   signedIn?(): Promise<boolean>;
   /** The trial's popup due now was shown: main shows it no more today. Absent on an older app. */
   noticeSeen?(): Promise<void>;

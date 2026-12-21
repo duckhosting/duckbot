@@ -343,7 +343,7 @@ const faqLd = (html) => {
 // who makes the site, on the home and about pages, and the app itself on the home page. "dusk" alone is several other
 // brands, so both carry the exact name, its other spellings and the profiles that are dusk bot's own (sameAs: the code,
 // the x account, the product hunt listing); seo pages point at the same @id
-export const SAME_AS = ['https://github.com/DuskBotAI/duskbot', 'https://x.com/duskbot_hq', 'https://www.producthunt.com/products/dusk-bot'];
+export const SAME_AS = ['https://github.com/duckhosting/duskbot', 'https://x.com/duskbot_hq', 'https://www.producthunt.com/products/dusk-bot'];
 export const ORG_ID = `${SITE_URL}/#organization`;
 const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'dusk bot', alternateName: ['duskbot', 'dusk.bot'], url: `${SITE_URL}/`, logo: `${SITE_URL}/art/icon-512.png`, email: 'hello@dusk.bot', sameAs: SAME_AS };
 const appLd = {
@@ -385,7 +385,7 @@ for (const page of pages) {
   let log = {};
   try { log = JSON.parse(fs.readFileSync(path.join(site, 'releases', 'changelog.json'), 'utf8')); } catch {}
   const AREAS = [['all', 'everywhere'], ['desktop', 'desktop app'], ['phone', 'phone app'], ['server', 'your own server'], ['cli', 'command line']];
-  const GH = 'https://github.com/DuskBotAI/duskbot';
+  const GH = 'https://github.com/duckhosting/duskbot';
   const num = (n) => Number.isInteger(n) && n > 0;
   const day = (date) => { const d = new Date(`${date}T12:00:00Z`); return /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).toLowerCase() : ''; };
   const releases = (Array.isArray(log.releases) ? log.releases : []).filter((r) => typeof r?.version === 'string' && /^[\w.-]+$/.test(r.version) && Array.isArray(r.items) && r.items.some((it) => typeof it?.text === 'string' && it.text.trim()));
@@ -429,7 +429,7 @@ const licenseSummary = `<section class="lic-sum" aria-label="the license in shor
 <div><dt>you can't</dt><dd>use it, or a changed copy, for commercial purposes without our license: at or for a business, inside a product, or as a commercial service. this applies to every version, including older copies.</dd></div>
 <div><dt>commercial license</dt><dd><a href="mailto:hello@dusk.bot">hello@dusk.bot</a></dd></div>
 </dl>
-<p>the license is the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">polyform noncommercial license 1.0.0</a>; its full text is at the end of this page. dusk bot is a fork of <a href="https://github.com/milind-soni/OpenMausBot">openmausbot</a>; the parts originally from it stay under their original apache 2.0 license, listed in <a href="https://github.com/DuskBotAI/duskbot/tree/main/third_party/openmausbot">third_party/openmausbot</a>.</p>
+<p>the license is the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">polyform noncommercial license 1.0.0</a>; its full text is at the end of this page. dusk bot is a fork of <a href="https://github.com/milind-soni/OpenMausBot">openmausbot</a>; the parts originally from it stay under their original apache 2.0 license, listed in <a href="https://github.com/duckhosting/duskbot/tree/main/third_party/openmausbot">third_party/openmausbot</a>.</p>
 </section>
 `;
 // the LICENSE file under its own heading, its headings a level down so they sit under it

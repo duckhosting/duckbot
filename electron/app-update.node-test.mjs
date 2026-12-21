@@ -14,7 +14,7 @@ const { privateKey } = generateKeyPairSync("ed25519");
 const keys = [{ kid: "test-desk", x: createPublicKey(privateKey).export({ format: "jwk" }).x }];
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 function manifest(version, sums, kid = "test-desk", key = privateKey) {
-  const head = `r1.${kid}.${Buffer.from(JSON.stringify({ v: 1, kind: "desktop", name: "dusk bot", version, sha256: sha(sums), signedAt: 1 })).toString("base64url")}`;
+  const head = `r1.${kid}.${Buffer.from(JSON.stringify({ v: 1, kind: "desktop", name: "DuckBot", version, sha256: sha(sums), signedAt: 1 })).toString("base64url")}`;
   return { v: 1, version, sha256sums: sha(sums), signature: `${head}.${sign(null, Buffer.from(head), key).toString("base64url")}` };
 }
 const IDLE = { ready: null, available: null, progress: null, checking: false, failed: false, retrying: false, blocked: null, manual: null };
@@ -39,11 +39,11 @@ function breaks(bytes, how, total = bytes.length * 4) {
 
 /** a release `version` on the network, its zip `zip`, and an updater around it */
 function world({ version = "1.1.0", current = "1.0.0", signed = true, zip = Buffer.from("zip bytes"), sumsZip = zip, manifestKey = privateKey, prepare = async () => {}, drop = [], blocked = null, installs = true, platform = "darwin", extra = {}, download = noWait, options = {}, moreSums = "" } = {}) {
-  const sums = `${sha(sumsZip)}  DuskBot-${version}-arm64.zip\n${sha("x")}  DuskBot-${version}-x64.zip\n${sha("exe")}  DuskBot-${version}-setup.exe\n${sha("deb")}  DuskBot-${version}-amd64.deb\n${moreSums}`;
+  const sums = `${sha(sumsZip)}  DuckBot-${version}-arm64.zip\n${sha("x")}  DuckBot-${version}-x64.zip\n${sha("exe")}  DuckBot-${version}-setup.exe\n${sha("deb")}  DuckBot-${version}-amd64.deb\n${moreSums}`;
   const routes = new Map([
     [DESKTOP_MANIFEST_URL, JSON.stringify(manifest(version, sums, "test-desk", manifestKey))],
     [sumsUrl(version), sums],
-    [zipUrl(version, `DuskBot-${version}-arm64.zip`), zip],
+    [zipUrl(version, `DuckBot-${version}-arm64.zip`), zip],
     ...Object.entries(extra),
   ]);
   for (const url of drop) routes.delete(url);
@@ -178,7 +178,7 @@ test("a forged manifest, sums that don't match it, or a zip that doesn't match i
   }
   assert.deepEqual(forged.failures.map((f) => [f.stage, f.reason]), [["manifest", "not_signed"]]);
   assert.deepEqual(swapped.failures.map((f) => [f.stage, f.reason]), [["checksum", "checksum"]]);
-  assert.equal(swapped.fetched.filter((u) => u === zipUrl("1.1.0", "DuskBot-1.1.0-arm64.zip")).length, 2, "a mismatch is fetched once more from scratch, then given up");
+  assert.equal(swapped.fetched.filter((u) => u === zipUrl("1.1.0", "DuckBot-1.1.0-arm64.zip")).length, 2, "a mismatch is fetched once more from scratch, then given up");
   for (const w of [forged, swapped]) done(w);
 });
 
@@ -198,7 +198,7 @@ test("nothing newer, nothing done; an installer that fails falls back to the not
   assert.equal(broken.failures[0].reason, "install_could_not_get_code_signature_for");
   assert.equal(updateFailStage(broken.failures[0].m), "install", broken.failures[0].m);
   done(broken);
-  const unpublished = world({ drop: [zipUrl("1.1.0", "DuskBot-1.1.0-arm64.zip")] });
+  const unpublished = world({ drop: [zipUrl("1.1.0", "DuckBot-1.1.0-arm64.zip")] });
   assert.equal(await unpublished.updater.check(), null);
   assert.equal(unpublished.told, 1);
   assert.deepEqual([unpublished.failures[0].stage, unpublished.failures[0].reason], ["download", "http_404"]);
@@ -225,11 +225,11 @@ test("the download's progress reaches the window in whole percents, and a failed
 
 test("a dropped download resumes from its .part with a Range request instead of starting over", async () => {
   const zip = Buffer.alloc(64 * 1024, 3);
-  const url = zipUrl("1.1.0", "DuskBot-1.1.0-arm64.zip");
+  const url = zipUrl("1.1.0", "DuckBot-1.1.0-arm64.zip");
   const asked = [];
   let tries = 0;
   const w = world({ zip, extra: { [url]: (init) => { asked.push(init?.headers?.range ?? null); tries += 1; return tries === 1 ? breaks(zip.subarray(0, 20_000), "drop", zip.length) : served(zip, init); } } });
-  w.routes.set(mirrorUrl("1.1.0", "DuskBot-1.1.0-arm64.zip"), (init) => { asked.push(`mirror ${init?.headers?.range ?? null}`); return served(zip, init); });
+  w.routes.set(mirrorUrl("1.1.0", "DuckBot-1.1.0-arm64.zip"), (init) => { asked.push(`mirror ${init?.headers?.range ?? null}`); return served(zip, init); });
   assert.equal(await w.updater.check(), "1.1.0");
   assert.deepEqual(asked, [null, "mirror bytes=20000-"], "the second try asks the other source for the rest only");
   assert.equal(w.prepared[0].bytes.equals(zip), true);
@@ -240,7 +240,7 @@ test("a dropped download resumes from its .part with a Range request instead of 
 
 test("GitHub failing (an error answer or no answer at all) falls back to dusk.bot's copy", async () => {
   const zip = Buffer.from("the real zip");
-  const name = "DuskBot-1.1.0-arm64.zip";
+  const name = "DuckBot-1.1.0-arm64.zip";
   for (const github of [() => new Response("rate limited", { status: 403 }), () => { throw new TypeError("fetch failed", { cause: Object.assign(new Error("getaddrinfo ENOTFOUND"), { code: "ENOTFOUND" }) }); }]) {
     const w = world({ zip, extra: { [zipUrl("1.1.0", name)]: github, [mirrorUrl("1.1.0", name)]: zip } });
     assert.equal(await w.updater.check(), "1.1.0");
@@ -271,9 +271,9 @@ test("the newer verified manifest is kept when one source is older, down, or not
   const fresh = world({ version: "1.2.0", current: "1.1.0" });
   const release = fresh.routes.get(DESKTOP_MANIFEST_URL);
   const sums = fresh.routes.get(sumsUrl("1.2.0"));
-  const zip = fresh.routes.get(zipUrl("1.2.0", "DuskBot-1.2.0-arm64.zip"));
+  const zip = fresh.routes.get(zipUrl("1.2.0", "DuckBot-1.2.0-arm64.zip"));
   done(fresh);
-  const ahead = { [sumsUrl("1.2.0")]: sums, [zipUrl("1.2.0", "DuskBot-1.2.0-arm64.zip")]: zip };
+  const ahead = { [sumsUrl("1.2.0")]: sums, [zipUrl("1.2.0", "DuckBot-1.2.0-arm64.zip")]: zip };
 
   const stale = world({ current: "1.1.0", extra: { [DESKTOP_MANIFEST_URL]: JSON.stringify(manifest("1.0.0", "stale sums")), [MANIFEST_SOURCES[1]]: release, ...ahead } });
   assert.equal(await stale.updater.check(), "1.2.0");
@@ -383,10 +383,10 @@ test("a link that keeps stalling but keeps moving finishes in one check, on eith
 
 test("a mac that wakes mid-download goes on at once from where it got", async () => {
   const zip = Buffer.alloc(30_000, 5);
-  const url = zipUrl("1.1.0", "DuskBot-1.1.0-arm64.zip");
+  const url = zipUrl("1.1.0", "DuckBot-1.1.0-arm64.zip");
   let tries = 0;
   const w = world({ zip, download: { stallMs: 60_000, wait: async (ms) => { assert.equal(ms, 0, "a wake waits for nothing"); } }, extra: { [url]: (init) => (++tries === 1 ? breaks(zip.subarray(0, 1000), "stall", zip.length) : served(zip, init)) } });
-  w.routes.set(mirrorUrl("1.1.0", "DuskBot-1.1.0-arm64.zip"), (init) => served(zip, init));
+  w.routes.set(mirrorUrl("1.1.0", "DuckBot-1.1.0-arm64.zip"), (init) => served(zip, init));
   const checking = w.updater.check();
   await new Promise((resolve) => setTimeout(resolve, 30));
   w.updater.soon();
@@ -424,7 +424,7 @@ test("failure reasons are short words with no paths, urls or quoted text", () =>
   assert.equal(failReason(new TypeError("terminated", { cause: { code: "UND_ERR_SOCKET" } })), "terminated_und_err_socket");
   assert.equal(failReason(new TypeError("fetch failed", { cause: { code: "ENOTFOUND" } })), "enotfound");
   assert.equal(failReason(Object.assign(new Error("EACCES: permission denied, open '/Users/sam/Library/x'"), { code: "EACCES" })), "no_access");
-  assert.equal(failReason(new Error("Cannot update while running on a read-only volume. The application is on /Volumes/dusk bot/DuskBot.app")), "cannot_update_while_running_on_a_read_on");
+  assert.equal(failReason(new Error("Cannot update while running on a read-only volume. The application is on /Volumes/DuckBot/DuckBot.app")), "cannot_update_while_running_on_a_read_on");
   assert.equal(failReason(new Error("could not open /Users/sam/Library/Application Support/x and https://example.com/a?b=c 'sam@example.com'")), "could_not_open");
   assert.equal(failReason(new DOMException("The operation was aborted due to timeout", "TimeoutError")), "timeout");
   for (const reason of ["terminated_und_err_socket", "no_access", "cannot_update_while_running_on_a_read_on"]) assert.match(reason, /^[a-z][a-z0-9_]{0,39}$/);
@@ -432,10 +432,10 @@ test("failure reasons are short words with no paths, urls or quoted text", () =>
 });
 
 test("a translocated or disk-image copy is asked to move, an unwritable folder downloads by hand, and nothing is downloaded", async () => {
-  assert.equal(updatePlace("/private/var/folders/x/T/AppTranslocation/ABC/d/DuskBot.app", () => true), "move");
-  assert.equal(updatePlace("/Volumes/dusk bot/DuskBot.app", () => false), "move");
-  assert.equal(updatePlace("/Applications/DuskBot.app", () => false), "readonly");
-  assert.equal(updatePlace("/Applications/DuskBot.app", () => true), null);
+  assert.equal(updatePlace("/private/var/folders/x/T/AppTranslocation/ABC/d/DuckBot.app", () => true), "move");
+  assert.equal(updatePlace("/Volumes/DuckBot/DuckBot.app", () => false), "move");
+  assert.equal(updatePlace("/Applications/DuckBot.app", () => false), "readonly");
+  assert.equal(updatePlace("/Applications/DuckBot.app", () => true), null);
   const move = world({ blocked: "move" });
   assert.equal(await move.updater.check(), null);
   assert.deepEqual(move.updater.state(), { ...IDLE, available: "1.1.0", blocked: "move" });
@@ -451,7 +451,7 @@ test("a translocated or disk-image copy is asked to move, an unwritable folder d
 });
 
 test("Windows and Linux are given their own installer: dusk.bot's copy, or the downloads repo's", async () => {
-  const exe = mirrorUrl("1.1.0", "DuskBot-1.1.0-setup.exe");
+  const exe = mirrorUrl("1.1.0", "DuckBot-1.1.0-setup.exe");
   const win = world({ installs: false, platform: "win32", extra: { [exe]: "exe" } });
   assert.equal(await win.updater.check(), null);
   assert.deepEqual(win.updater.state(), { ...IDLE, available: "1.1.0", manual: { version: "1.1.0", url: exe } });
@@ -460,18 +460,18 @@ test("Windows and Linux are given their own installer: dusk.bot's copy, or the d
   done(win);
   const linux = world({ installs: false, platform: "linux" });
   await linux.updater.check();
-  assert.equal(linux.updater.state().manual.url, zipUrl("1.1.0", "DuskBot-amd64.deb"), "no copy on dusk.bot: the downloads repo's stable name");
+  assert.equal(linux.updater.state().manual.url, zipUrl("1.1.0", "DuckBot-amd64.deb"), "no copy on dusk.bot: the downloads repo's stable name");
   done(linux);
-  assert.equal(installerIn(`${"a".repeat(64)}  DuskBot-1.1.0-x86_64.AppImage\n`, "1.1.0", "linux", { appImage: true }), "DuskBot-1.1.0-x86_64.AppImage");
-  assert.equal(installerIn(`${"a".repeat(64)}  DuskBot-1.1.0-amd64.deb\n`, "1.1.0", "linux", { appImage: true }), null);
+  assert.equal(installerIn(`${"a".repeat(64)}  DuckBot-1.1.0-x86_64.AppImage\n`, "1.1.0", "linux", { appImage: true }), "DuckBot-1.1.0-x86_64.AppImage");
+  assert.equal(installerIn(`${"a".repeat(64)}  DuckBot-1.1.0-amd64.deb\n`, "1.1.0", "linux", { appImage: true }), null);
   assert.equal(await installerUrl("1.1.0", null), DOWNLOAD_PAGE);
 });
 
 test("verifiedRelease and zipIn read only what they vouch for", () => {
   assert.equal(verifiedRelease({ signature: "r1.rel-2026-11.e30.AAAA" }), null);
   assert.equal(verifiedRelease({}), null);
-  assert.deepEqual(zipIn(`${"a".repeat(64)}  DuskBot-1.2.3-x64.zip\n`, "1.2.3", "x64"), { name: "DuskBot-1.2.3-x64.zip", sha256: "a".repeat(64) });
-  assert.equal(zipIn(`${"a".repeat(64)}  DuskBot-1.2.3-x64.zip\n`, "1.2.3", "arm64"), null);
+  assert.deepEqual(zipIn(`${"a".repeat(64)}  DuckBot-1.2.3-x64.zip\n`, "1.2.3", "x64"), { name: "DuckBot-1.2.3-x64.zip", sha256: "a".repeat(64) });
+  assert.equal(zipIn(`${"a".repeat(64)}  DuckBot-1.2.3-x64.zip\n`, "1.2.3", "arm64"), null);
 });
 
 test("quiet: away (locked, or idle and not typing) and nothing running", async () => {
@@ -547,7 +547,7 @@ test("Squirrel.Mac gets the verified zip from a feed on 127.0.0.1 at an unguessa
   const { squirrelInstaller } = await import("./app-update.mjs");
   const { writeFileSync } = await import("node:fs");
   const dir = mkdtempSync(join(tmpdir(), "dusk-squirrel-"));
-  const file = join(dir, "DuskBot-1.1.0-arm64.zip");
+  const file = join(dir, "DuckBot-1.1.0-arm64.zip");
   writeFileSync(file, "the zip");
   const updater = Object.assign(new EventEmitter(), {
     feed: null, quit: 0, got: null, guessed: null,
@@ -589,7 +589,7 @@ function fakeSquirrel({ take = "all" } = {}) {
     quitAndInstall() {},
   }));
 }
-const zipFile = () => { const dir = mkdtempSync(join(tmpdir(), "dusk-squirrel-")); const file = join(dir, "DuskBot-1.1.0-arm64.zip"); writeFileSync(file, Buffer.alloc(200_000, 1)); return { dir, file }; };
+const zipFile = () => { const dir = mkdtempSync(join(tmpdir(), "dusk-squirrel-")); const file = join(dir, "DuckBot-1.1.0-arm64.zip"); writeFileSync(file, Buffer.alloc(200_000, 1)); return { dir, file }; };
 const until = async (check) => { while (!check()) await new Promise((resolve) => setTimeout(resolve, 5)); };
 
 test("a slow disk is waited on while Squirrel.Mac's folder keeps growing, past the time it may sit still", async () => {
@@ -648,14 +648,14 @@ test("Squirrel.Mac's bytes count only this app's ShipIt folders made since the i
   const { squirrelBytes } = await import("./app-update.mjs");
   const { mkdirSync } = await import("node:fs");
   const root = mkdtempSync(join(tmpdir(), "dusk-tmp-"));
-  assert.equal(squirrelBytes(root, "bot.dusk.app", 0), null);
-  mkdirSync(join(root, "bot.dusk.app.ShipIt.aaaa", "Dusk Bot.app", "Contents"), { recursive: true });
-  writeFileSync(join(root, "bot.dusk.app.ShipIt.aaaa", "update.zip"), Buffer.alloc(300));
-  writeFileSync(join(root, "bot.dusk.app.ShipIt.aaaa", "Dusk Bot.app", "Contents", "Info.plist"), Buffer.alloc(50));
+  assert.equal(squirrelBytes(root, "com.duckhosting.duckbot", 0), null);
+  mkdirSync(join(root, "com.duckhosting.duckbot.ShipIt.aaaa", "DuckBot.app", "Contents"), { recursive: true });
+  writeFileSync(join(root, "com.duckhosting.duckbot.ShipIt.aaaa", "update.zip"), Buffer.alloc(300));
+  writeFileSync(join(root, "com.duckhosting.duckbot.ShipIt.aaaa", "DuckBot.app", "Contents", "Info.plist"), Buffer.alloc(50));
   mkdirSync(join(root, "com.other.app.ShipIt.bbbb"));
   writeFileSync(join(root, "com.other.app.ShipIt.bbbb", "update.zip"), Buffer.alloc(999));
-  assert.equal(squirrelBytes(root, "bot.dusk.app", 0), 350);
-  assert.equal(squirrelBytes(root, "bot.dusk.app", Date.now() + 60_000), null, "a folder from an earlier try is not this one");
+  assert.equal(squirrelBytes(root, "com.duckhosting.duckbot", 0), 350);
+  assert.equal(squirrelBytes(root, "com.duckhosting.duckbot", Date.now() + 60_000), null, "a folder from an earlier try is not this one");
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -689,25 +689,25 @@ test("a release with a block map is fetched as a delta from the update this app 
   writeFileSync(join(scratch, "z"), zip);
   const map = await blockMap(join(scratch, "z"));
   rmSync(scratch, { recursive: true, force: true });
-  const name = "DuskBot-1.1.0-arm64.zip.blocks", ranges = [], logs = [];
-  const zipAt = zipUrl("1.1.0", "DuskBot-1.1.0-arm64.zip");
+  const name = "DuckBot-1.1.0-arm64.zip.blocks", ranges = [], logs = [];
+  const zipAt = zipUrl("1.1.0", "DuckBot-1.1.0-arm64.zip");
   const w = world({ zip, moreSums: `${sha(map)}  ${name}\n`, extra: {
     [blocksSources("1.1.0", name)[0]]: map,
     [zipAt]: (init) => { ranges.push(init?.headers?.range ?? "whole"); return served(zip, init); },
   }, options: { log: (line) => logs.push(line) } });
-  writeFileSync(join(w.dir, "DuskBot-1.0.0-arm64.zip"), old);
-  writeFileSync(join(w.dir, "DuskBot-0.9.0-arm64.zip"), "older");
+  writeFileSync(join(w.dir, "DuckBot-1.0.0-arm64.zip"), old);
+  writeFileSync(join(w.dir, "DuckBot-0.9.0-arm64.zip"), "older");
   assert.equal(await w.updater.check(), "1.1.0");
   assert.deepEqual(w.prepared[0].bytes, zip);
   assert.ok(ranges.length > 0 && ranges.every((r) => /^bytes=\d+-\d+$/.test(r)), ranges.join(" "));
   assert.ok(logs.some((line) => /delta fetched \d+ KB/.test(line)), logs.join(" | "));
-  assert.deepEqual(readdirSync(w.dir).sort(), ["DuskBot-1.1.0-arm64.zip"]);
+  assert.deepEqual(readdirSync(w.dir).sort(), ["DuckBot-1.1.0-arm64.zip"]);
   done(w);
 
   const plain = world({ zip });
-  writeFileSync(join(plain.dir, "DuskBot-1.0.0-arm64.zip"), old);
+  writeFileSync(join(plain.dir, "DuckBot-1.0.0-arm64.zip"), old);
   assert.equal(await plain.updater.check(), "1.1.0");
   assert.ok(!plain.fetched.some((url) => url.endsWith(".blocks")));
-  assert.deepEqual(readdirSync(plain.dir).sort(), ["DuskBot-1.1.0-arm64.zip"]);
+  assert.deepEqual(readdirSync(plain.dir).sort(), ["DuckBot-1.1.0-arm64.zip"]);
   done(plain);
 });

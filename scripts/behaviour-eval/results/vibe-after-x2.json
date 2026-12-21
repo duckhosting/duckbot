@@ -227,7 +227,7 @@
       ],
       "state": "idle",
       "ms": 28251,
-      "output": "I’ll check how to turn off your daily morning summary.\n---\nI couldn’t find a daily morning summary scheduled in dusk bot, so nothing was canceled. Where does the summary usually show up?"
+      "output": "I’ll check how to turn off your daily morning summary.\n---\nI couldn’t find a daily morning summary scheduled in DuckBot, so nothing was canceled. Where does the summary usually show up?"
     },
     {
       "model": "gpt-6.2-sol",

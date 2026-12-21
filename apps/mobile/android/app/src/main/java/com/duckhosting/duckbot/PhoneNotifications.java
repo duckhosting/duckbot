@@ -1,4 +1,4 @@
-package bot.dusk.mobile;
+package com.duckhosting.duckbot;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -56,7 +56,7 @@ import org.json.JSONObject;
  */
 public final class PhoneNotifications {
 
-    public static final String TAP_ACTION = "bot.dusk.mobile.NOTIFICATION_TAP";
+    public static final String TAP_ACTION = "com.duckhosting.duckbot.NOTIFICATION_TAP";
     public static final String TAP_EXTRA = "dusk.tap";
     static final String GROUP = "dusk.messages";
     static final int MESSAGE_ID = 7101;

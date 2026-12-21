@@ -2133,7 +2133,7 @@
       ],
       "state": "completed",
       "ms": 6384,
-      "output": "On it, building your new monthly spending bot Ledger right now.\n---\nDone, I've asked dusk bot to set up Ledger for your monthly spending."
+      "output": "On it, building your new monthly spending bot Ledger right now.\n---\nDone, I've asked DuckBot to set up Ledger for your monthly spending."
     },
     {
       "model": "gemini-3.1-flash-lite",

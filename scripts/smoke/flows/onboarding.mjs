@@ -85,11 +85,11 @@ await runFlow(flow, async () => {
     await flow.launch();
     await flow.viewport(SIZES[0][1], SIZES[0][2]);
     if (!gate) {
-      await flow.waitText(/meet dusk bot|sign in to dusk bot/i, "the first screen", { timeout: 120_000 });
-      if (/sign in to dusk bot/i.test(await flow.text())) throw new Error("the app asked for an account before anything else");
+      await flow.waitText(/meet DuckBot|sign in to DuckBot/i, "the first screen", { timeout: 120_000 });
+      if (/sign in to DuckBot/i.test(await flow.text())) throw new Error("the app asked for an account before anything else");
       return `account: ${(await flow.accountState().catch(() => null))?.status ?? "none"}`;
     }
-    await flow.waitText(/sign in to dusk bot/i, "the account gate", { timeout: 120_000 });
+    await flow.waitText(/sign in to DuckBot/i, "the account gate", { timeout: 120_000 });
     await shots("account-gate");
     const providers = await flow.evaluate(`[...document.querySelectorAll("button")].map((b) => b.innerText.trim()).filter((t) => /^continue with/i.test(t))`);
     flow.facts.gateProviders = providers;
@@ -99,7 +99,7 @@ await runFlow(flow, async () => {
   if (gate) await flow.step("sign-in", "signs in with an emailed code (sink address)", () => flow.signInAtGate(), { critical: true });
 
   await flow.step("hello", "the hello, with Get started", async () => {
-    await flow.waitText(/meet dusk bot/i, "the hello", { timeout: 60_000 });
+    await flow.waitText(/meet DuckBot/i, "the hello", { timeout: 60_000 });
     funnelStarted.at = Date.now();
     screens.push(await at());
     await shots("welcome");

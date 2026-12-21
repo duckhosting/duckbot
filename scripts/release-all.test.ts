@@ -120,14 +120,14 @@ describe("a release run", () => {
   const options = { version: "0.2.26", now: false, canary: ["c1"], steps: [10, 100], watchMs: 5 * MIN, maxWaitMs: 20 * MIN, skipBuild: true, dryRun: false, pollMs: 0 };
 
   it("reads an ad-hoc Mac build as unsigned and a release team Developer ID build as signed", () => {
-    expect(macUpdateSigned("Identifier=bot.dusk.app\nSignature=adhoc\nTeamIdentifier=not set")).toBe(false);
+    expect(macUpdateSigned("Identifier=com.duckhosting.duckbot\nSignature=adhoc\nTeamIdentifier=not set")).toBe(false);
     expect(macUpdateSigned("Authority=Developer ID Application: Someone Else (ABCDE12345)\nTeamIdentifier=ABCDE12345")).toBe(false);
     expect(macUpdateSigned("Authority=Developer ID Application: Siddharth Meena (S85QBF7KWC)\nTeamIdentifier=S85QBF7KWC")).toBe(true);
   });
 
   it("refuses to offer a release whose Mac update zips are ad-hoc signed, before any desktop gets it", async () => {
     const w = world({ codesign: "Signature=adhoc\nTeamIdentifier=not set", fleet: () => fleetOf(), served: { serial: 3, floor: null, blocked: [] } });
-    await expect(release(w.r, options)).rejects.toThrow(/DuskBot-0\.2\.26-arm64\.zip is not signed by Developer ID/);
+    await expect(release(w.r, options)).rejects.toThrow(/DuckBot-0\.2\.26-arm64\.zip is not signed by Developer ID/);
     expect(w.ran.some(line => line.includes("publish-downloads"))).toBe(false);
     expect(w.placed.length).toBe(0);
   });
@@ -202,11 +202,11 @@ describe("a release run", () => {
     const real = createRelease({ cfg: configOf({}), env, dryRun: false, fetchImpl, sh, log: () => {}, stateDir, changelogFile });
     await expect(release(real, options)).rejects.toThrow(/changelog\.json has no 0\.2\.26 entry/);
     writeFileSync(changelogFile, JSON.stringify({ v: 1, releases: [{ version: "0.2.26", date: "x", items: [] }] }));
-    await expect(release(real, options)).rejects.toThrow(/lacks DuskBot\.apk, duskbot\.tgz, duskbot-0\.2\.26\.tgz/);
+    await expect(release(real, options)).rejects.toThrow(/lacks DuckBot\.apk, duskbot\.tgz, duskbot-0\.2\.26\.tgz/);
     const lines: string[] = [];
     rmSync(real.stateFile("0.2.26"), { force: true });
     const dry = createRelease({ cfg: configOf({}), env: {}, dryRun: true, fetchImpl, sh, log: line => lines.push(line), stateDir, changelogFile });
     await release(dry, { ...options, now: true, steps: [100], dryRun: true });
-    expect(lines.filter(l => l.includes("MISSING")).map(l => l.trim().split(/\s+/)[1])).toEqual(["DuskBot.apk", "duskbot.tgz", "duskbot-0.2.26.tgz"]);
+    expect(lines.filter(l => l.includes("MISSING")).map(l => l.trim().split(/\s+/)[1])).toEqual(["DuckBot.apk", "duskbot.tgz", "duskbot-0.2.26.tgz"]);
   });
 });

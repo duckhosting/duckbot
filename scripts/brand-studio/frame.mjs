@@ -12,7 +12,7 @@ import { ARRANGEMENTS, BACKGROUNDS, parseCrop } from "./layout.mjs";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 
-const HELP = `brand screen studio: a raw app screenshot on a dusk bot brand background
+const HELP = `brand screen studio: a raw app screenshot on a DuckBot brand background
 
   node scripts/brand-studio/frame.mjs --in RAW.png --out FRAMED.png [--bg 1|2|3]
   node scripts/brand-studio/frame.mjs --in BEFORE.png --in AFTER.png --out PAIR.png --label before --label after [--arrange auto|row|stack]

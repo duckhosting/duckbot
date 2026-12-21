@@ -1,4 +1,4 @@
-// Does a long chat keep its thread across dusk bot's compaction? Runs one checkout's real fold code (server/compaction-summary.ts,
+// Does a long chat keep its thread across DuckBot's compaction? Runs one checkout's real fold code (server/compaction-summary.ts,
 // server/context-rebuild.ts) twice over a synthetic 43-turn chat, then asks a model what it remembers and to carry on.
 //   node --experimental-strip-types scripts/compaction-eval/run.ts --repo <checkout> --label after [--reps 3] [--model gpt-6.2-sol] [--full]
 // The summary helper and the answering model are both --model on the gateway (scripts/memory-eval/sandbox.ts reads its key).
@@ -94,7 +94,7 @@ const TOOLS = [
   { type: "function", function: { name: "read_file", description: "Read a text file on this computer.", parameters: { type: "object", properties: { path: { type: "string" } }, required: ["path"] } } },
   { type: "function", function: { name: "run_command", description: "Run a shell command on this computer.", parameters: { type: "object", properties: { command: { type: "string" } }, required: ["command"] } } },
 ];
-const SYSTEM = "You are dusk bot, Maya's personal assistant. You act with your tools rather than describing what you would do. Today is 20/11/2026.";
+const SYSTEM = "You are DuckBot, Maya's personal assistant. You act with your tools rather than describing what you would do. Today is 20/11/2026.";
 
 async function ask(transcript: Entry[], text: string, archiveDir: string): Promise<{ reply: string; calls: Array<{ name: string; args: string }> }> {
   const messages: ChatMessage[] = [{ role: "system", content: SYSTEM }, ...transcript.map(({ role, text }) => ({ role, content: text })), { role: "user", content: text }];

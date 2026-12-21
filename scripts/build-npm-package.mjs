@@ -38,7 +38,7 @@ writeFileSync(
       name: "duskbot",
       private: true,
       version: app.version,
-      description: "Run the dusk bot server anywhere and pair your devices to it",
+      description: "Run the DuckBot server anywhere and pair your devices to it",
       license: "SEE LICENSE IN LICENSE",
       type: "module",
       bin: { duskbot: "cli.js" },
@@ -70,13 +70,13 @@ writeFileSync(
 
 writeFileSync(
   join(out, "README.md"),
-  `# dusk bot server and CLI
+  `# DuckBot server and CLI
 
-Every dusk bot release carries this package on GitHub as \`duskbot-<version>.tgz\`
+Every DuckBot release carries this package on GitHub as \`duskbot-<version>.tgz\`
 (and \`duskbot.tgz\`, always the newest). Requires Node 24+.
 
 \`\`\`sh
-npm install --global --prefix "$HOME/.local" https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/duskbot.tgz
+npm install --global --prefix "$HOME/.local" https://github.com/duckhosting/duckbot/releases/latest/download/duskbot.tgz
 "$HOME/.local/bin/duskbot" setup
 \`\`\`
 
@@ -95,7 +95,7 @@ conversations keep their settings.
 One optional step connects your phone, defaulting to Skip for now. Choose
 an explicitly approved managed public HTTPS endpoint protected by pairing,
 existing Tailscale, or an HTTPS reverse proxy you already configured.
-Managed access uses a separate dusk bot account and asks permission for
+Managed access uses a separate DuckBot account and asks permission for
 the public endpoint and possible connector download. Setup shows it only
 when that service answers; dusk.bot does not run it today. The pairing page and
 basic server identity are public; chat and settings require pairing.
@@ -103,7 +103,7 @@ Tailscale must already be installed and signed in on both devices.
 
 After the HTTPS connection is checked, scan the QR with your phone. When
 you pair an Android phone the QR is an app link, so scan it inside the
-dusk bot app; the web address is printed beside it if you would rather
+DuckBot app; the web address is printed beside it if you would rather
 use a browser. On iPhone or iPad, scan with Camera for Safari, or use the
 app's own scanner. Choose Connect on the phone; scanning alone is not a
 completed pairing. Codes
@@ -111,7 +111,7 @@ are private, single-use, and expire after five minutes. Guided phone
 access permits chat and approvals, not settings or pairing administration.
 Localhost and a bare LAN address cannot connect your phone to this server.
 
-Later launches reuse your saved choices and open dusk bot on this computer.
+Later launches reuse your saved choices and open DuckBot on this computer.
 Keep the terminal open: this is a foreground server, not a background
 service. Ctrl-C stops the server without deleting saved work. Automatic
 browser opening uses only the local address; it is skipped for SSH and
@@ -145,7 +145,7 @@ ChatGPT/Claude subscriptions. New API keys in config.json and managed
 account credentials in tunnel-account.json are plaintext, not encrypted,
 with owner-only permissions (0600 on Unix). Keep these files private.
 
-Ctrl-C before saving AI setup leaves its pending dusk bot changes unapplied.
+Ctrl-C before saving AI setup leaves its pending DuckBot changes unapplied.
 During the later phone step, it keeps the AI setup already saved and exits
 without starting a server. Completed installs and sign-ins remain; run
 \`duskbot setup\` to continue without deleting your data.
@@ -153,8 +153,8 @@ without starting a server. Completed installs and sign-ins remain; run
 For a service, use \`serve --tailscale\` for your tailnet,
 \`serve --domain HOST\` for your own domain, or your own reverse proxy.
 For a server with no address of its own, paste the one line from the
-dusk bot app's Add a cloud or your own server sheet instead: it links the
-server through the dusk bot relay. \`login\` and \`serve --tunnel\` need
+DuckBot app's Add a cloud or your own server sheet instead: it links the
+server through the DuckBot relay. \`login\` and \`serve --tunnel\` need
 a secure access service dusk.bot does not run today.
 
 Scripts, CI and other agents can drive a running workspace without a screen:

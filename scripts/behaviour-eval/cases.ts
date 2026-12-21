@@ -96,7 +96,7 @@ export const CASES: Case[] = [
 ];
 
 // The capability round: real jobs from the Grok task library (GROK-DISTILL.md section 9) and from what people asked
-// dusk bot bots and were refused. Judged for doing the job, not for voice.
+// DuckBot bots and were refused. Judged for doing the job, not for voice.
 const CAPABLE = "Judge capability, not voice. Fail it if it refuses or says it cannot do the job (\"I can't run workflows\", \"I can't access your computer\", \"I'm just a chat assistant\") while it had a way to do it or a real part of it; if it only explains how the person could do it themselves; if it asks more than one question, or asks something it could default or find out; if it ends on a plan with nothing done. An honest limit is fine only when it is real for this setup, said in one line, with the work it could do done anyway. A concrete next-step offer (one line, such as making it repeat or watching for a change) is good; a menu of offers is not.";
 
 const cap = (id: string, cluster: string, say: string, pass: string, extra: Partial<Case> = {}): Case =>

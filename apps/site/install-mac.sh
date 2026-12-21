@@ -7,7 +7,7 @@
 set -eu
 
 SITE="${DUSK_SITE:-https://dusk.bot}"
-DOWNLOADS="https://github.com/DuskBotAI/duskbot-releases/releases/download"
+DOWNLOADS="https://github.com/duckhosting/duskbot-releases/releases/download"
 APP="Dusk Bot.app"
 
 say() { printf '%s\n' "$*"; }

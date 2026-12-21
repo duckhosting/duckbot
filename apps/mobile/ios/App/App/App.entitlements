@@ -14,8 +14,8 @@
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)bot.dusk.mobile</string>
-		<string>$(AppIdentifierPrefix)bot.dusk.shared</string>
+		<string>$(AppIdentifierPrefix)com.duckhosting.duckbot</string>
+		<string>$(AppIdentifierPrefix)com.duckhosting.duckbot.shared</string>
 	</array>
 </dict>
 </plist>

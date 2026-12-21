@@ -1,4 +1,4 @@
-package bot.dusk.mobile;
+package com.duckhosting.duckbot;
 
 import android.media.AudioAttributes;
 import android.os.Bundle;

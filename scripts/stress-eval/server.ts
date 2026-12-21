@@ -1,4 +1,4 @@
-// A throwaway dusk bot server for the stress eval: its own data dir under --tmp, a port pair in 8900-8999, one
+// A throwaway DuckBot server for the stress eval: its own data dir under --tmp, a port pair in 8900-8999, one
 // OpenAI-compatible engine instance pointed straight at the gateway (streaming, as the app runs it). The key is written
 // only into the sandbox's own config.json (0600) and never printed.
 import { spawn, type ChildProcess } from "node:child_process";

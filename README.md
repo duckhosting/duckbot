@@ -1,28 +1,30 @@
 <div align="center">
 
-<h1>dusk bot</h1>
+<img src="docs/readme/duckbot-logo.png" alt="DuckBot logo" width="140" />
 
-<p><b>The free Grok bot alternative that runs on your own models.</b><br><br>
-Use the ChatGPT, Claude or Grok subscription you already pay for,<br>
+<h1>DuckBot</h1>
+
+<p><b>Your own team of AI bots, in a chat app — built by DuckHost.</b><br><br>
+Use the AI subscription or API key you already pay for,
 and get a team of bots, each with its own memory and computer.</p>
 
 <p>
-<a href="https://dusk.bot/download"><b>Download for Mac, Windows and Linux</b></a> &nbsp;·&nbsp;
-<a href="https://dusk.bot">dusk.bot</a> &nbsp;·&nbsp;
-<a href="https://dusk.bot/docs">Docs</a>
+<a href="https://github.com/duckhosting/duckbot/releases/latest"><b>Download for Mac, Windows, Linux and Android</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/duckhosting/duckbot">github.com/duckhosting/duckbot</a> &nbsp;·&nbsp;
+<a href="https://duckhost.top">duckhost.top</a>
 </p>
 
-<sub><a href="https://github.com/DuskBotAI/duskbot/releases/latest">latest release</a> · free forever for personal use · source available</sub>
+<sub><a href="https://github.com/duckhosting/duckbot/releases/latest">latest release</a> · free for personal use · source available</sub>
 
 </div>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/app-dark.webp"><img src="docs/readme/app-light.webp" alt="The dusk bot app: Dusk, Nova, Echo and Quill in the sidebar, and Nova's chat with a three-day Lisbon plan in a table" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/app-dark.webp"><img src="docs/readme/app-light.webp" alt="The DuckBot app: Dusk, Nova, Echo and Quill in the sidebar, and Nova's chat with a three-day Lisbon plan in a table" width="100%"></picture>
 
 ## What it is
 
-dusk bot is a desktop app where your AI helpers live as contacts. Make a bot, give it a job in plain words, and text it like you would a friend. It does the work on a computer of its own, keeps notes on how you like things done, and stops to ask when something needs a person.
+DuckBot is a desktop app where your AI helpers live as contacts. Make a bot, give it a job in plain words, and text it like you would a friend. It does the work on a computer of its own, keeps notes on how you like things done, and stops to ask when something needs a person.
 
 It runs on the AI you already pay for, with your own sign-in. Bots, chats and files stay on your machine, or on a server you choose.
 
@@ -119,7 +121,7 @@ Ask once and it becomes a routine. Schedules can be `once`, `daily` on chosen we
 </tr>
 </table>
 
-Routines run inside the dusk bot server, next to the bot. A sleeping computer runs nothing, so while it's plugged in the desktop app keeps it awake for the hour before a due routine, and a missed run can still start up to 12 hours late. On dusk cloud or your own server they run around the clock. See [routine schedules](docs/routine-schedules.md).
+Routines run inside the DuckBot server, next to the bot. A sleeping computer runs nothing, so while it's plugged in the desktop app keeps it awake for the hour before a due routine, and a missed run can still start up to 12 hours late. On dusk cloud or your own server they run around the clock. See [routine schedules](docs/routine-schedules.md).
 
 ## Apps and AI
 
@@ -151,11 +153,11 @@ Sign in once with the AI you already pay for and every bot can use it. Give each
 | On your machine | Ollama and LM Studio |
 | Anything else | A custom ACP agent or provider |
 
-Sign-in engines run their own tool loop and get dusk bot's tools (browser, computer, files, apps, memory, other bots) through an MCP server mounted for each turn. API keys and local models run in dusk bot's own loop. One-click apps cover GitHub, Notion, Linear, Airtable, Todoist, Trello, ClickUp, HubSpot, Jira, Shopify, Stripe and Cloudflare, plus Gmail with an app password. dusk bot is an MCP server too: `duskbot mcp`. See [Composio](docs/composio.md), [custom MCP servers](docs/custom-mcp-servers.md) and [dusk bot as an MCP server](docs/mcp-server.md).
+Sign-in engines run their own tool loop and get DuckBot's tools (browser, computer, files, apps, memory, other bots) through an MCP server mounted for each turn. API keys and local models run in DuckBot's own loop. One-click apps cover GitHub, Notion, Linear, Airtable, Todoist, Trello, ClickUp, HubSpot, Jira, Shopify, Stripe and Cloudflare, plus Gmail with an app password. DuckBot is an MCP server too: `duskbot mcp`. See [Composio](docs/composio.md), [custom MCP servers](docs/custom-mcp-servers.md) and [DuckBot as an MCP server](docs/mcp-server.md).
 
 ## Vault and moving in
 
-Save a login once and bots sign in with it without ever seeing it: dusk bot types it in or hands it to a tool, so the value never reaches the AI. Coming from another assistant? Bring your bots, skills and memories along.
+Save a login once and bots sign in with it without ever seeing it: DuckBot types it in or hands it to a tool, so the value never reaches the AI. Coming from another assistant? Bring your bots, skills and memories along.
 
 <table>
 <tr>
@@ -172,7 +174,7 @@ Save a login once and bots sign in with it without ever seeing it: dusk bot type
 
 <table>
 <tr>
-<td width="33%"><img src="docs/readme/shots/onb-welcome.webp" alt="Meet dusk bot: the first screen"></td>
+<td width="33%"><img src="docs/readme/shots/onb-welcome.webp" alt="Meet DuckBot: the first screen"></td>
 <td width="33%"><img src="docs/readme/shots/onb-ai.webp" alt="Connect an AI during the first run"></td>
 <td width="34%"><img src="docs/readme/shots/account.webp" alt="Your account: name, address, dusk cloud plan, Sign out and Manage account"></td>
 </tr>
@@ -193,24 +195,24 @@ Backups are one encrypted file you can move anywhere:
 | --- | --- | --- |
 | Free, no account. Bots work while it's awake. | We host it. Bots keep working with your laptop shut. | Free. One line on Ubuntu or Debian, and bots stay on as long as it does. |
 
-Text your bots from anywhere with the phone app: [iPhone on the App Store](https://apps.apple.com/app/id6834725640) or [Android (.apk)](https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot.apk).
+Text your bots from anywhere with the phone app: [iPhone on the App Store](https://apps.apple.com/app/id6834725640) or [Android (.apk)](https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot.apk).
 
 ## Install
 
-**Mac.** One line in Terminal. It downloads this Mac's build of the latest release, checks it against `SHA256SUMS`, puts dusk bot in Applications and opens it.
+**Mac.** One line in Terminal. It downloads this Mac's build of the latest release, checks it against `SHA256SUMS`, puts DuckBot in Applications and opens it.
 
 ```sh
 curl -fsSL https://dusk.bot/install-mac | sh
 ```
 
-Prefer the DMG? Get [`DuskBot.dmg`](https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot.dmg) for Apple silicon or [`DuskBot-intel.dmg`](https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot-intel.dmg) for Intel, both from the latest release. The Mac app is signed and notarized by Apple, so it opens like any other app.
+Prefer the DMG? Get [`DuckBot.dmg`](https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot.dmg) for Apple silicon or [`DuckBot-intel.dmg`](https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot-intel.dmg) for Intel, both from the latest release. The Mac app is signed and notarized by Apple, so it opens like any other app.
 
-**Windows.** Run [`DuskBot-setup.exe`](https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/DuskBot-setup.exe) from the latest release. Windows 10 or 11, 64-bit, no admin rights. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+**Windows.** Run [`DuckBot-setup.exe`](https://github.com/duckhosting/duckbot/releases/latest/download/DuckBot-setup.exe) from the latest release. Windows 10 or 11, 64-bit, no admin rights. If Windows says it protected your PC, click **More info**, then **Run anyway**.
 
-**Linux.** Ubuntu 24.04, 64-bit, in beta. Get the `.deb` or the `.AppImage` from [the latest release](https://github.com/DuskBotAI/duskbot/releases/latest). See the [Linux guide](docs/linux-desktop.md).
+**Linux.** Ubuntu 24.04, 64-bit, in beta. Get the `.deb` or the `.AppImage` from [the latest release](https://github.com/duckhosting/duckbot/releases/latest). See the [Linux guide](docs/linux-desktop.md).
 
 ```sh
-sudo apt install ./DuskBot-*.deb
+sudo apt install ./DuckBot-*.deb
 ```
 
 Then open the app, sign in to your AI, make a bot and hand it something real. About two minutes.
@@ -222,10 +224,10 @@ you          desktop app · phone · a browser
                │
 the link     1. direct: same machine, ssh, https, tailscale
              2. a Cloudflare tunnel on your server
-             3. the dusk bot relay
+             3. the DuckBot relay
              end to end encrypted
                │
-bot computer dusk bot server on 127.0.0.1:8799
+bot computer DuckBot server on 127.0.0.1:8799
              engines: Claude Code, Codex, Gemini, Grok, ...
              tools:   browser, desktop, files, shell, apps
              data:    ~/.duskbot
@@ -234,8 +236,8 @@ bot computer dusk bot server on 127.0.0.1:8799
 ```
 
 - **The desktop app** (Electron and React) is where you talk. It also owns the local browser views and the desktop driver.
-- **The dusk bot server** (Node) runs on the bot computer: this computer, dusk cloud or your own server. It owns chats, routines, approvals, the vault and the engine processes. Webhooks get their own listener on the next port.
-- **The link** to a remote server tries direct ways first, then the Cloudflare tunnel on your server, then the dusk bot relay. Frames are sealed with AES-256-GCM using a key only your app and your server hold, so the relay passes blobs it can't read. See [the link service](apps/link-service/README.md).
+- **The DuckBot server** (Node) runs on the bot computer: this computer, dusk cloud or your own server. It owns chats, routines, approvals, the vault and the engine processes. Webhooks get their own listener on the next port.
+- **The link** to a remote server tries direct ways first, then the Cloudflare tunnel on your server, then the DuckBot relay. Frames are sealed with AES-256-GCM using a key only your app and your server hold, so the relay passes blobs it can't read. See [the link service](apps/link-service/README.md).
 
 ## Where your data lives
 
@@ -246,14 +248,14 @@ bot computer dusk bot server on 127.0.0.1:8799
 | Vault logins and app tokens | Encrypted files in the data folder, keys beside them as `0600` |
 | Backups | One file, AES-256-GCM, from a password of at least 12 characters |
 | What you say to a bot | Straight from the bot computer to your AI provider, not through us |
-| Usage information | Anonymous usage counts, crash reports and, now and then, a short scrubbed note your own AI writes about how a session went (it reads a few recent messages where your bots run and uses a little of your AI plan; your messages are never sent). On until you turn off "help improve dusk bot" in Settings. The phone app sends none. [What it sends](docs/analytics.md) |
+| Usage information | Anonymous usage counts, crash reports and, now and then, a short scrubbed note your own AI writes about how a session went (it reads a few recent messages where your bots run and uses a little of your AI plan; your messages are never sent). On until you turn off "help improve DuckBot" in Settings. The phone app sends none. [What it sends](docs/analytics.md) |
 
 ## Security
 
 - **Loopback trust.** On your own computer the server trusts loopback as its owner. Browsers never get that trust: a browser signs in once, and tunneled or relayed requests need a paired session.
 - **Pairing.** `duskbot pair` prints a single-use code that lasts 5 minutes. Sessions last 30 days and renew on use. Five wrong codes lock an address out for 10 minutes.
 - **Approvals.** Each bot has a level, from Ask to Full access. Real questions and missing sign-ins always reach you, and sending in your name has its own setting. See [approval levels](docs/approval-levels.md).
-- **Secrets stay out of the model.** dusk bot types a saved login in, or hands a secret to a tool, itself. Values are redacted from chats and logs.
+- **Secrets stay out of the model.** DuckBot types a saved login in, or hands a secret to a tool, itself. Values are redacted from chats and logs.
 - **Sandboxes.** On your server and on dusk cloud, bots run in a bubblewrap sandbox and bot desktops are separate containers. See [bot box](docs/bot-box.md).
 - **What our servers see.** The link service keeps hashed verifiers, public keys and sealed blobs. Phone notifications carry a bot's name, never the message.
 
@@ -265,12 +267,12 @@ Run your bots on a server you look after, so they keep working with the laptop s
 
 ```sh
 curl -fsSL https://dusk.bot/s/<code>/cloudflare | sh   # a Cloudflare tunnel (recommended)
-curl -fsSL https://dusk.bot/s/<code> | sh              # the dusk bot relay
+curl -fsSL https://dusk.bot/s/<code> | sh              # the DuckBot relay
 curl -fsSL https://dusk.bot/s/<code>/tailscale | sh    # your tailnet
 curl -fsSL https://dusk.bot/s/<code>/ssh | sh          # over your SSH port
 ```
 
-It installs dusk bot as `duskbot.service`, links it to your app and sets up the way you picked. The line works once and expires after 30 minutes, and puts `duskbot` on the server's PATH for every login: `duskbot pair --label desktop` there links another computer. By hand, on any machine with Node 24+: `npm install --global --prefix "$HOME/.local" https://github.com/DuskBotAI/duskbot-releases/releases/latest/download/duskbot.tgz`, then `duskbot serve` and `duskbot pair` (the package is on GitHub releases, not the npm registry). Docker Compose lives in [deploy/](deploy/). Never expose port 8799 directly; read [self-hosting](docs/self-hosting.md) first.
+It installs DuckBot as `duskbot.service`, links it to your app and sets up the way you picked. The line works once and expires after 30 minutes, and puts `duskbot` on the server's PATH for every login: `duskbot pair --label desktop` there links another computer. By hand, on any machine with Node 24+: `npm install --global --prefix "$HOME/.local" https://github.com/duckhosting/duckbot/releases/latest/download/duskbot.tgz`, then `duskbot serve` and `duskbot pair` (the package is on GitHub releases, not the npm registry). Docker Compose lives in [deploy/](deploy/). Never expose port 8799 directly; read [self-hosting](docs/self-hosting.md) first.
 
 ## Configuration
 
@@ -294,7 +296,7 @@ Most settings live in the app. These matter when you run the server yourself:
 You need Node 24+, pnpm 10, and one AI tool signed in, like [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex).
 
 ```sh
-git clone https://github.com/DuskBotAI/duskbot.git
+git clone https://github.com/duckhosting/duckbot.git
 cd duskbot
 pnpm install
 pnpm dev:app          # the desktop app, with the server as its child
@@ -316,14 +318,14 @@ More in [development](docs/development.md).
 ```text
 src/              the app UI (React), for the desktop window and the browser
 electron/         the desktop shell: windows, the notch island, updates, the desktop driver
-server/           the dusk bot server: bots, engines, routines, computers, the vault
+server/           the DuckBot server: bots, engines, routines, computers, the vault
 shared/           code the app and the server both use
 apps/
   mobile/         the phone app (Capacitor)
   companion/      the sidecar a phone talks to
   link-service/   pairing and the link for your own server
   cloudflare/     the relay and the Composio broker
-  dashboard/      the dusk bot account and dusk cloud dashboard
+  dashboard/      the DuckBot account and dusk cloud dashboard
   cloud-service/  dusk cloud desktops
   site/           dusk.bot
 skills/           skills that ship with the app
@@ -337,7 +339,7 @@ docs/             guides and references
 <details>
 <summary><b>Is it really free?</b></summary>
 <br>
-Yes, for personal use, with every feature. You only pay for dusk cloud or a work license if you want one. You pay your AI provider on the plan or key you already have; dusk bot never bills you for AI.
+Yes, for personal use, with every feature. You only pay for dusk cloud or a work license if you want one. You pay your AI provider on the plan or key you already have; DuckBot never bills you for AI.
 </details>
 
 <details>
@@ -361,13 +363,13 @@ On this computer, they work while it's awake. Put them on dusk cloud or your own
 <details>
 <summary><b>Can I read and change the code?</b></summary>
 <br>
-Yes. dusk bot is source available under the <a href="LICENSE">PolyForm Noncommercial License</a>: read it, run it, change it and share it (with the license and its required notice) for personal and other noncommercial use. Commercial use needs a <a href="https://dusk.bot/license">separate license</a>. Details in <a href="docs/LICENSING.md">LICENSING</a>.
+Yes. DuckBot is source available under the <a href="LICENSE">PolyForm Noncommercial License</a>: read it, run it, change it and share it (with the license and its required notice) for personal and other noncommercial use. Commercial use needs a <a href="https://dusk.bot/license">separate license</a>. Details in <a href="docs/LICENSING.md">LICENSING</a>.
 </details>
 
 <details>
-<summary><b>Is there a dusk bot token or coin?</b></summary>
+<summary><b>Is there a DuckBot token or coin?</b></summary>
 <br>
-No. dusk bot has no token, and any coin using the name has nothing to do with this project.
+No. DuckBot has no token, and any coin using the name has nothing to do with this project.
 </details>
 
 ## Contributing
@@ -380,4 +382,4 @@ Source available under [PolyForm Noncommercial 1.0.0](LICENSE). Free for persona
 
 <br>
 
-<p align="center"><img src="apps/site/public/landing/art/cat.webp" alt="" width="120"><br><sub>Made at dusk. The bots did most of it. <a href="https://dusk.bot">dusk.bot</a><br>Started as a fork of <a href="https://github.com/milind-soni/OpenMausBot">OpenMausBot</a> (Apache 2.0).</sub></p>
+<p align="center"><img src="apps/site/public/landing/art/cat.webp" alt="" width="120"><br><sub>Built by <a href="https://duckhost.top">DuckHost</a>.<br>Started as a fork of <a href="https://github.com/milind-soni/OpenMausBot">OpenMausBot</a> (Apache 2.0).</sub></p>

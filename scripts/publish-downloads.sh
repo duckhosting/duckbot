@@ -3,7 +3,7 @@
 # /releases/latest/download/ links), and the signed latest.json and SHA256SUMS on dusk.bot through the deployd landing
 # site. run on the Mac after Release published v<version>.
 #   scripts/publish-downloads.sh v0.1.142
-# env: DUSK_DOWNLOADS_REPO (public, default DuskBotAI/duskbot-releases), DUSK_SOURCE_REPO (private, the
+# env: DUSK_DOWNLOADS_REPO (public, default duckhosting/duckbot), DUSK_SOURCE_REPO (private, the
 # release's home), SITE_DIR (default apps/site in this repo), DRY_RUN=1 to stop before uploading,
 # DUSK_MANIFEST_FROM_RELEASE=1 to check against the release's own signed SHA256SUMS and latest.json (a locally signed mac build).
 set -euo pipefail
@@ -11,8 +11,8 @@ set -euo pipefail
 TAG="${1:?usage: publish-downloads.sh v<version>}"
 VERSION="${TAG#v}"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a release tag: $TAG" >&2; exit 2; }
-SOURCE="${DUSK_SOURCE_REPO:-DuskBotAI/duskbot}"
-DOWNLOADS="${DUSK_DOWNLOADS_REPO:-DuskBotAI/duskbot-releases}"
+SOURCE="${DUSK_SOURCE_REPO:-duckhosting/duckbot}"
+DOWNLOADS="${DUSK_DOWNLOADS_REPO:-duckhosting/duckbot}"
 SITE="${SITE_DIR:-$(cd "$(dirname "$0")/.." && pwd)/apps/site}"
 work=$(mktemp -d "${TMPDIR:-/tmp}/dusk-publish.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -41,19 +41,19 @@ fi
 node -e 'const m=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if (m.version!==process.argv[2]) { console.error(`latest.json is for ${m.version}`); process.exit(1); }' "$work/site/latest.json" "$VERSION"
 
 # the phone app and the server/CLI package ride in every release (scripts/release-assets.ts), so self-hosters find them
-for need in DuskBot.apk duskbot.tgz "duskbot-$VERSION.tgz"; do
+for need in DuckBot.apk duskbot.tgz "duskbot-$VERSION.tgz"; do
   [ -s "$work/assets/$need" ] || { echo "$TAG has no $need: add it with scripts/release-assets.ts $VERSION --dir <folder> --pack-cli --carry-apk" >&2; exit 1; }
 done
 
 if [ "${DRY_RUN:-}" = 1 ]; then echo "dry run: verified $TAG (run $run); nothing uploaded"; exit 0; fi
 
 gh repo view "$DOWNLOADS" --json visibility --jq .visibility | grep -qx PUBLIC || { echo "$DOWNLOADS must exist and be public" >&2; exit 1; }
-gh release view "$TAG" --repo "$DOWNLOADS" >/dev/null 2>&1 || gh release create "$TAG" --repo "$DOWNLOADS" --title "dusk bot $VERSION" --notes "dusk bot $VERSION. Download from https://dusk.bot/download"
+gh release view "$TAG" --repo "$DOWNLOADS" >/dev/null 2>&1 || gh release create "$TAG" --repo "$DOWNLOADS" --title "DuckBot $VERSION" --notes "DuckBot $VERSION. Download from https://dusk.bot/download"
 # only what people and the apps fetch: the stable installer names the download page links to, the mac update zips and
 # browser parts the apps fetch by version, the block maps their delta updates read, the checksums, and the signed latest.json (the apps' fallback when dusk.bot
 # does not answer, at /releases/latest/download/latest.json); the versioned copies of the installers stay on the source release
 shopt -s nullglob
-keep=("$work"/assets/DuskBot{.dmg,-intel.dmg,-setup.exe,-amd64.deb,.AppImage,-windows.zip,.apk} "$work"/assets/DuskBot-"$VERSION"-{arm64,x64}.zip "$work"/assets/DuskBot-"$VERSION"-browser-darwin-*.zip "$work"/assets/DuskBot-"$VERSION"-*.blocks "$work"/assets/duskbot{,-"$VERSION"}.tgz)
+keep=("$work"/assets/DuckBot{.dmg,-intel.dmg,-setup.exe,-amd64.deb,.AppImage,-windows.zip,.apk} "$work"/assets/DuckBot-"$VERSION"-{arm64,x64}.zip "$work"/assets/DuckBot-"$VERSION"-browser-darwin-*.zip "$work"/assets/DuckBot-"$VERSION"-*.blocks "$work"/assets/duskbot{,-"$VERSION"}.tgz)
 shopt -u nullglob
 [ "${#keep[@]}" -ge 7 ] || { echo "missing installers in $TAG: ${keep[*]##*/}" >&2; exit 1; }
 gh release upload "$TAG" --repo "$DOWNLOADS" --clobber "${keep[@]}" "$work/site/SHA256SUMS" "$work/site/latest.json"

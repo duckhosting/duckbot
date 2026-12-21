@@ -1,5 +1,5 @@
 // A routine's script check (RoutineProbe kind "script"): one command line run without any AI, its output compared
-// with the last run's or, with `post`, posted as the bot's reply. Only dusk bot's base environment reaches it, never its
+// with the last run's or, with `post`, posted as the bot's reply. Only DuckBot's base environment reaches it, never its
 // keys. Security: under sandbox-exec on macOS and bubblewrap on Linux it writes only to a scratch folder and reads none
 // of the person's keys; it runs bare only where neither exists, and a bwrap the kernel refuses fails the check instead.
 // With `access: "full"` (set only through the person's card) it runs with no fence at all, as the server's user, able
@@ -70,7 +70,7 @@ const linuxFence = () => {
   if (linuxBox === undefined) { const found = whichOnPath("bwrap"); linuxBox = found ? { bwrap: found, works: probeBwrap(found) } : null; }
   return linuxBox;
 };
-export const BWRAP_REFUSED = "bubblewrap is installed but this computer will not let it make the namespaces a script check runs in (on Ubuntu 24.04 it needs an AppArmor profile for bwrap: https://github.com/DuskBotAI/duskbot/blob/main/docs/deploy-vps.md#ubuntu-2404-script-check-sandbox).";
+export const BWRAP_REFUSED = "bubblewrap is installed but this computer will not let it make the namespaces a script check runs in (on Ubuntu 24.04 it needs an AppArmor profile for bwrap: https://github.com/duckhosting/duckbot/blob/main/docs/deploy-vps.md#ubuntu-2404-script-check-sandbox).";
 
 /** A bot box for one spawn (server/bot-box, as background jobs use it on dusk cloud), or null where it is off. */
 export type ScriptBox = (request: BoxRequest) => WrappedSpawn | null;
@@ -197,4 +197,4 @@ export function scriptRoutineRefusal(body: unknown, cloudHome: boolean, owner: b
 }
 
 /** The turn a confirmed script-check card starts, so the bot tells the person the watch is on. */
-export const SCRIPT_CHECK_ON_NOTE = "[dusk bot: the person allowed the script check you asked for, and the automation is on now. Tell them so in one short line, nothing more.]";
+export const SCRIPT_CHECK_ON_NOTE = "[DuckBot: the person allowed the script check you asked for, and the automation is on now. Tell them so in one short line, nothing more.]";

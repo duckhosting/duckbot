@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { PRODUCT_NAME, productName } from "./brand";
 
 describe("product name", () => {
-  it("uses dusk bot", () => {
-    expect(productName()).toBe("dusk bot");
+  it("uses DuckBot", () => {
+    expect(productName()).toBe("DuckBot");
   });
 
   it.each(["index.html", "src/windows/rail.html"])("%s starts with the product name", (page) => {

@@ -20,7 +20,7 @@ import { DESKTOP_RELEASE_KEYS, installKind, LINKED_MARKER, newerVersion, OFFICIA
 export const RELEASE_FEED = "https://dusk.bot/releases";
 export const CHANGELOG_PAGE = "https://dusk.bot/changelog";
 export const SERVER_DOCS = "https://dusk.bot/docs/your-own-server";
-const ISSUES = "https://github.com/DuskBotAI/duskbot";
+const ISSUES = "https://github.com/duckhosting/duckbot";
 /** exit code of `update --check` (and of an `update` that did not install) when a newer release is out */
 export const EXIT_UPDATE_AVAILABLE = 10;
 const LINK_TIMER = "/etc/systemd/system/duskbot-server-update.timer";
@@ -228,7 +228,7 @@ export interface UpdateReport {
 function actionFor(install: UpdateInstall, latest: string, probes: UpdateProbes): UpdateReport["action"] {
   switch (install) {
     case "desktop":
-      return { kind: "app", message: "The dusk bot app runs this server and updates it. Update the app, or get it from https://dusk.bot/download" };
+      return { kind: "app", message: "The DuckBot app runs this server and updates it. Update the app, or get it from https://dusk.bot/download" };
     case "managed":
       return { kind: "managed", message: "dusk cloud keeps this server up to date for you. Nothing to do." };
     case "docker":
@@ -242,7 +242,7 @@ function actionFor(install: UpdateInstall, latest: string, probes: UpdateProbes)
       return { kind: "command", command, message: `This server runs in a container and is updated from the host. In the folder with its compose file, run: ${command}` };
     }
     case "link":
-      return { kind: "automatic", command: `sudo systemctl start ${LINK_UPDATE_SERVICE}`, message: "This server was set up from the dusk bot app and installs new versions itself while no bot is working. It looks every 15 minutes." };
+      return { kind: "automatic", command: `sudo systemctl start ${LINK_UPDATE_SERVICE}`, message: "This server was set up from the DuckBot app and installs new versions itself while no bot is working. It looks every 15 minutes." };
     case "npm": {
       const where = npmInstallOf(probes.serverRoot, probes.platform);
       if (!where) return { kind: "manual", message: `This copy of duskbot does not run from a lasting npm install, so it can't update itself. Install it as ${SERVER_DOCS} shows.` };
@@ -375,7 +375,7 @@ export async function stageNpm(probes: UpdateProbes, release: SignedRelease, say
     if (match) lines.set(match[2]!, match[1]!);
   }
   const listed = cliPackageOf(manifest, latest);
-  const url = listed?.url ?? `https://github.com/DuskBotAI/duskbot-releases/releases/download/v${latest}/duskbot-${latest}.tgz`;
+  const url = listed?.url ?? `https://github.com/duckhosting/duckbot/releases/download/v${latest}/duskbot-${latest}.tgz`;
   let parsed: URL;
   try { parsed = new URL(url); } catch (error) { throw new UpdateError("The release names a download that isn't a web address, so nothing was installed.", error); }
   if (parsed.protocol !== "https:" && !(feed.overridden && parsed.protocol === "http:")) throw new UpdateError("The release names a download that isn't https, so nothing was installed.");
@@ -388,7 +388,7 @@ export async function stageNpm(probes: UpdateProbes, release: SignedRelease, say
   const dir = probes.tmpDir();
   try {
     const file = join(dir, `duskbot-${latest}.tgz`);
-    const label = `Downloading dusk bot ${latest}`;
+    const label = `Downloading DuckBot ${latest}`;
     let shown = 0;
     let got: string;
     if (showProgress) {
@@ -469,10 +469,10 @@ function printReport(report: UpdateReport, probes: UpdateProbes): void {
   const { current, latest } = report;
   if (!latest) return;
   if (!report.available) {
-    probes.log(newerVersion(current, latest) ? `dusk bot ${current} is newer than the latest release (${latest}).` : `dusk bot ${current} is up to date.`);
+    probes.log(newerVersion(current, latest) ? `DuckBot ${current} is newer than the latest release (${latest}).` : `DuckBot ${current} is up to date.`);
     return;
   }
-  probes.log(`dusk bot ${latest} is out (you have ${current}).`);
+  probes.log(`DuckBot ${latest} is out (you have ${current}).`);
   if (report.changes.length) {
     probes.log("");
     probes.log("What's new for your server:");
@@ -509,7 +509,7 @@ export async function runUpdate(args: UpdateArgs, probes: UpdateProbes): Promise
     const where = install === "npm" || install === "link" ? npmInstallOf(probes.serverRoot, probes.platform)?.prefix : undefined;
     const automatic = install === "npm" ? automaticOff(probes.env, probes.dataDir) === null : undefined;
     if (args.json) probes.log(JSON.stringify({ version: probes.current, install, ...(where ? { prefix: where } : {}), ...(automatic === undefined ? {} : { automatic }) }, null, 2));
-    else probes.log(`dusk bot ${probes.current} (${install === "link" ? "linked server" : install}${where ? `, ${where}` : ""}${automatic === undefined ? "" : automatic ? ", updates itself" : ", automatic updates off"})`);
+    else probes.log(`DuckBot ${probes.current} (${install === "link" ? "linked server" : install}${where ? `, ${where}` : ""}${automatic === undefined ? "" : automatic ? ", updates itself" : ", automatic updates off"})`);
     return 0;
   }
   const report: UpdateReport = {
@@ -568,7 +568,7 @@ export async function runUpdate(args: UpdateArgs, probes: UpdateProbes): Promise
         return EXIT_UPDATE_AVAILABLE;
       }
       say("");
-      if (!(await probes.confirm(`Install dusk bot ${latest} now?`))) {
+      if (!(await probes.confirm(`Install DuckBot ${latest} now?`))) {
         say("Nothing was changed.");
         return EXIT_UPDATE_AVAILABLE;
       }
@@ -583,7 +583,7 @@ export async function runUpdate(args: UpdateArgs, probes: UpdateProbes): Promise
     } finally {
       unlock();
     }
-    say(`Installed dusk bot ${report.installed}.`);
+    say(`Installed DuckBot ${report.installed}.`);
     say(restartHint(probes));
     if (args.json) probes.log(JSON.stringify(report, null, 2));
     return 0;

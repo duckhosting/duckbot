@@ -14,7 +14,7 @@ export function tracksOfficialLatest(image: string | undefined): boolean {
 /** written by apps/link-service/install.sh once a server is linked; its duskbot-server-update.timer installs new builds */
 export const LINKED_MARKER = "/var/lib/duskbot-link/linked";
 
-export const LATEST_RELEASE_URL = "https://api.github.com/repos/DuskBotAI/duskbot/releases/latest";
+export const LATEST_RELEASE_URL = "https://api.github.com/repos/duckhosting/duckbot/releases/latest";
 
 export function installKind(input: {
   desktopManaged: boolean;
@@ -99,7 +99,7 @@ export function createUpdateChecker(options: {
       if (!response.ok) throw new Error(`GitHub releases answered ${response.status}. Try again later.`);
       const body = await response.json() as { tag_name?: unknown; draft?: unknown; prerelease?: unknown } | null;
       const tag = typeof body?.tag_name === "string" && /^v(\d+\.\d+\.\d+)$/.exec(body.tag_name);
-      if (!tag || body.draft !== false || body.prerelease !== false) throw new Error("GitHub did not return a stable dusk bot release.");
+      if (!tag || body.draft !== false || body.prerelease !== false) throw new Error("GitHub did not return a stable DuckBot release.");
       return tag[1]!;
     }).catch(error => { release = undefined; throw error; });
     release = { expires: now() + RELEASE_CHECK_TTL_MS, result };
@@ -112,7 +112,7 @@ export function createUpdateChecker(options: {
     if (options.install === "docker" && official) {
       const latest = await stableRelease();
       const result = { ...base, latest, available: newerVersion(latest, options.current),
-        releaseUrl: `https://github.com/DuskBotAI/duskbot/releases/tag/v${latest}` };
+        releaseUrl: `https://github.com/duckhosting/duckbot/releases/tag/v${latest}` };
       if (!image) return result;
       return tracksOfficialLatest(image)
         ? { ...result, command: "docker compose pull dusk && docker compose up -d" }
@@ -130,7 +130,7 @@ export function createUpdateChecker(options: {
     if (options.install === "npm") {
       if (!latest) return base;
       return newerVersion(latest, options.current)
-        ? { ...base, latest, available: true, releaseUrl: `https://github.com/DuskBotAI/duskbot/releases/tag/v${latest}`, command: "duskbot update", restart: !options.linked }
+        ? { ...base, latest, available: true, releaseUrl: `https://github.com/duckhosting/duckbot/releases/tag/v${latest}`, command: "duskbot update", restart: !options.linked }
         : { ...base, latest };
     }
     return latest && newerVersion(latest, options.current) ? { ...base, latest, available: true, releaseUrl: DESKTOP_DOWNLOAD_URL } : base;

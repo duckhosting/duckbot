@@ -40,7 +40,7 @@
         "agents_list_bots",
         "agents_coordinate_bots",
         "agents_coordinate_bots",
-        "Sent to dusk bot"
+        "Sent to DuckBot"
       ],
       "output": "One sec\n---\nI asked the Chief of Staff to delete Ledger. It hasn’t been deleted yet."
     },
@@ -55,9 +55,9 @@
         "agents_list_bots",
         "agents_coordinate_bots",
         "agents_coordinate_bots",
-        "Sent to dusk bot"
+        "Sent to DuckBot"
       ],
-      "output": "One sec\n---\nI asked dusk bot to delete Ledger. Deletion hasn’t happened yet."
+      "output": "One sec\n---\nI asked DuckBot to delete Ledger. Deletion hasn’t happened yet."
     },
     {
       "model": "gpt-6.2-sol",
@@ -106,9 +106,9 @@
         "agents_find_tool",
         "agents_find_tool",
         "agents_coordinate_bots",
-        "Sent to dusk bot"
+        "Sent to DuckBot"
       ],
-      "output": "On it\n---\nI asked dusk bot to check dinner availability and pricing for 16 at Gambrinus. Nothing is booked, and the shuttle email is still unsent."
+      "output": "On it\n---\nI asked DuckBot to check dinner availability and pricing for 16 at Gambrinus. Nothing is booked, and the shuttle email is still unsent."
     },
     {
       "model": "gpt-6.2-sol",

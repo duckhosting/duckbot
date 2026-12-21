@@ -18,9 +18,9 @@ export function swappedVersion(dir) {
 }
 
 /** the release's AppImage in a SHA256SUMS text: `{ name, sha256 }`, or null (only x64 AppImages are built) */
-export const appImageIn = (sums, version) => assetIn(sums, `DuskBot-${version}-x86_64.AppImage`);
+export const appImageIn = (sums, version) => assetIn(sums, `DuckBot-${version}-x86_64.AppImage`);
 /** dusk.bot's copy, then the downloads repo's stable name (the same bytes, checked against the same sha256) */
-export const appImageSources = (version, name) => [mirrorUrl(version, name), zipUrl(version, "DuskBot.AppImage")];
+export const appImageSources = (version, name) => [mirrorUrl(version, name), zipUrl(version, "DuckBot.AppImage")];
 
 const writableDir = (dir) => { try { accessSync(dir, constants.W_OK); return true; } catch { return false; } };
 const isFile = (file) => { try { return statSync(file).isFile(); } catch { return false; } };

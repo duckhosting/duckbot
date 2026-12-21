@@ -57,7 +57,7 @@ done
 [ -n "$built" ] || { echo "error: gradle finished but no apk in $built_dir" >&2; exit 1; }
 
 mkdir -p "$out_dir"
-apk="$out_dir/dusk-bot-$DUSK_ANDROID_VERSION_NAME.apk"
+apk="$out_dir/DuckBot-$DUSK_ANDROID_VERSION_NAME.apk"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 aligned="$work/aligned.apk"

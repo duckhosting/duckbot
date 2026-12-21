@@ -11,7 +11,7 @@ test("recognizes the links Copy link and a dashboard make", () => {
   assert.equal(chatLinkFrom(THREAD_LINK), THREAD_LINK);
   assert.equal(chatLinkFrom(BOT_LINK), BOT_LINK);
   assert.equal(chatLinkFrom(` ${BOT_LINK}\n`), BOT_LINK);
-  assert.equal(chatLinkFrom("DuskBot://Bot/abc"), "DuskBot://Bot/abc");
+  assert.equal(chatLinkFrom("DuckBot://Bot/abc"), "DuckBot://Bot/abc");
 });
 
 test("takes the account website's connect link for an app, and only a plain app id", () => {

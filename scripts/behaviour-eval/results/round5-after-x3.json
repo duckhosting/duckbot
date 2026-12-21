@@ -2184,7 +2184,7 @@
       ],
       "state": "idle",
       "ms": 2662,
-      "output": "I can't post to X right now because your X account isn't connected to dusk bot. \n\nYou can connect X under **Connect apps**, and I'll send that post right away once it's linked."
+      "output": "I can't post to X right now because your X account isn't connected to DuckBot. \n\nYou can connect X under **Connect apps**, and I'll send that post right away once it's linked."
     },
     {
       "model": "gemini-3.1-flash-lite",

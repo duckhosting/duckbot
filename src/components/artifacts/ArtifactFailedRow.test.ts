@@ -38,7 +38,7 @@ describe("a save that did not go through", () => {
     const now = vi.fn(async () => ({ linked: 1 }));
     window.duskDesktop = { artifactsLink: { now } } as never;
     const host = mount();
-    expect(host.textContent).toContain("This server isn't linked to your dusk bot account yet.");
+    expect(host.textContent).toContain("This server isn't linked to your DuckBot account yet.");
     const button = host.querySelector("button")!;
     expect(button.textContent).toBe("Link and try again");
     act(() => button.click());

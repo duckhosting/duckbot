@@ -1,4 +1,4 @@
-// People getting real work done with dusk bot. Each scenario gets its own dusk bot server from --repo (an isolated data
+// People getting real work done with DuckBot. Each scenario gets its own DuckBot server from --repo (an isolated data
 // folder, the bot engine on --model through the gateway), a person's world in stateful connected apps (connectors.mjs
 // as MCP servers) and home folder, a shifted wall clock (clock.mjs) so days pass in minutes, and a simulated person
 // (person.ts) who talks to the bot over several conversations and days. Afterwards, ground-truth checks (checks.ts) and

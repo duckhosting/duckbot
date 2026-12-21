@@ -291,7 +291,7 @@ export class DuskModelCatalog {
       const response = await (this.options.fetch ?? fetch)(url, {
         headers: {
           accept: "application/json",
-          "user-agent": "dusk bot",
+          "user-agent": "DuckBot",
           ...(cached?.etag ? { "if-none-match": cached.etag } : {}),
           ...(cached?.lastModified ? { "if-modified-since": cached.lastModified } : {}),
         },

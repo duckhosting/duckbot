@@ -1,4 +1,4 @@
-package bot.dusk.mobile;
+package com.duckhosting.duckbot;
 
 import android.os.Build;
 import android.view.HapticFeedbackConstants;

@@ -125,7 +125,7 @@ describe("full backup Settings in the real renderer", () => {
     const evidence = join(ROOT, ".dusk-scratch", "verify-evidence", "workspace-backup-preview.png");
     await ui("screenshot", "--out", evidence);
     await click("Replace installation");
-    await expect.poll(snapshot, { timeout: 10_000 }).toContain("Fully quit dusk bot");
+    await expect.poll(snapshot, { timeout: 10_000 }).toContain("Fully quit DuckBot");
     expect(await evaluate("window.backupFixture.calls.find(call => call.path.endsWith('/restore')).body")).toEqual({ id: "validated-stage", confirmation: "REPLACE" });
     expect(await evaluate("window.backupFixture.calls.find(call => call.path.endsWith('/upload')).rawFile")).toBe(true);
     expect(await evaluate("localStorage.getItem('dusk-pending-workspace-restore')")).toBe("validated-stage");

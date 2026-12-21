@@ -89,7 +89,7 @@ export function sourcesFor(file: ModelFile, mirror: string | null): string[] {
 export function defaultModelDir(env: NodeJS.ProcessEnv = process.env, platform: NodeJS.Platform = process.platform): string {
   if (env.DUSK_VOICE_MODELS_DIR) return env.DUSK_VOICE_MODELS_DIR;
   const home = homedir();
-  if (platform === "darwin") return path.join(home, "Library", "Caches", "bot.dusk.app", "voice");
+  if (platform === "darwin") return path.join(home, "Library", "Caches", "com.duckhosting.duckbot", "voice");
   if (platform === "win32") return path.join(env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "duskbot", "voice");
   return path.join(env.XDG_CACHE_HOME || path.join(home, ".cache"), "duskbot", "voice");
 }

@@ -23,13 +23,13 @@ const version = (app) => run("/usr/bin/plutil", ["-extract", "CFBundleShortVersi
 const say = (line) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${line}`);
 
 say(`work folder ${work}, rollout bucket ${bucket}`);
-const oldZip = join(work, `DuskBot-${from}-${arch}.zip`);
+const oldZip = join(work, `DuckBot-${from}-${arch}.zip`);
 say(`REAL download of the published ${from} build`);
-run("/usr/bin/curl", ["-fsSL", "--retry", "3", "-o", oldZip, zipUrl(from, `DuskBot-${from}-${arch}.zip`)]);
+run("/usr/bin/curl", ["-fsSL", "--retry", "3", "-o", oldZip, zipUrl(from, `DuckBot-${from}-${arch}.zip`)]);
 mkdirSync(join(work, "Applications"));
 run("/usr/bin/ditto", ["-x", "-k", oldZip, join(work, "Applications")]);
 rmSync(oldZip);
-const installed = join(work, "Applications", "Dusk Bot.app");
+const installed = join(work, "Applications", "DuckBot.app");
 const current = version(installed);
 const shown = spawnSync("/usr/bin/codesign", ["-d", "-r-", installed], { encoding: "utf8" });
 const requirement = /^designated => (.+)$/m.exec(`${shown.stdout}\n${shown.stderr}`)?.[1] ?? "";
@@ -73,14 +73,14 @@ const squirrel = Object.assign(new EventEmitter(), {
       writeFileSync(zip, Buffer.from(await (await fetch(feed.url)).arrayBuffer()));
       mkdirSync(staged);
       run("/usr/bin/ditto", ["-x", "-k", zip, staged]);
-      run("/usr/bin/codesign", ["--verify", "--deep", "--strict", `-R=${requirement}`, join(staged, "Dusk Bot.app")]);
+      run("/usr/bin/codesign", ["--verify", "--deep", "--strict", `-R=${requirement}`, join(staged, "DuckBot.app")]);
       say(`REAL codesign: the new app satisfies the running app's designated requirement (Squirrel.Mac's check)`);
       this.emit("update-downloaded");
     })().catch((error) => this.emit("error", error));
   },
   quitAndInstall() {
     renameSync(installed, `${installed}.old`);
-    renameSync(join(staged, "Dusk Bot.app"), installed);
+    renameSync(join(staged, "DuckBot.app"), installed);
     rmSync(`${installed}.old`, { recursive: true, force: true });
     this.swapped = version(installed);
   },

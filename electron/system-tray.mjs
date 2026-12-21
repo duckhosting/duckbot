@@ -25,11 +25,11 @@ export function createSystemTray({ Tray, Menu, nativeImage, resourcesDir, platfo
     win.focus();
     return true;
   };
-  tray.setToolTip("dusk bot");
+  tray.setToolTip("DuckBot");
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: "Open dusk bot", click: show },
+    { label: "Open DuckBot", click: show },
     { type: "separator" },
-    { label: "Quit dusk bot", click: onQuit },
+    { label: "Quit DuckBot", click: onQuit },
   ]));
   tray.on("click", show);
   tray.on("double-click", show);

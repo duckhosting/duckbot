@@ -16,12 +16,12 @@ const pair = generateKeyPairSync("ed25519");
 const testKey = { kid: "rel-test", x: pair.publicKey.export({ format: "jwk" }).x! };
 const signingKey = `rel-test:${pair.privateKey.export({ format: "der", type: "pkcs8" }).toString("base64url")}`;
 const sign = (version: string, kind: "desktop" | "home-package" = "desktop") =>
-  ({ v: 1, signature: signRelease({ kind, name: "dusk bot", version, sha256: "a".repeat(64), signedAt: 1 }, signingKey) });
+  ({ v: 1, signature: signRelease({ kind, name: "DuckBot", version, sha256: "a".repeat(64), signedAt: 1 }, signingKey) });
 
 describe("server update check", () => {
   it("tells how this server was installed", () => {
     const none = () => false;
-    const root = ["", "srv", "dusk bot", "server"].join(sep);
+    const root = ["", "srv", "DuckBot", "server"].join(sep);
     expect(installKind({ desktopManaged: true, managed: false, serverRoot: root, exists: () => true })).toBe("desktop");
     expect(installKind({ desktopManaged: false, managed: true, serverRoot: root, exists: () => true })).toBe("managed");
     expect(installKind({ desktopManaged: false, managed: false, serverRoot: root, exists: (path) => path === "/.dockerenv" })).toBe("docker");
@@ -35,12 +35,12 @@ describe("server update check", () => {
   });
 
   it("identifies only this fork as its release repository", () => {
-    expect(LATEST_RELEASE_URL).toBe("https://api.github.com/repos/DuskBotAI/duskbot/releases/latest");
+    expect(LATEST_RELEASE_URL).toBe("https://api.github.com/repos/duckhosting/duckbot/releases/latest");
   });
 
   it("never checks public feeds or suggests upstream install commands for installs without an official Compose image", async () => {
     const fetchRelease = vi.fn(async () => new Response(JSON.stringify({
-      tag_name: "v999.0.0", html_url: "https://github.com/DuskBotAI/duskbot/releases/tag/v999.0.0",
+      tag_name: "v999.0.0", html_url: "https://github.com/duckhosting/duckbot/releases/tag/v999.0.0",
     })));
     vi.stubGlobal("fetch", fetchRelease);
     const installs: InstallKind[] = ["managed", "docker", "podman", "git", "unknown"];
@@ -58,7 +58,7 @@ describe("server update check", () => {
     const fetch = vi.fn(async () => Response.json({ ...release, html_url: "https://elsewhere.invalid" }));
     const check = createUpdateChecker({ current: "0.2.22", install: "docker", composeImage, fetch });
     const [result] = await Promise.all([check(), check()]);
-    expect(result).toMatchObject({ available: true, latest: "0.2.23", releaseUrl: "https://github.com/DuskBotAI/duskbot/releases/tag/v0.2.23" });
+    expect(result).toMatchObject({ available: true, latest: "0.2.23", releaseUrl: "https://github.com/duckhosting/duckbot/releases/tag/v0.2.23" });
     expect(fetch).toHaveBeenCalledExactlyOnceWith(LATEST_RELEASE_URL, expect.objectContaining({ redirect: "error" }));
     for (const current of ["0.2.23", "0.2.24"]) {
       expect(await createUpdateChecker({ current, install: "docker", composeImage, fetch })()).toMatchObject({ available: false, latest: "0.2.23" });
@@ -81,7 +81,7 @@ describe("server update check", () => {
     expect(result).toMatchObject({ pinned, available: true });
     expect(result).not.toHaveProperty("command");
     expect(await createUpdateChecker({ current: "0.2.22", install: "docker", releaseImage: "ghcr.io/duskbotai/duskbot", fetch })())
-      .toEqual({ current: "0.2.22", install: "docker", latest: "0.2.23", available: true, releaseUrl: "https://github.com/DuskBotAI/duskbot/releases/tag/v0.2.23" });
+      .toEqual({ current: "0.2.22", install: "docker", latest: "0.2.23", available: true, releaseUrl: "https://github.com/duckhosting/duckbot/releases/tag/v0.2.23" });
     for (const [install, image] of [["managed", composeImage], ["docker", "custom/server:latest"]] as const) {
       expect(await createUpdateChecker({ current: "0.2.22", install, composeImage: image, fetch })()).toEqual({ current: "0.2.22", install, available: false });
     }
@@ -116,7 +116,7 @@ describe("desktop update check", () => {
     ["the same release", () => sign("0.1.141")],
     ["another kind of artifact", () => sign("0.1.150", "home-package")],
     ["an unknown key", () => ({ v: 1, signature: sign("0.1.150").signature.replace("r1.rel-test.", "r1.rel-other.") })],
-    ["a tampered version", () => { const parts = sign("0.1.150").signature.split("."); parts[2] = Buffer.from(JSON.stringify({ v: 1, kind: "desktop", name: "dusk bot", version: "9.9.9", sha256: "a".repeat(64), signedAt: 1 })).toString("base64url"); return { v: 1, signature: parts.join(".") }; }],
+    ["a tampered version", () => { const parts = sign("0.1.150").signature.split("."); parts[2] = Buffer.from(JSON.stringify({ v: 1, kind: "desktop", name: "DuckBot", version: "9.9.9", sha256: "a".repeat(64), signedAt: 1 })).toString("base64url"); return { v: 1, signature: parts.join(".") }; }],
     ["an unsigned answer", () => ({ v: 1, version: "9.9.9" })],
   ])("offers nothing for %s", async (_name, body) => {
     const check = createUpdateChecker({ current: "0.1.141", install: "desktop", fetch: async () => new Response(JSON.stringify(body())), keys: [testKey] });
@@ -133,7 +133,7 @@ describe("desktop update check", () => {
     const fetchManifest = vi.fn(async () => new Response(JSON.stringify(sign("0.2.33"))));
     expect(await createUpdateChecker({ current: "0.2.31", install: "npm", fetch: fetchManifest, keys: [testKey] })()).toEqual({
       current: "0.2.31", install: "npm", latest: "0.2.33", available: true,
-      releaseUrl: "https://github.com/DuskBotAI/duskbot/releases/tag/v0.2.33", command: "duskbot update", restart: true,
+      releaseUrl: "https://github.com/duckhosting/duckbot/releases/tag/v0.2.33", command: "duskbot update", restart: true,
     });
     expect(fetchManifest).toHaveBeenCalledWith(DESKTOP_MANIFEST_URL, expect.objectContaining({ redirect: "error" }));
     // a linked server installs it itself, with its own restart
@@ -156,13 +156,13 @@ describe("desktop update check", () => {
 
   it("builds a manifest over the installers that the app accepts", () => {
     const dir = mkdtempSync(join(tmpdir(), "dusk-release-"));
-    writeFileSync(join(dir, "DuskBot-0.1.150-arm64.dmg"), "mac");
-    writeFileSync(join(dir, "DuskBot-0.1.150-setup.exe"), "win");
-    writeFileSync(join(dir, "DuskBot.dmg"), "mac");
-    writeFileSync(join(dir, "DuskBot.apk"), "android");
+    writeFileSync(join(dir, "DuckBot-0.1.150-arm64.dmg"), "mac");
+    writeFileSync(join(dir, "DuckBot-0.1.150-setup.exe"), "win");
+    writeFileSync(join(dir, "DuckBot.dmg"), "mac");
+    writeFileSync(join(dir, "DuckBot.apk"), "android");
     writeFileSync(join(dir, "notes.txt"), "ignored");
     const sums = sha256sums(dir);
-    expect(sums.trim().split("\n").map((line) => line.split("  ")[1])).toEqual(["DuskBot-0.1.150-arm64.dmg", "DuskBot-0.1.150-setup.exe", "DuskBot.apk", "DuskBot.dmg"]);
+    expect(sums.trim().split("\n").map((line) => line.split("  ")[1])).toEqual(["DuckBot-0.1.150-arm64.dmg", "DuckBot-0.1.150-setup.exe", "DuckBot.apk", "DuckBot.dmg"]);
     vi.stubEnv("DUSK_RELEASE_PUBLIC_KEYS", `${testKey.kid}:${testKey.x}`);
     const manifest = releaseManifest(sums, "0.1.150", signingKey);
     vi.unstubAllEnvs();

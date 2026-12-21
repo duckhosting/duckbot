@@ -133,7 +133,7 @@ describe("the sidebar's feedback and update spot", () => {
   });
 
   it("on Windows and Linux: Download with its version, which opens that installer", async () => {
-    now = { ready: null, available: "0.2.7", progress: null, mode: "notice", manual: { version: "0.2.7", url: "https://dusk.bot/releases/0.2.7/DuskBot-0.2.7-setup.exe" } };
+    now = { ready: null, available: "0.2.7", progress: null, mode: "notice", manual: { version: "0.2.7", url: "https://dusk.bot/releases/0.2.7/DuckBot-0.2.7-setup.exe" } };
     await mount();
     expect(spot()?.dataset.appUpdateState).toBe("manual");
     expect(spot()?.textContent).toBe("Download 0.2.7");

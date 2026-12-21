@@ -35,7 +35,7 @@ const MAX_BACKOFF_MS = 60 * 60_000;
 const STAGED_FRESH_MS = 60 * 60_000;
 
 export interface CodexUpkeepDeps {
-  /** Codex is set up in dusk bot here (an enabled engine on the default `codex` command) and signed in. */
+  /** Codex is set up in DuckBot here (an enabled engine on the default `codex` command) and signed in. */
   inUse(): boolean;
   /** The version of the copy the engines run, null when none answers. */
   installedVersion(): Promise<string | null>;

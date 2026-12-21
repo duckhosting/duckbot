@@ -22,7 +22,7 @@ type HopNote = { code: string; device: Device["device"]; created?: true; next?: 
 const onPhone = () => /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const ownPath = (next?: string) => Boolean(next && next !== "/" && next.startsWith("/") && !next.startsWith("//"));
 
-/** the app's own link: it brings dusk bot forward (the app already signed itself in, so coming back is optional) */
+/** the app's own link: it brings DuckBot forward (the app already signed itself in, so coming back is optional) */
 export const APP_LINK = "duskbot://open";
 /** tries the app's link once; a browser without the app installed simply stays here */
 /** opens the app straight away, with no click: a top-level navigation to its link, which browsers hand to the app and
@@ -61,7 +61,7 @@ export function DeviceApprovalPage() {
       let note: HopNote | null = null;
       try { note = JSON.parse(sessionStorage.getItem(HOP_KEY) ?? "null") as HopNote | null; sessionStorage.removeItem(HOP_KEY); } catch {}
       const mine = note?.code === code ? note : null;
-      setFound({ device: mine?.device ?? { name: "dusk bot", platform: "" }, userCode: code, expiresAt: 0 });
+      setFound({ device: mine?.device ?? { name: "DuckBot", platform: "" }, userCode: code, expiresAt: 0 });
       void signedIn(mine ?? {});
       return;
     }
@@ -112,9 +112,9 @@ export function DeviceApprovalPage() {
         ) : state === "approved" ? (
           <>
             <h1 className="text-20 font-medium text-ink">you're signed in</h1>
-            <p className="mt-1.5 text-14 leading-[1.55] text-ink-3">{found.device.name} signs itself in, there's nothing else to do here. open dusk bot when you like, or close this tab.</p>
+            <p className="mt-1.5 text-14 leading-[1.55] text-ink-3">{found.device.name} signs itself in, there's nothing else to do here. open DuckBot when you like, or close this tab.</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={APP_LINK} data-back-to-app="" className="press hover-btn inline-flex h-10 items-center rounded-full bg-ink px-4.5 text-14 font-medium text-bg">open dusk bot</a>
+              <a href={APP_LINK} data-back-to-app="" className="press hover-btn inline-flex h-10 items-center rounded-full bg-ink px-4.5 text-14 font-medium text-bg">open DuckBot</a>
             </div>
           </>
         ) : state === "denied" ? (
