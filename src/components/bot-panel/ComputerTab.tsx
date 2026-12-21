@@ -215,7 +215,7 @@ function cloudCta({ bots, anchor, step, there, asleep, title, body, action, labe
   );
 }
 
-/** Moving a bot from a server to dusk cloud; in a group chat, one card for all of its bots. A server is always on, so the
+/** Moving a bot from a server to Duck Cloud; in a group chat, one card for all of its bots. A server is always on, so the
  * offer is no upkeep, never "it never sleeps". */
 function CloudDesktopCta({ bots, stage, label }: { bots: readonly Bot[]; stage: CloudMoveStage | null; label: string }) {
   const there = stage === "moved" || stage === "open";
@@ -233,7 +233,7 @@ function CloudDesktopCta({ bots, stage, label }: { bots: readonly Bot[]; stage: 
 
 export type CloudCtaStep = "get" | "move" | "moving" | "switch";
 
-/** Where a bot on this computer stands with dusk cloud: no cloud yet, a cloud to move to, on its way, or already there. */
+/** Where a bot on this computer stands with Duck Cloud: no cloud yet, a cloud to move to, on its way, or already there. */
 export function cloudCtaStep(stage: CloudMoveStage | null): CloudCtaStep {
   if (stage === null || stage === "buy" || stage === "elsewhere") return "get";
   if (stage === "moved" || stage === "open") return "switch";
@@ -241,7 +241,7 @@ export function cloudCtaStep(stage: CloudMoveStage | null): CloudCtaStep {
   return "move";
 }
 
-/** dusk cloud for a bot on this computer, and the one next step. `group`: a group chat's bots, one card for all of them. */
+/** Duck Cloud for a bot on this computer, and the one next step. `group`: a group chat's bots, one card for all of them. */
 export function CloudCtaCard({ bot, group, stage, cloudDesktop }: { bot: Bot; group?: readonly Bot[]; stage: CloudMoveStage | null; cloudDesktop: CloudDesktopRow | null }) {
   const { dispatch } = useStore();
   const [hopping, setHopping] = useState(false);
@@ -288,16 +288,16 @@ export function ComputerTab({ bot, derived, cloudFor }: {
   const stage = cloudDesktop ? cloudMoveStage(cloudDesktop.view, cloudDesktop.keep) : desktopShowsOtherServer() ? "elsewhere" : null;
   const cloudBots = (cloudFor ?? [bot]).filter((one) => one.yourAccess !== "view");
   const local = isLocalHost(host);
-  // a bot on a server moves to cloud desktop; one on dusk cloud that came from this computer can go back
+  // a bot on a server moves to cloud desktop; one on Duck Cloud that came from this computer can go back
   const toCloud = cloudBots.length > 0 && !local && host.kind !== "cloud" && stage !== null;
   const cloudLabel = stage === "preparing" || stage === "moving" ? t("runsOn.movingCloud")
     : stage === "moved" || stage === "open" ? t("runsOn.openCloud")
     : stage === "coming-back" ? t("runsOn.movingBack") : t("runsOn.moveDuskCloud");
   const shown = report?.botId === bot.id ? report : null;
   const detail = shown?.detail ?? null;
-  // only dusk cloud offers to add a computer; anywhere else a bot with none shows its browser and the cloud card
+  // only Duck Cloud offers to add a computer; anywhere else a bot with none shows its browser and the cloud card
   const addComputer = host.kind === "cloud";
-  // a bot leads with its browser on this computer, and on a server when its computer is that browser; the dusk cloud card follows it
+  // a bot leads with its browser on this computer, and on a server when its computer is that browser; the Duck Cloud card follows it
   const cloudOffer = local && cloudBots.length > 0 && !storeApp() && <CloudCtaCard bot={cloudBots[0]!} group={cloudBots} stage={stage} cloudDesktop={cloudDesktop} />;
   const ownScreen = current === "vm" || liveSurface === "vm" || ownsCloudDesktop(bot, state.config) || (!local && current !== "browser");
   const signInBrowser = state.signInFocus?.botId === bot.id && !state.signInFocus.consumed && state.signInFocus.place === "browser";

@@ -1,4 +1,4 @@
-// "Let my cloud bots use this Mac" (docs/cloud-uses-mac.md): this app serves its own dusk cloud's bots through the
+// "Let my cloud bots use this Mac" (docs/cloud-uses-mac.md): this app serves its own Duck Cloud's bots through the
 // same poller and executor a linked VPS uses (mac-control.mjs), with every job sealed to this Mac and signed by the
 // cloud's link key, and checked here against the person's switch and allowed folders before it runs.
 //
@@ -30,7 +30,7 @@ export const SCREEN_NOT_READY = "Computer control is not on in DuckBot on this c
 const KEY_RETRY_MS = 10 * 60_000;
 const ACCESS_ASK_MS = 10 * 60_000;
 
-export const CLOUD_MAC_SEAL_INFO = "dusk cloud mac v1";
+export const CLOUD_MAC_SEAL_INFO = "Duck Cloud mac v1";
 export const cloudMacSignedBytes = (envelope) => `dusk-mac-job-v1\n${envelope.mac}\n${envelope.eph}\n${envelope.iv}\n${envelope.data}`;
 export const cloudMacJobAad = (mac, eph) => `job\n${mac}\n${eph}`;
 export const cloudMacOutcomeAad = (jobId) => `outcome\n${jobId}`;
@@ -243,8 +243,8 @@ export function createCloudMac(deps) {
     const place = deps.cloud();
     const cloud = !place.origin ? "none" : !place.awake ? "asleep" : refused ? "refused" : now() - lastOkAt < CONNECTED_MS ? "connected" : "connecting";
     const problem = !enabled ? null
-      : cloud === "none" ? "You have no dusk cloud on this account yet."
-        : cloud === "asleep" ? "Your dusk cloud is asleep; it reaches this Mac again once it wakes."
+      : cloud === "none" ? "You have no Duck Cloud on this account yet."
+        : cloud === "asleep" ? "Your Duck Cloud is asleep; it reaches this Mac again once it wakes."
           : cloud === "refused" ? refused : null;
     const screenReady = deps.screen?.available() === true;
     const onScreen = [...busy.values()].find((entry) => entry.work.tool === "mac_screen")?.work.bot
@@ -337,7 +337,7 @@ export function createCloudMac(deps) {
     open: (body) => seal.open(body?.sealed, linkKey),
     state: (state, why) => {
       if (state === "connected") { lastOkAt = now(); if (refused) { refused = null; changed(); } }
-      else if (state === "refused") { refused = why || "Your dusk cloud does not take this Mac's work yet; it may need an update."; changed(); }
+      else if (state === "refused") { refused = why || "Your Duck Cloud does not take this Mac's work yet; it may need an update."; changed(); }
     },
   });
 
@@ -357,7 +357,7 @@ export function createCloudMac(deps) {
       const key = await deps.linkKey().catch(() => null);
       if (keyOrigin !== target) return;
       if (isLinkKey(key)) { linkKey = key; refused = null; }
-      else refused = "Your dusk cloud needs an update before it can use this Mac.";
+      else refused = "Your Duck Cloud needs an update before it can use this Mac.";
       changed();
     }
     if (origin && origin !== target) {

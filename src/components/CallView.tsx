@@ -115,7 +115,7 @@ export function CallTargetButton({
   const supported = builtInVoice || (capabilitiesReady && !capabilityHelp);
   const everyTargetHasVoice = voices.length > 0 && voices.every((voice) => Boolean(voice));
   useDeviceVoiceAvailable();
-  // a provider picked without its key, or a server with no voice (a dusk cloud, a Windows PC): this device's voice speaks
+  // a provider picked without its key, or a server with no voice (a Duck Cloud, a Windows PC): this device's voice speaks
   const localVoice = builtInVoice || state.config?.tts?.standIn === "system" || localSystemVoiceActive(state.config?.tts, everyTargetHasVoice ? voices[0] : undefined);
   const configured = localVoice || Boolean(state.config?.tts?.configured);
   const voiceReady =

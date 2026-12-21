@@ -16,7 +16,7 @@ import { endCall } from "@/lib/call";
 import { activityPreview } from "@/lib/failed-turn";
 import { configureLiveMedia, resetLiveMedia, startLiveCall } from "@/lib/live-call-media";
 
-const FAILED = { name: "error: this computer isn't a place on your dusk cloud: its bots run in the cloud.", ok: false };
+const FAILED = { name: "error: this computer isn't a place on your Duck Cloud: its bots run in the cloud.", ok: false };
 const plainLine = (tool: typeof FAILED) => activityPreview(tool, undefined).replaceAll("'", "&#x27;");
 
 const bot = (overrides: Partial<Bot> = {}): Bot => ({

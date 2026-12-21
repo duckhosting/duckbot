@@ -125,8 +125,8 @@ describe("mascotBody", () => {
     expect(parseBotProfilePatch({ mascotBody: "hexagram" } as never, true)).toEqual({
       ok: false,
       error:
-        "mascotBody must be kit, pip, hop, bruin, boo, mochi, loaf, cheep, ribbit, goo, puff, sprout, drip, hearty, starry, hoot, boxo, egg, wisp, tofu, " +
-        "pumpkin, ghost, witch, bat, cat, skull, monster, mummy, vampire, or spider",
+        "mascotBody must be quack, puddle, duckling, mallard, splash, nest, rubber, plop, pond, fluff, kit, pip, hop, bruin, boo, mochi, loaf, cheep, ribbit, goo, " +
+        "puff, sprout, drip, hearty, starry, hoot, boxo, egg, wisp, tofu, pumpkin, ghost, witch, bat, cat, skull, monster, mummy, vampire, or spider",
     });
   });
 });

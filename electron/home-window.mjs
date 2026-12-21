@@ -80,7 +80,7 @@ const originOf = (url) => { try { return new URL(url).origin; } catch { return n
 
 /**
  * Who the window opens. `journal`: one-home.json read back; `frozenCloud`: this computer's freeze marker when there is no
- * journal (its Cloud's origin, or true when it names none); `state`: the dusk cloud sign-in's state. An ended My Cloud
+ * journal (its Cloud's origin, or true when it names none); `state`: the Duck Cloud sign-in's state. An ended My Cloud
  * sends home only a computer that moved to that Cloud; a freeze that names another Cloud of the signed-in person's own list
  * is theirs, and opens that Cloud.
  * @returns {{ kind: "computer" } | { kind: "cloud", origin: string } | { kind: "signin", other?: true }}
@@ -370,7 +370,7 @@ export function createHomeWindow(deps) {
     goScreen();
   }
 
-  /** A deleted dusk cloud: said once and never looked up again; `removable` while its owner may take it off their list. */
+  /** A deleted Duck Cloud: said once and never looked up again; `removable` while its owner may take it off their list. */
   function goneScreen(place) {
     const id = place.kind === "own" ? place.id : place.kind === "cloud" ? myListed()?.id ?? null : null;
     const cloud = id ? (state()?.clouds ?? []).find((entry) => entry.id === id) ?? null : null;
@@ -462,7 +462,7 @@ export function createHomeWindow(deps) {
   const signInNeeded = () => ["reauth-required", "signed-out"].includes(state()?.status);
   // the sign-in is still good: the Admin answers it, or it is kept and only can't be asked now
   const signInHolds = () => { const current = state(); return Boolean(current?.account?.id) && (current.status === "connected" || current.status === "unavailable"); };
-  /** This device has no dusk cloud sign-in to pair a team with (homeOf's rule for My Cloud). */
+  /** This device has no Duck Cloud sign-in to pair a team with (homeOf's rule for My Cloud). */
   const signedOut = () => { const current = state(); return !current?.account?.id || ["signed-out", "connecting"].includes(current.status); };
   /** The session's list's word for My Cloud (the account's primary Cloud), else null: an older Admin, or one it doesn't list. */
   const myListed = () => { const current = state(); return current?.status === "connected" && Array.isArray(current.clouds) ? current.clouds.find((cloud) => cloud.primary) ?? null : null; };
@@ -835,12 +835,12 @@ export function createHomeWindow(deps) {
     },
     /** This Mac is what the window shows by the person's choice. */
     here: () => here,
-    /** The screen's one button: this device's dusk cloud sign-in, again. A sign-in already open in the browser opens
+    /** The screen's one button: this device's Duck Cloud sign-in, again. A sign-in already open in the browser opens
      * again; one with an account My Cloud isn't (`other`) ends first, so the browser can sign in another; one that is still
      * good only looks again. */
     async signIn() {
       const client = account();
-      if (!client) { log("home: Sign in pressed with no dusk cloud sign-in in this app"); throw new Error("dusk cloud sign-in isn't available in this app."); }
+      if (!client) { log("home: Sign in pressed with no Duck Cloud sign-in in this app"); throw new Error("Duck Cloud sign-in isn't available in this app."); }
       const current = client.state(), said = current?.status;
       // a sign-in that didn't start (no answer, no browser) says so on the screen; one kept but unreadable (a keychain locked at
       // launch) begins again, which reads it again or clears it first; one still good opens My Cloud again, never this screen back
@@ -852,7 +852,7 @@ export function createHomeWindow(deps) {
       log(`home: Sign in pressed while still signed in (${said}); opening My Cloud again`); screen = null; status = null; tries = 0; clearRetry(); await show({ place: "cloud" });
     },
     repair,
-    /** The dusk cloud sign-in changed: a window that waits on it, a home that changed, or a team shown that the
+    /** The Duck Cloud sign-in changed: a window that waits on it, a home that changed, or a team shown that the
      * session no longer lists (or lists at another address), shows again. */
     async changed() {
       const before = home;

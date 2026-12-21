@@ -1,4 +1,4 @@
-// "Cloud bots use this Mac", live: a real server booted as a dusk cloud home (its own data folder, its link key, a
+// "Cloud bots use this Mac", live: a real server booted as a Duck Cloud home (its own data folder, its link key, a
 // stand-in edge's headers) whose bots run on a real engine through the local gateway, and the Mac app's own core
 // (electron/cloud-mac.mjs) in this process, paired the way the app pairs, against a scratch home folder. Screen calls go
 // to the real cua-driver 0.28.2 when CUA_DRIVER is given, as `mcp --embedded --direct`: it runs on the grants of the

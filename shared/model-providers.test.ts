@@ -60,7 +60,7 @@ describe("where a connection lives", () => {
     expect(placeFromEnv({})).toBe("server");
   });
 
-  it("never offers a local model on dusk cloud", () => {
+  it("never offers a local model on Duck Cloud", () => {
     expect(providerOffer(def("ollama"), "cloud", new Set(["ollama"]))).toEqual({ offered: false, reason: "cloud" });
     expect(providerOffer(def("cliproxyapi"), "cloud", new Set())).toEqual({ offered: false, reason: "cloud" });
   });

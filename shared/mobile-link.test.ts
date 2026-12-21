@@ -70,7 +70,7 @@ describe("mobile pairing link adapter", () => {
     expect(universalPairLink(mobileLinkUrl(payload), null)).not.toContain("c=");
   });
 
-  it("a dusk cloud's qr opens the app's log in with the email filled in", () => {
+  it("a Duck Cloud's qr opens the app's log in with the email filled in", () => {
     const link = universalSignInLink("a+b@example.test");
     expect(link).toBe("https://dusk.bot/m/signin#email=a%2Bb%40example.test");
     expect(appLinkFromUniversal(link)).toBe("duskbot://signin?email=a%2Bb%40example.test");
@@ -104,7 +104,7 @@ describe("mobile pairing link adapter", () => {
     expect(pairSignIn(withSignIn)).toEqual(carried);
   });
 
-  it("a dusk cloud's qr names the cloud it was drawn on, and only a dusk cloud's own address", () => {
+  it("a Duck Cloud's qr names the cloud it was drawn on, and only a Duck Cloud's own address", () => {
     const cloud = "https://d0123456789abcdef0123.dusk.bot";
     const link = universalSignInLink("a@b.test", "ABCD-EFGH", "https://dusk.bot", cloud);
     expect(parseSignInLink(link)).toEqual({ email: "a@b.test", code: "ABCDEFGH", service: "production", cloud });
@@ -112,7 +112,7 @@ describe("mobile pairing link adapter", () => {
     expect(parseSignInLink(`duskbot://signin?email=a@b.test&o=${encodeURIComponent("https://evil.example")}`)).toEqual({ email: "a@b.test" });
   });
 
-  it("a dusk cloud's qr with a desktop's code carries it beside the email, after the # where no server sees it", () => {
+  it("a Duck Cloud's qr with a desktop's code carries it beside the email, after the # where no server sees it", () => {
     const link = universalSignInLink("a@example.test", "ABCD-EFGH");
     expect(link).toBe("https://dusk.bot/m/signin#c=ABCDEFGH&email=a%40example.test");
     expect(parseSignInLink(link)).toEqual({ email: "a@example.test", code: "ABCDEFGH" });

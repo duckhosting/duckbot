@@ -57,9 +57,9 @@ export function isStoreLink(input: string): boolean {
 }
 
 /** What a scanned qr is, whichever kind the desktop, the site or an older build drew: the https universal links and their
- * duskbot:// forms (a pairing, a dusk cloud log in), the old store qr, or a typed code. Null for anything else. */
+ * duskbot:// forms (a pairing, a Duck Cloud log in), the old store qr, or a typed code. Null for anything else. */
 export type Scanned = { kind: "store" } | { kind: "signin"; email: string; code?: string; service?: SignInService; cloud?: string } | { kind: "pair"; payload: TypedPairing } | TypedCode
-  /** a desktop's dusk cloud code (8 letters): it logs the phone in to the account */
+  /** a desktop's Duck Cloud code (8 letters): it logs the phone in to the account */
   | { kind: "account"; code: string };
 export function readScanned(input: string): Scanned | null {
   if (isStoreLink(input)) return { kind: "store" };

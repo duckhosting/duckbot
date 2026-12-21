@@ -30,7 +30,7 @@ const mailFor = (unsubscribe: string) => promoEmail(cfg, {
     { image: `${cfg.assets}/tip-jobs.png`, alt: "two bots at work", title: "Text them like contacts", text: "Give a bot a job in plain words. It browses, clicks and gets it done on a computer of its own, and asks before anything risky." },
     { title: "Routines that run on time", text: "A morning brief, a weekly price check, an inbox sweep. Set it once and the bot does it every time." },
     { image: `${cfg.assets}/tip-rooms.png`, alt: "three bots in a room", title: "Bots that work together", text: "Put a few bots in a room and they pass work along while you watch, or don't." },
-    { image: `${cfg.assets}/cloud-day.png`, alt: "dusk cloud", title: "dusk cloud, when you want it", text: "Keep your bots working with your laptop shut. Plans start at $20 a month." },
+    { image: `${cfg.assets}/cloud-day.png`, alt: "Duck Cloud", title: "Duck Cloud, when you want it", text: "Keep your bots working with your laptop shut. Plans start at $20 a month." },
   ],
   cta: { label: "Download DuckBot", href: "https://dusk.bot/download" },
   unsubscribe,

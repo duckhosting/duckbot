@@ -36,8 +36,8 @@ afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("the move's words on the account", () => {
   it("needs the person once failing, goes quietly while on its way, and says nothing once done", () => {
-    expect(accountMoveWords("failed")).toBe("Your move to dusk cloud needs you");
-    expect(accountMoveWords("sending")).toBe("Moving to dusk cloud…");
+    expect(accountMoveWords("failed")).toBe("Your move to Duck Cloud needs you");
+    expect(accountMoveWords("sending")).toBe("Moving to Duck Cloud…");
     expect(accountMoveWords("done")).toBeNull();
     expect(accountMoveWords(null)).toBeNull();
     expect(accountMoveWords("failed", "Garage server")).toBe("Garage server move needs you");
@@ -51,10 +51,10 @@ describe("the move's words on the account", () => {
     expect(markup(failed)).toContain('data-account-move="failed"');
     expect(markup(failed)).toContain("text-warning");
     expect(markup(failed)).toContain("<button");
-    expect(markup(AccountMoveStatus({ kind: "sending", onOpen: opened }))).toContain("Moving to dusk cloud…");
+    expect(markup(AccountMoveStatus({ kind: "sending", onOpen: opened }))).toContain("Moving to Duck Cloud…");
     expect(markup(AccountMoveStatus({ kind: "sending", onOpen: opened }))).not.toContain("text-warning");
     expect(markup(AccountMoveStatus({ kind: "failed" }))).not.toContain("<button");
-    expect(markup(AccountMoveStatus({ kind: "failed" }))).toContain("Your move to dusk cloud needs you");
+    expect(markup(AccountMoveStatus({ kind: "failed" }))).toContain("Your move to Duck Cloud needs you");
     expect(AccountMoveStatus({ kind: "done", onOpen: opened })).toBeNull();
     expect(AccountMoveStatus({ kind: null })).toBeNull();
   });
@@ -65,13 +65,13 @@ describe("the move's words on the account", () => {
     const html = markup(status);
     const tag = tryAgainTag(html);
     expect(html.match(/<button/g)).toHaveLength(2);
-    expect(tag).toContain('aria-label="Try again to move to dusk cloud"');
+    expect(tag).toContain('aria-label="Try again to move to Duck Cloud"');
     expect(tag).toContain('title="My Cloud did not answer."');
     expect(tag).not.toContain("aria-disabled");
     expect(html).toMatch(/data-move-retry[^>]*>Try again<\/button>/);
-    expect(html.indexOf("Your move to dusk cloud needs you")).toBeLessThan(html.indexOf(">Try again<"));
+    expect(html.indexOf("Your move to Duck Cloud needs you")).toBeLessThan(html.indexOf(">Try again<"));
     // Beside Try again the words wrap to a second line, never cut short; Try again keeps its size.
-    expect(html).toContain('<span class="line-clamp-2">Your move to dusk cloud needs you</span>');
+    expect(html).toContain('<span class="line-clamp-2">Your move to Duck Cloud needs you</span>');
     expect(tag).toMatch(/class="[^"]*\bshrink-0\b/);
     const row = (status.props as { children: ReturnType<typeof createElement>[] }).children[0]!;
     const tryAgain = (row.props as { children: ReturnType<typeof createElement>[] }).children[1]!;
@@ -112,7 +112,7 @@ describe("the move's row in the account menu", () => {
     const onOpen = vi.fn(), onRetry = vi.fn();
     const items = rows(line({ phase: "copy", failing: { error: "Some of this computer's things did not reach My Cloud." } }), { onOpen, onRetry });
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Try moving to dusk cloud again", title: "Something got in the way. Your bots are safe here.", disabled: false, keepOpen: true });
+    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Try moving to Duck Cloud again", title: "Something got in the way. Your bots are safe here.", disabled: false, keepOpen: true });
     expect(items[0]).toMatchObject({ note: "Something got in the way. Your bots are safe here.", wrap: true });
     expect(markup(items[0]!.icon)).not.toContain("animate-spin");
     items[0]!.onSelect();
@@ -132,7 +132,7 @@ describe("the move's row in the account menu", () => {
     const failing = line({ phase: "wait", failing: { error: "My Cloud did not answer." } });
     const busy = rows(failing, { retrying: true });
     expect(busy).toHaveLength(1);
-    expect(busy[0]).toMatchObject({ label: "Try moving to dusk cloud again", disabled: true });
+    expect(busy[0]).toMatchObject({ label: "Try moving to Duck Cloud again", disabled: true });
     expect(markup(busy[0]!.icon)).toContain("animate-spin");
     expect(rows(failing, { unanswered: "DuckBot on this computer did not answer." })[0]!.title).toBe("DuckBot on this computer did not answer.");
     // Main gave no words of its own: the friendly line stays.
@@ -143,7 +143,7 @@ describe("the move's row in the account menu", () => {
     const onOpen = vi.fn(), onRetry = vi.fn();
     const items = rows({ kind: "failed", text: "Something got in the way. Your bots are safe here.", extra: [], reason: "My Cloud is full." }, { onOpen, onRetry });
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Your move to dusk cloud needs you", title: "My Cloud is full." });
+    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Your move to Duck Cloud needs you", title: "My Cloud is full." });
     items[0]!.onSelect();
     expect(onOpen).toHaveBeenCalledOnce();
     expect(onRetry).not.toHaveBeenCalled();
@@ -153,10 +153,10 @@ describe("the move's row in the account menu", () => {
     const onOpen = vi.fn();
     const items = rows(line({ phase: "copy", chats: { done: 34, total: 120 } }), { onOpen });
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Moving to dusk cloud…", title: "Moving your bots to dusk cloud…" });
+    expect(items[0]).toMatchObject({ key: "cloud-move", label: "Moving to Duck Cloud…", title: "Moving your bots to Duck Cloud…" });
     expect(items[0]).not.toHaveProperty("wrap");
     expect(markup(items[0]!.icon)).toContain("animate-spin");
-    expect(rows(line({ phase: "finishing" }))[0]).toMatchObject({ label: "Moving to dusk cloud…", title: "Moving your bots to dusk cloud… almost there" });
+    expect(rows(line({ phase: "finishing" }))[0]).toMatchObject({ label: "Moving to Duck Cloud…", title: "Moving your bots to Duck Cloud… almost there" });
     items[0]!.onSelect();
     expect(onOpen).toHaveBeenCalledOnce();
   });
@@ -197,10 +197,10 @@ describe("useAccountMove", () => {
   it("on its way on either page, with nothing to press", async () => {
     const bringing = await shown({ ...notice, move: { phase: "copy", chats: { done: 34, total: 120 } } }, true);
     expect(bringing.kind).toBe("sending");
-    expect(bringing.items.map((item) => [item.label, item.title])).toEqual([["Moving to dusk cloud…", "Your bots are on their way here…"]]);
+    expect(bringing.items.map((item) => [item.label, item.title])).toEqual([["Moving to Duck Cloud…", "Your bots are on their way here…"]]);
     f.values = [];
     const waiting = await shown({ ...notice, move: { phase: "wait", waitingFor: "Scout" } });
-    expect(waiting.items.map((item) => item.title)).toEqual(["Moving your bots to dusk cloud…"]);
+    expect(waiting.items.map((item) => item.title)).toEqual(["Moving your bots to Duck Cloud…"]);
     expect(lineHook().retry).toBeNull();
   });
 
@@ -213,7 +213,7 @@ describe("useAccountMove", () => {
     expect(page.moveRetry).toHaveBeenCalledTimes(1);
     expect(hook().items[0]).toMatchObject({ key: "cloud-move", disabled: true });
     answer({ ...notice, move: { phase: "finishing" } }); await flush();
-    expect(hook()).toMatchObject({ kind: "sending", items: [{ label: "Moving to dusk cloud…" }] });
+    expect(hook()).toMatchObject({ kind: "sending", items: [{ label: "Moving to Duck Cloud…" }] });
   });
 
   it("says main's words in the tooltip when Try again goes unanswered", async () => {

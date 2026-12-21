@@ -1,6 +1,6 @@
 // "Start fresh": resets DuckBot on this computer only. It signs this computer out, removes the AI keys saved here and,
 // at the next start, every bot, chat and file kept here, so the app comes back as a new install. Nothing outside this
-// computer is touched: the DuckBot account, its plan or trial, its dusk cloud computers and linked servers all stay
+// computer is touched: the DuckBot account, its plan or trial, its Duck Cloud computers and linked servers all stay
 // (a server or cloud is only forgotten here). Deleting the account, which cancels its plan, is its own action on the
 // website's account page, never part of this.
 //

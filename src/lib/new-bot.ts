@@ -60,7 +60,10 @@ async function createNewBot(section: string | undefined, bots: readonly Bot[], t
   look?: Extract<Action, { type: "newBot" }>["look"]) {
   if (typeof window !== "undefined" && window.duskDesktop?.remoteClient?.active) {
     // the look rides in the create itself: a second request that failed would leave a default-looking bot behind
-    const named = look ? { name: look.name, settings: { color: look.color, mascotBody: look.mascotBody } } : {};
+    const named = look ? { name: look.name, settings: {
+      color: look.color, mascotBody: look.mascotBody,
+      ...(look.avatarUrl ? { avatarUrl: look.avatarUrl, avatarCrop: look.avatarCrop ?? "circle" } : {}),
+    } } : {};
     const { bot } = await request<{ bot: Bot }>("/api/bots", { method: "POST", body: JSON.stringify({ greeting: false, ...(section === undefined ? {} : { section }), ...named }) });
     return { bot, warnings: [] as string[], startsOnAsk: false };
   }

@@ -468,14 +468,14 @@ export function pairSignIn(link: string): PairSignIn | null {
   return parseMobileLink(app)?.signIn ?? null;
 }
 
-/** A dusk cloud's QR: `https://dusk.bot/m/signin#c=CODE&email=...`. `c`, a desktop's phone sign-in code
- * (shared/account-api.ts PhoneSignInGrant), logs the app in; without it the app opens its dusk cloud sign-in with the email
+/** A Duck Cloud's QR: `https://dusk.bot/m/signin#c=CODE&email=...`. `c`, a desktop's phone sign-in code
+ * (shared/account-api.ts PhoneSignInGrant), logs the app in; without it the app opens its Duck Cloud sign-in with the email
  * filled in, as an app too old to know `c` does. */
 /** The account service a sign-in link's code belongs to, as the link names it (`s=`): a code from one is unknown to the other. */
 export type SignInService = "production" | "preview";
 const SIGN_IN_SERVICES: Record<string, SignInService> = { "https://dusk.bot": "production", "https://preview.dusk.bot": "preview" };
 
-/** A dusk cloud's own address (`o=`): the cloud a QR drawn on it opens once the phone is logged in. */
+/** A Duck Cloud's own address (`o=`): the cloud a QR drawn on it opens once the phone is logged in. */
 const CLOUD_ORIGIN = /^https:\/\/d[0-9a-f]{20}\.dusk\.bot$/;
 
 export function universalSignInLink(email?: string | null, code?: string | null, serviceOrigin?: string | null, cloudOrigin?: string | null): string {

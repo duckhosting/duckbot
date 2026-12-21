@@ -39,7 +39,7 @@ const ALL_LINES: Array<{ icon: GlyphIcon; key: "cloudWelcome.v2.always" | "cloud
   { icon: Clock, key: "cloudWelcome.v2.routines" },
 ];
 
-/** A fresh dusk cloud, or one this computer's bots just moved to, in one screen: the bots landing on the cloud, what is
+/** A fresh Duck Cloud, or one this computer's bots just moved to, in one screen: the bots landing on the cloud, what is
  * different now, and one thing to do: connect an AI when none works yet, else start chatting. */
 export function CloudWelcome() {
   const { state, dispatch } = useStore();

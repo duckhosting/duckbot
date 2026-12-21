@@ -122,7 +122,7 @@ function notifyState(connection) {
   stateListener(connection);
 }
 
-/** The driver record now: what cloud-screen.mjs speaks to for a dusk cloud's screen jobs. */
+/** The driver record now: what cloud-screen.mjs speaks to for a Duck Cloud's screen jobs. */
 export function cuaConnection() {
   return connectionStore.get();
 }

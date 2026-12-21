@@ -59,7 +59,7 @@ describe("settings header", () => {
     expect(readableWorkspace("Studio Mac")).toBe("Studio Mac");
   });
 
-  it("prefers the account email, then the dusk cloud, then the computer it is connected to, then a plain phrase", () => {
+  it("prefers the account email, then the Duck Cloud, then the computer it is connected to, then a plain phrase", () => {
     expect(settingsIdentity({ name: "Sam", identity: { kind: "account", email: "sam@example.com", session: false } })).toEqual({ title: "Sam", subtitle: "sam@example.com" });
     expect(settingsIdentity({ name: "Local Mac", accountName: "Sam Account", identity: { kind: "account", email: "sam@example.com", session: true } })).toEqual({ title: "Sam Account", subtitle: "sam@example.com" });
     expect(settingsIdentity({ identity: { kind: "account", email: "sam@example.com", session: true } }).title).toBe("sam");

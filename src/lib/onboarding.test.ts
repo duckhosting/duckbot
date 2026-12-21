@@ -251,7 +251,7 @@ describe("persistence patches", () => {
 });
 
 describe("the first run's screens", () => {
-  it("is the hello, an account the install requires, dusk cloud's checkout, the AI, the cloud's bring and the cloud being made, in that order", () => {
+  it("is the hello, an account the install requires, Duck Cloud's checkout, the AI, the cloud's bring and the cloud being made, in that order", () => {
     expect(BEAT_ORDER).toEqual(["welcome", "account", "checkout", "ai", "bring", "making"]);
   });
 

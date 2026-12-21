@@ -6,7 +6,7 @@ import { mountPreview, parkUntilSignal, type MountedPreview } from "./preview-fi
 const fixture = await launchVerificationServer();
 let ui: MountedPreview | undefined;
 try {
-  ui = await mountPreview(fixture, { entry: "/scripts/testing/vps-cloud-move-preview.tsx", route: "/__vps-cloud-move.html", title: "VPS move to dusk cloud", logLevel: "warn", hmr: false });
+  ui = await mountPreview(fixture, { entry: "/scripts/testing/vps-cloud-move-preview.tsx", route: "/__vps-cloud-move.html", title: "VPS move to Duck Cloud", logLevel: "warn", hmr: false });
   console.log(JSON.stringify({ ...fixture.info, previewUrl: ui.previewUrl }, null, 2));
   await parkUntilSignal();
 } finally {

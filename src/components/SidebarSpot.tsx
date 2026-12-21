@@ -20,7 +20,7 @@ import { GROK_LABEL, GROK_MENU_ITEM, GROK_ROW_FILL, MENU_SHEET } from "./menu-re
 import { mdPrimaryCls } from "./ui/GrokDialog";
 import { UpdatedDialog } from "./UpdatedDialog";
 
-const DOWNLOAD_PAGE = "https://dusk.bot/download";
+const DOWNLOAD_PAGE = "https://github.com/duckhosting/duckbot";
 
 /** this app's own updater, wherever main gives this page one (electron/preload.cjs) */
 function ownBridge() {
@@ -118,7 +118,7 @@ function spotWords(spot: Exclude<SpotState, { kind: "feedback" }>): { title: str
   return { title: t("appUpdate.available", { version: spot.version }), end: null };
 }
 
-/** Something worth a press that takes Give feedback's place while it applies (the dusk cloud nudge, lib/cloud-nudge.ts).
+/** Something worth a press that takes Give feedback's place while it applies (the Duck Cloud nudge, lib/cloud-nudge.ts).
  * Its own close ends it, and Give feedback comes back. An update always goes first. */
 export interface SpotCta {
   /** names the offer on the card, `data-spot-cta` */
@@ -127,13 +127,13 @@ export interface SpotCta {
   hint?: string;
   art: ArtName;
   closeLabel: string;
-  /** drawn as the website sidebar's dusk cloud card instead of the one-line card; `title` only for the invested pitch */
+  /** drawn as the website sidebar's Duck Cloud card instead of the one-line card; `title` only for the invested pitch */
   card?: { title?: string; body: string; action: string; invested: boolean };
   onStart: () => void;
   onClose: () => void;
 }
 
-/** The website sidebar's dusk cloud card in the spot: a mascot beside one line (or the person's own numbers), the action
+/** The website sidebar's Duck Cloud card in the spot: a mascot beside one line (or the person's own numbers), the action
  * under them, and a close that brings Give feedback back. */
 export function SpotCloudCard({ cta, card }: { cta: SpotCta; card: NonNullable<SpotCta["card"]> }) {
   return (

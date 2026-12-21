@@ -107,7 +107,7 @@
       }
     },
     "legacy-team.v1.json": {
-      "sha256": "f84ba58e2189838aead07421fa90842ae4e2d9fc647e51831830b093d2b54172",
+      "sha256": "07cf216a92acacf996f81d02ac98ff9b7481476440ab2c0c63cbd9125eac2ecf",
       "keys": [
         "agents:scout",
         "agents:editor",
@@ -148,7 +148,7 @@
       }
     },
     "legacy-botmrr.v1.md": {
-      "sha256": "f84ba58e2189838aead07421fa90842ae4e2d9fc647e51831830b093d2b54172",
+      "sha256": "07cf216a92acacf996f81d02ac98ff9b7481476440ab2c0c63cbd9125eac2ecf",
       "keys": [
         "agents:scout",
         "agents:editor",

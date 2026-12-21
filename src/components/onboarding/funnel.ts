@@ -5,7 +5,7 @@ import { freeFallback } from "../../../shared/ai-ranking";
 export const FUNNEL_STEPS = BEAT_ORDER;
 export type FunnelStep = BeatId;
 
-/** where the bots live: dusk cloud for a run already on its way there (a saved checkout, an account that owns a cloud) */
+/** where the bots live: Duck Cloud for a run already on its way there (a saved checkout, an account that owns a cloud) */
 export type FunnelPath = "mac" | "cloud";
 
 export interface FunnelFacts {
@@ -13,9 +13,9 @@ export interface FunnelFacts {
   account: boolean;
   /** this is the desktop app's own window */
   desktop: boolean;
-  /** dusk cloud: its checkout (unless paid), then the AI, then the cloud being made */
+  /** Duck Cloud: its checkout (unless paid), then the AI, then the cloud being made */
   path?: FunnelPath | null;
-  /** dusk cloud is paid for: no checkout to go back to */
+  /** Duck Cloud is paid for: no checkout to go back to */
   paid?: boolean;
   /** the hello screen; false for a server opened from the desktop app, whose person has already met DuckBot there */
   hello?: boolean;
@@ -34,7 +34,7 @@ export function accountDue({ canSignIn, signedIn, replay = false }: { canSignIn:
 }
 
 /** The screens this person gets, in order: the hello, signing in (when due), then the one AI choice (free models or a
- * plan they have). On the way to dusk cloud the AI is asked on the cloud's own first run instead, never for this
+ * plan they have). On the way to Duck Cloud the AI is asked on the cloud's own first run instead, never for this
  * computer. Where the bots live, what other apps hold, the phone and the Mac's permissions are raised in the chat when
  * they are needed. */
 export function funnelSteps(facts: FunnelFacts): FunnelStep[] {
@@ -56,13 +56,13 @@ export function nextStep(steps: readonly FunnelStep[], at: FunnelStep): FunnelSt
   return index >= 0 && index + 1 < steps.length ? steps[index + 1]! : null;
 }
 
-/** Back goes one screen back; once dusk cloud is paid for there is nothing behind to go back to. */
+/** Back goes one screen back; once Duck Cloud is paid for there is nothing behind to go back to. */
 export function previousStep(steps: readonly FunnelStep[], at: FunnelStep, { paid = false }: { paid?: boolean } = {}): FunnelStep | null {
   const index = steps.indexOf(at);
   return !paid && index > 0 ? steps[index - 1]! : null;
 }
 
-/** dusk cloud is paid for: the account's own Cloud is being made, made, or its payment is linking. */
+/** Duck Cloud is paid for: the account's own Cloud is being made, made, or its payment is linking. */
 export function cloudBought(account: { purchase?: unknown; machine?: { status: string }; clouds?: Array<{ primary: boolean; runsOn: string; status: string }> } | null): boolean {
   if (!account) return false;
   if (account.purchase) return true;
@@ -74,7 +74,7 @@ export function cloudBought(account: { purchase?: unknown; machine?: { status: s
 const TEAM_TIERS = ["team", "business"];
 const TRIAL_ON = ["active", "ending", "processing"];
 
-/** The signed-in account has a dusk cloud plan of its own: bought, paid and active, a trial in progress, or a cloud being
+/** The signed-in account has a Duck Cloud plan of its own: bought, paid and active, a trial in progress, or a cloud being
  * made. The desktop first run then goes to that cloud's own first run instead of this computer's AI step. */
 export function cloudOwned(account: Parameters<typeof cloudBought>[0] & {
   status?: string; entitlement?: { plan: string; status: string; tier?: string }; renewal?: unknown; trial?: { state: string } | null;

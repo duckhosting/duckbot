@@ -52,15 +52,16 @@ import { SettingsRow, SettingsSection, SettingsSwitch } from "./SettingsRow";
 import { UpdatesPage, WhatsNewPage } from "./UpdatesPage";
 import { AdvancedPage } from "./AdvancedPage";
 import { PixelArt } from "../Illustration";
+import duckBadge from "@/assets/duckbot-badge.png";
 import type { SheetPageProps } from "./registry";
 import type { MobileConnectionRecord } from "../../../shared/mobile-link";
 
 const APPEARANCES = ["system", THEME_SKINS.light, THEME_SKINS.dark] as const;
 
 /** The account rows Settings shows. The account dashboard sells plans, so the store apps never link to it (App Store
- * guideline 3.1.1, Play payments policy); a phone on an account (its session, or a dusk cloud of it) signs out here, and
+ * guideline 3.1.1, Play payments policy); a phone on an account (its session, or a Duck Cloud of it) signs out here, and
  * deletes the account with its session (App Store 5.1.1(v)). Log in leads only on a phone that links nothing; one with
- * only its own computers (they need no account) gets the dusk cloud sign-in lower down, apart from who it is. */
+ * only its own computers (they need no account) gets the Duck Cloud sign-in lower down, apart from who it is. */
 export function accountRows(input: { native: boolean; identity: PhoneIdentity; offered?: boolean }): { dashboard: boolean; signOut: boolean; deleteAccount: boolean; signIn: boolean; cloudSignIn: boolean } {
   const { identity } = input;
   const onAccount = identity.kind === "account" || identity.kind === "cloud";
@@ -78,7 +79,7 @@ export function readableWorkspace(label: string | null | undefined): string | nu
   return value;
 }
 
-/** The header's two lines: the person's name, then the account's email, the dusk cloud, or the computer they're linked to. */
+/** The header's two lines: the person's name, then the account's email, the Duck Cloud, or the computer they're linked to. */
 export function settingsIdentity(input: { name?: string | null; accountName?: string | null; identity: PhoneIdentity }): { title: string; subtitle: string } {
   const { identity } = input;
   const email = identity.kind === "account" ? identity.email.trim() : "";
@@ -90,7 +91,7 @@ export function settingsIdentity(input: { name?: string | null; accountName?: st
   return { title, subtitle };
 }
 
-/** dusk cloud, as its own quiet card under the settings, only where the dashboard may be linked and the phone is not
+/** Duck Cloud, as its own quiet card under the settings, only where the dashboard may be linked and the phone is not
  * already talking to a cloud */
 function CloudCard({ onOpen }: { onOpen: () => void }) {
   const shown = useRef(false);
@@ -401,6 +402,14 @@ function SettingsList({ onClose, push, placesState }: { onClose: () => void; pus
 
   return (
     <div className="pb-6">
+      <div className="duck-settings-brand mx-4 mb-2 mt-1 flex items-center gap-3" data-settings-brand="">
+        <img src={duckBadge} alt="" aria-hidden="true" width={34} height={34} draggable={false} className="size-[34px] shrink-0 rounded-[10px] shadow-[0_6px_16px_-8px_rgb(255_107_44/0.7)]" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[16px] font-semibold leading-5 tracking-[-0.01em] text-ink">DuckBot</span>
+          <span className="block text-[13px] font-medium leading-4 text-ink-secondary">{t("settings.brand.by")}</span>
+        </span>
+        <span className="duck-brand-chip">Duck Cloud</span>
+      </div>
       <SettingsSection card>
         <div className="flex w-full items-center gap-4 px-4 py-3.5">
           {account?.account ? (
@@ -501,7 +510,7 @@ function SettingsList({ onClose, push, placesState }: { onClose: () => void; pus
       {(serversShown || environment) && platform.native && (
         <SettingsSection card>
           <SettingsRow icon={<Server />} label={t("mobile.settings.servers")} detail={t(switching ? "mobile.settings.serversConfirm" : "mobile.settings.serversHint")}
-            value={environment ?? "dusk.bot"} onClick={switchServers} />
+            value={environment ?? "duckhost.top"} onClick={switchServers} />
         </SettingsSection>
       )}
       {rows.cloudSignIn && (

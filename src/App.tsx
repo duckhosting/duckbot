@@ -276,7 +276,7 @@ function Shell({ viewer }: { viewer: WelcomeViewer | null }) {
 
   useEffect(() => {
     return window.duskDesktop?.onOpenAppSettings?.(section => {
-      // signed out, any "sign in to dusk cloud" from main is the sign-in sheet right here, then what was asked for
+      // signed out, any "sign in to Duck Cloud" from main is the sign-in sheet right here, then what was asked for
       const cloud = window.duskDesktop?.cloudAccount;
       if ((section === "cloud" || section === "cloud-settings") && cloud?.continueInBrowser && !remoteClient) {
         void cloud.state().then((state) => {

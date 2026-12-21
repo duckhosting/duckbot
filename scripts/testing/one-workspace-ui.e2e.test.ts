@@ -284,7 +284,7 @@ const PAIR_FORM = "Boolean(document.querySelector('form input') && /pairing code
     world.account.state.teams = [ACME()];
     await world.sync();
     await onCloudPage();
-    expect(world.menu().map((item) => [item.label, item.sublabel])).toEqual([["dusk cloud", new URL(world.cloudOrigin).host], ["Acme", "Admin"]]);
+    expect(world.menu().map((item) => [item.label, item.sublabel])).toEqual([["Duck Cloud", new URL(world.cloudOrigin).host], ["Acme", "Admin"]]);
     expect((await bridgeState()).home, "two places: the switcher shows").toBeUndefined();
     expect(await homeLine()).toBeNull();
     await world.home.show({ place: { team: "team-acme" } });
@@ -365,11 +365,11 @@ const PAIR_FORM = "Boolean(document.querySelector('form input') && /pairing code
     await world.home.renew();
     await onCloudPage();
     await until(() => homeLine(), (text) => text === "You're no longer in Acme.", 20_000, "the one line");
-    expect(world.menu().map((item) => item.label), "gone from the switcher at once").toEqual(["dusk cloud"]);
+    expect(world.menu().map((item) => item.label), "gone from the switcher at once").toEqual(["Duck Cloud"]);
     expect(world.places.remembered()).toBeNull();
     world.admin.removed.clear();
     await world.sync();
-    expect(world.menu().map((item) => item.label), "the session still lists Acme: back").toEqual(["dusk cloud", "Acme"]);
+    expect(world.menu().map((item) => item.label), "the session still lists Acme: back").toEqual(["Duck Cloud", "Acme"]);
   }, hostTimeout(180_000));
 
   it("removed from the team: after the next session check Acme is gone from the switcher, My Cloud opens, and one line says so", async () => {
@@ -381,7 +381,7 @@ const PAIR_FORM = "Boolean(document.querySelector('form input') && /pairing code
     await until(() => homeLine(), (text) => text === "You're no longer in Acme.", 20_000, "the one line");
     await world.window.screenshot(join(shots, "10-team-left.png"));
     expect(world.environments().environments.some((entry: any) => entry.team)).toBe(false);
-    expect(world.menu().map((item) => item.label)).toEqual(["dusk cloud"]);
+    expect(world.menu().map((item) => item.label)).toEqual(["Duck Cloud"]);
     expect(world.places.remembered()).toBeNull();
     expect((await bridgeState()).home, "My Cloud alone again: no switcher").toBe(true);
     world.window.webContents.reload();

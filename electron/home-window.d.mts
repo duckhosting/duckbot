@@ -1,5 +1,5 @@
 /** What this computer's screen says while the window can't show the place. `reason`: the Admin's words on why My Cloud
- * doesn't answer; `machine`: a plan problem's state; `other`: another dusk cloud account is signed in; `name`: the
+ * doesn't answer; `machine`: a plan problem's state; `other`: another Duck Cloud account is signed in; `name`: the
  * team whose Cloud is being opened (absent for My Cloud). */
 export type HomeView = { name?: string } & (
   | { screen: "opening" | "waking" | "moving" }
@@ -31,7 +31,7 @@ export interface HomeBridge {
   /** This computer's screen only, from the person's click: the ended Cloud's plan at checkout (absent: an older app).
    * "unsupported": open the Cloud page instead. */
   buyBack?(): Promise<string>;
-  /** This device's dusk cloud sign-in, again; on My Cloud's page only from the person's click. */
+  /** This device's Duck Cloud sign-in, again; on My Cloud's page only from the person's click. */
   signIn(): Promise<void>;
   /** My Cloud's own page only: its session ended, so the app signs it in again by itself. */
   repair(): Promise<void>;

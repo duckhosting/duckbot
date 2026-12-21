@@ -22,8 +22,8 @@ const renderBot = (bot: Partial<BotAvatarProps["bot"]>) =>
   );
 
 describe("MausAvatar body", () => {
-  it("wears kit when no body is given", () => {
-    expect(bodyOf(render({}))).toBe("kit");
+  it("wears DuckBot's clay duck when no body is given", () => {
+    expect(bodyOf(render({}))).toBe("quack");
   });
 
   it("wears the body it is given, drawing an older body as the one it moved to", () => {
@@ -34,9 +34,9 @@ describe("MausAvatar body", () => {
     expect(bodyOf(render({ bodyId: "squircle" }))).toBe("loaf");
   });
 
-  it("falls back to kit for an unknown body", () => {
+  it("falls back to the clay duck for an unknown body", () => {
     // SAFETY: "hexagram" is deliberately not a body id, to exercise the runtime fallback for persisted or streamed data.
-    expect(bodyOf(render({ bodyId: "hexagram" as MausAvatarProps["bodyId"] }))).toBe("kit");
+    expect(bodyOf(render({ bodyId: "hexagram" as MausAvatarProps["bodyId"] }))).toBe("quack");
   });
 
   it("paints the body with the bot's electric colour", () => {

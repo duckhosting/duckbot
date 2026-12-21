@@ -100,16 +100,16 @@ it("picks the first screen from what the phone already has", () => {
   expect(firstStep({ incoming: true, signedIn: false, adding: true, startAt: "signin" })).toBe("confirm");
 });
 
-it("leads with scanning your own computer, logging in to a dusk cloud next to it, and typing a code as the quiet way", async () => {
+it("leads with scanning your own computer, logging in to a Duck Cloud next to it, and typing a code as the quiet way", async () => {
   await mount(onboarding());
   const [scan, signIn, code] = entries();
   expect(scan?.dataset.entry).toBe("scan");
   expect(signIn?.dataset.entry).toBe("signin");
   expect(code?.dataset.entry).toBe("code");
-  expect(scan?.className).toContain("bg-ink ");
+  expect(scan?.className).toContain("duck-cta ");
   expect(signIn?.className, "a real choice, never outranking the scan").toContain("bg-ink/[0.05]");
   expect(code?.className).not.toContain("bg-ink");
-  expect(entries().map((button) => button.textContent)).toEqual(["Scan a QR code", "Log in to dusk cloud", "Enter a code"]);
+  expect(entries().map((button) => button.textContent)).toEqual(["Scan a QR code", "Log in to Duck Cloud", "Enter a code"]);
   expect(host.textContent).not.toContain("demo");
 });
 
@@ -326,7 +326,7 @@ it("a scan of the desktop's App Store qr says so, and the screen after a failed 
   expect(host.querySelector("button[type=submit]")).toBeNull();
 });
 
-it("a scan of a dusk cloud's log in qr with no code opens the log in with its email filled in", async () => {
+it("a scan of a Duck Cloud's log in qr with no code opens the log in with its email filled in", async () => {
   platform = { ...platform, camera: {
     permission: async () => "granted", request: async () => "granted",
     start: async ({ onCode }: { onCode: (text: string) => void }) => { setTimeout(() => onCode("https://dusk.bot/m/signin#email=person%40example.com"), 0); return { stop: async () => {} }; },
@@ -338,7 +338,7 @@ it("a scan of a dusk cloud's log in qr with no code opens the log in with its em
   expect(host.querySelector<HTMLInputElement>("input[type=email]")?.value).toBe("person@example.com");
 });
 
-describe("a dusk cloud's log in qr for another account than the phone's", () => {
+describe("a Duck Cloud's log in qr for another account than the phone's", () => {
   const signedInWithoutClouds = () => {
     secrets.set("dusk.account", JSON.stringify({ origin, token, expiresAt: Date.now() + 60_000, account, deviceId: "phone" }));
     fetcher.mockImplementation(async (input) => String(input).endsWith("/api/cloud/desktop/session") ? response({ ok: true, clouds: [] }) : response({ v: 1, providers: [], signupOpen: true }));
@@ -376,7 +376,7 @@ describe("a dusk cloud's log in qr for another account than the phone's", () => 
   });
 });
 
-describe("a dusk cloud's code from the desktop", () => {
+describe("a Duck Cloud's code from the desktop", () => {
   const phoneGrant = { cloudContractVersion: 1, accessToken: token, expiresAt: Date.now() + 86_400_000, device: { id: "phone" }, account };
   const route = (phone: () => Response) => fetcher.mockImplementation(async (input) => {
     const url = String(input);
@@ -437,7 +437,7 @@ describe("a dusk cloud's code from the desktop", () => {
   });
 });
 
-describe("a dusk cloud's QR always ends in that cloud, on its account", () => {
+describe("a Duck Cloud's QR always ends in that cloud, on its account", () => {
   const owner = { id: "owner", email: "owner@example.com" };
   const home = { id: "c1", name: "Home cloud", role: "owner", status: "ready", origin: "https://d0123456789abcdef0123.dusk.bot", primary: true };
   const work = { id: "c2", name: "Work cloud", role: "owner", status: "ready", origin: "https://dfedcba9876543210fedc.dusk.bot" };
@@ -633,7 +633,7 @@ describe("the camera question comes up in place", () => {
     await mount(onboarding());
     await press("[data-entry=scan]");
     expect(request).toHaveBeenCalledOnce();
-    expect(heading()).toBe("Your bots, on your phone");
+    expect(heading()).toBe("DuckBot, in your pocket");
     expect(host.textContent).toContain("Turn the camera on in settings");
     await press("[data-camera-settings]");
     expect(openSettings).toHaveBeenCalledOnce();

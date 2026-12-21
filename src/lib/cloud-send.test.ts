@@ -19,14 +19,14 @@ describe("the one-time move's line", () => {
   });
 
   it("says the bots are on their way on whichever page is open, with no counts and no names of what holds it", () => {
-    expect(moveLine({ phase: "copy" }, "local")).toMatchObject({ kind: "sending", text: "Moving your bots to dusk cloud…" });
-    expect(moveLine({ phase: "copy", chats: { done: 34, total: 120 } }, "local")?.text).toBe("Moving your bots to dusk cloud…");
+    expect(moveLine({ phase: "copy" }, "local")).toMatchObject({ kind: "sending", text: "Moving your bots to Duck Cloud…" });
+    expect(moveLine({ phase: "copy", chats: { done: 34, total: 120 } }, "local")?.text).toBe("Moving your bots to Duck Cloud…");
     expect(moveLine({ phase: "copy", chats: { done: 34, total: 120 } }, "cloud")?.text).toBe("Your bots are on their way here…");
-    expect(moveLine({ phase: "wait", waitingFor: "Scout" }, "local")?.text).toBe("Moving your bots to dusk cloud…");
+    expect(moveLine({ phase: "wait", waitingFor: "Scout" }, "local")?.text).toBe("Moving your bots to Duck Cloud…");
     expect(moveLine({ phase: "wait", waitingFor: "Launch room", waitingWhat: "room" }, "cloud")?.text).toBe("Your bots are on their way here…");
-    expect(moveLine({ phase: "wait", waitingFor: "", waitingWhat: "sign-in" }, "local")?.text, "no name: what it is").toBe("Moving your bots to dusk cloud…");
-    expect(moveLine({ phase: "wait" }, "local")?.text, "a quiet moment, nobody holding it").toBe("Moving your bots to dusk cloud…");
-    expect(moveLine({ phase: "finishing" }, "cloud")).toMatchObject({ kind: "sending", text: "Moving your bots to dusk cloud… almost there" });
+    expect(moveLine({ phase: "wait", waitingFor: "", waitingWhat: "sign-in" }, "local")?.text, "no name: what it is").toBe("Moving your bots to Duck Cloud…");
+    expect(moveLine({ phase: "wait" }, "local")?.text, "a quiet moment, nobody holding it").toBe("Moving your bots to Duck Cloud…");
+    expect(moveLine({ phase: "finishing" }, "cloud")).toMatchObject({ kind: "sending", text: "Moving your bots to Duck Cloud… almost there" });
   });
 
   it("to a server of the person's own, names it on this computer's page, with Try again after a day of failing, and nowhere else", () => {
@@ -48,7 +48,7 @@ describe("the one-time move's line", () => {
 
   it("with My Cloud too old to take a move, says it is updating and the move starts after, on either page", () => {
     for (const page of ["local", "cloud"] as const) {
-      expect(moveLine({ phase: "copy", updating: true }, page)).toEqual({ kind: "sending", text: "dusk cloud is updating. Your bots move as soon as it's done.", extra: [] });
+      expect(moveLine({ phase: "copy", updating: true }, page)).toEqual({ kind: "sending", text: "Duck Cloud is updating. Your bots move as soon as it's done.", extra: [] });
     }
   });
 
@@ -81,9 +81,9 @@ describe("the one-time move's line", () => {
 
   it("is in every language's own words", () => {
     setLocale("de");
-    expect(moveLine({ phase: "copy" }, "local")?.text).toBe("Deine Bots ziehen zu dusk cloud um…");
-    expect(moveLine({ phase: "copy", updating: true }, "local")?.text).toBe("dusk cloud wird gerade aktualisiert. Deine Bots ziehen um, sobald das erledigt ist.");
-    expect(moveLine({ phase: "wait", waitingFor: "", waitingWhat: "sign-in" }, "local")?.text).toBe("Deine Bots ziehen zu dusk cloud um…");
+    expect(moveLine({ phase: "copy" }, "local")?.text).toBe("Deine Bots ziehen zu Duck Cloud um…");
+    expect(moveLine({ phase: "copy", updating: true }, "local")?.text).toBe("Duck Cloud wird gerade aktualisiert. Deine Bots ziehen um, sobald das erledigt ist.");
+    expect(moveLine({ phase: "wait", waitingFor: "", waitingWhat: "sign-in" }, "local")?.text).toBe("Deine Bots ziehen zu Duck Cloud um…");
   });
 });
 
@@ -107,7 +107,7 @@ describe("the line on a computer whose bots come home because the person keeps t
       expect(moveLine({ phase: "keeping", updating: true }, page)?.text).toBe("My cloud is updating. This computer's bots come back once it's done.");
     }
     expect(moveLine({ phase: "back", kept: true }, "local"))
-      .toEqual({ kind: "done", text: "This computer's bots are back here, and their routines run on this computer. dusk cloud keeps a copy of them with their routines off.", extra: [] });
+      .toEqual({ kind: "done", text: "This computer's bots are back here, and their routines run on this computer. Duck Cloud keeps a copy of them with their routines off.", extra: [] });
     expect(moveLine({ phase: "back", kept: true }, "cloud")).toBeNull();
   });
 });
@@ -115,7 +115,7 @@ describe("the line on a computer whose bots come home because the person keeps t
 describe("the line on a computer whose Cloud is gone while My Cloud is another", () => {
   it("says once, on this computer only, that the bots are back as they were at the move, with their routines off", () => {
     expect(moveLine({ phase: "back", gone: true }, "local")).toEqual({ kind: "done", extra: [],
-      text: "The dusk cloud your bots moved to has ended, so they're back on this computer as they were when they moved. Their routines are off: switch on the ones you want." });
+      text: "The Duck Cloud your bots moved to has ended, so they're back on this computer as they were when they moved. Their routines are off: switch on the ones you want." });
     expect(moveLine({ phase: "back", gone: true }, "cloud")).toBeNull();
   });
 });

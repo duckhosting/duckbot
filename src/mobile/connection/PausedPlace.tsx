@@ -40,7 +40,7 @@ export function usePausedPlace(record: MobileConnectionRecord | null): PausedPla
 }
 
 /**
- * A saved dusk cloud that is paused, in place of "can't reach" and its endless retries: paused, and until when its bots and
+ * A saved Duck Cloud that is paused, in place of "can't reach" and its endless retries: paused, and until when its bots and
  * chats are kept. The store apps never link to where plans are paid (App Store 3.1.1, Play payments policy), so only the web
  * app has the buy-back button, and the store apps say only how long it is kept. It looks again when the phone comes back to
  * the front, so a cloud paid for meanwhile opens.

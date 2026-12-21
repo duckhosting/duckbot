@@ -122,7 +122,7 @@ export interface SimpleMenuInput {
   order?: readonly string[];
   /** The AIs this device has seen connected (instance ids). */
   connectedBefore?: ReadonlySet<string>;
-  /** The bots run in the person's dusk cloud, not on this computer. */
+  /** The bots run in the person's Duck Cloud, not on this computer. */
   cloudHome?: boolean;
 }
 

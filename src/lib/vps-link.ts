@@ -124,7 +124,7 @@ export interface VpsLinkBridge {
   onChange(callback: (view: VpsLinkView) => void): () => void;
 }
 
-/** False on a page this app's window shows from elsewhere (dusk cloud, a server) and while it is another computer's remote
+/** False on a page this app's window shows from elsewhere (Duck Cloud, a server) and while it is another computer's remote
  * client: a server of one's own is added only from this computer's own page. */
 export function thisComputerPage(): boolean {
   if (typeof window === "undefined" || window.duskDesktop?.remoteClient?.active) return false;

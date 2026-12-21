@@ -28,7 +28,7 @@ export const asleepAnswer = response => response?.status === 503 && readHeader(r
 export const PROVIDER_PAUSE_PAGE = /sandbox offline|only a sandbox that paused itself/i;
 export const providerPausePage = text => typeof text === "string" && PROVIDER_PAUSE_PAGE.test(text.slice(0, 2000));
 
-/** The edge's answer for a dusk cloud that was deleted (apps/cloud-service/edge/worker.js): it never answers again. */
+/** The edge's answer for a Duck Cloud that was deleted (apps/cloud-service/edge/worker.js): it never answers again. */
 export const goneAnswer = response => response?.status === 410 && readHeader(response.headers, CLOUD_POWER_HEADER) === "gone";
 
 /** `power()`: the Admin's last word (`{ state, since, sleeps }`) or null. `wanted()`: background work waits for My Cloud. */

@@ -21,7 +21,7 @@ export const SERVER_FEATURES = {
 export type ServerFeature = keyof typeof SERVER_FEATURES;
 
 /** The phone app's own level (apps/mobile, this build). Raise it when the phone starts needing what an older server
- * lacks: a VPS or dusk cloud server updates itself to catch up, so the phone shows nothing for that. */
+ * lacks: a VPS or Duck Cloud server updates itself to catch up, so the phone shows nothing for that. */
 export const MOBILE_APP_LEVEL = 1;
 /** The oldest phone app level this server still serves, sent as `capabilities.minMobile`. Raise it only when a route an
  * older phone app calls changes shape; that phone then shows one line with a way to the store. */

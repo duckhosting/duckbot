@@ -58,7 +58,7 @@ it("an offline server at launch keeps the link, retries, and offers the other sa
   expect(host.textContent).toBe("home");
 });
 
-it("a dusk cloud its edge says was deleted is said once, never retried, and Remove takes it off and opens the next place", async () => {
+it("a Duck Cloud its edge says was deleted is said once, never retried, and Remove takes it off and opens the next place", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
   fetcher.mockImplementation(async (input) => String(input).startsWith("https://mac.example.test")
     ? new Response("This DuckBot was deleted.", { status: 410, headers: { "x-dusk-cloud-power": "gone" } })
@@ -212,7 +212,7 @@ it("a refused request on a session that still answers changes nothing", async ()
   expect(prefs.get("dusk.mobile.active.v1")).toBe("mac");
 });
 
-it("a dusk cloud asleep at launch opens on its chats and is woken, never the can't reach screen it could not leave", async () => {
+it("a Duck Cloud asleep at launch opens on its chats and is woken, never the can't reach screen it could not leave", async () => {
   // the edge never wakes a cloud for a read, so the launch check only ever hears that it sleeps
   fetcher.mockImplementation(async (input, init) => {
     const method = (input instanceof Request ? input.method : init?.method) ?? "GET";
@@ -224,7 +224,7 @@ it("a dusk cloud asleep at launch opens on its chats and is woken, never the can
   expect(posts.map(([input]) => String(input instanceof Request ? input.url : input))).toContain("https://mac.example.test/api/cloud/wake");
 });
 
-describe("two accounts, each with its own dusk cloud", () => {
+describe("two accounts, each with its own Duck Cloud", () => {
   const cloudOrigin = "https://d2222222222222222222b.dusk.bot";
   const tokenOf = (who: string) => `omc_${who[0]!.repeat(43)}`;
   const kept = (id: string) => ({ origin: "https://dusk.bot", token: tokenOf(id), expiresAt: Date.now() + 86_400_000, deviceId: "phone", account: { id, email: `${id}@example.com` } });
@@ -299,7 +299,7 @@ it("the unreachable screen with no other saved places still lets the person open
   await act(async () => { host.querySelector<HTMLButtonElement>("[data-testid=mobile-unreachable-remove]")!.click(); });
   await settle();
   expect(JSON.parse(prefs.get("dusk.mobile.connections.v1")!)).toEqual([]);
-  expect(host.querySelector("h1")?.textContent).toBe("Your bots, on your phone");
+  expect(host.querySelector("h1")?.textContent).toBe("DuckBot, in your pocket");
 });
 
 it("switching or opening another place works while a retry is still in flight", async () => {

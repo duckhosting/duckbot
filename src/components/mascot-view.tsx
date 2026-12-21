@@ -5,6 +5,8 @@ import { duskBody } from "../../shared/body-migration";
 import { EXPRESSION_STATES, pixelReaction, pixelState, type MarkGaze, type MarkPoke, type MarkReaction } from "./mascot-engine";
 import { onMascotCue } from "./mascot-events";
 import { ATTENTION } from "./mascot-attention";
+import { ClayDuck, type ClayDuckHandle, type ClayDuckMotion } from "./ClayDuck";
+import { isDuckBodyId } from "../../shared/duck-bodies";
 
 const useClientLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
@@ -98,14 +100,21 @@ function fitBox(fit: BodyFit, size: number) {
 
 const expressionState = (index: number) => EXPRESSION_STATES[((index % EXPRESSION_STATES.length) + EXPRESSION_STATES.length) % EXPRESSION_STATES.length]!;
 
+/** The soft clay motion a pixel reaction plays on DuckBot's clay ducks. */
+const CLAY_MOTION: Partial<Record<string, ClayDuckMotion>> = {
+  hop: "hop", boing: "hop", wobble: "wiggle", squish: "squish", spin: "spin", nod: "nod", poke: "squish", heart: "pulse", dizzy: "wiggle",
+};
+
 export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskMark(
   { body, colour, eyes, state = "idle", size = 44, animated = true, emphasized = false, gaze = null, expression, label, life = true, cueKey, className, style },
   ref,
 ) {
   const shape = duskBody(body);
+  const clay = isDuckBodyId(shape);
   const box = fitBox(bodyFit(shape), size);
   const el = useRef<HTMLSpanElement>(null);
   const bot = useRef<PixelBot | null>(null);
+  const clayRef = useRef<ClayDuckHandle>(null);
   const [held, setHeld] = useState<PixelState | null>(null);
   const shown: PixelState = held ?? (expression !== undefined ? expressionState(expression) : emphasized && pixelState(state) === "idle" ? "surprised" : pixelState(state));
   const staticSvg = !animated && !gaze;
@@ -115,7 +124,7 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
   const applyLook = () => bot.current?.look(watching.current ? COMPOSER_GAZE : latest.current.gaze);
 
   useClientLayoutEffect(() => {
-    if (staticSvg || !el.current) return;
+    if (clay || staticSvg || !el.current) return;
     const p = latest.current;
     const made = createPixel(el.current, {
       body: shape, size: box.drawn, colour: p.colour, eyes: p.eyes, state: p.shown, animated, life: p.life,
@@ -138,7 +147,8 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
     const off = onMascotCue(cueKey, (cue) => {
       if (cue !== "watch") {
         const kind = pixelReaction(cue);
-        if (kind) bot.current?.react(kind);
+        if (kind && clay) clayRef.current?.play(CLAY_MOTION[kind] ?? "wiggle");
+        else if (kind) bot.current?.react(kind);
         return;
       }
       clearTimeout(timer);
@@ -150,18 +160,20 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
   }, [cueKey]);
 
   useImperativeHandle(ref, () => ({
-    blink: () => bot.current?.blink(),
-    spin: () => bot.current?.react("spin"),
+    blink: () => { if (clay) clayRef.current?.blink(); else bot.current?.blink(); },
+    spin: () => { if (clay) clayRef.current?.spin(700); else bot.current?.react("spin"); },
     setExpression: (index: number) => setHeld(expressionState(index)),
     poke: (kind?: MarkPoke) => {
       const r = kind ? pixelReaction(kind) : null;
-      if (r) bot.current?.react(r); else bot.current?.poke();
+      if (clay) clayRef.current?.play(r ? (CLAY_MOTION[r] ?? "wiggle") : "hop");
+      else if (r) bot.current?.react(r); else bot.current?.poke();
     },
     react: (kind: MarkReaction) => {
       const r = pixelReaction(kind);
-      if (r === "poke") bot.current?.poke(); else if (r) bot.current?.react(r);
+      if (clay) clayRef.current?.play(r ? (CLAY_MOTION[r] ?? "wiggle") : "hop");
+      else if (r === "poke") bot.current?.poke(); else if (r) bot.current?.react(r);
     },
-  }), []);
+  }), [clay]);
 
   const still = staticSvg ? cachedStillPaths(shape, shown) : null;
 
@@ -178,9 +190,21 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
       aria-hidden={label ? undefined : true}
       className={className}
       style={{ display: "inline-block", position: "relative", width: size, height: size, flexShrink: 0, ...style }}
-      onDoubleClick={animated ? (event) => bot.current?.poke(event.clientX) : undefined}
+      onDoubleClick={animated ? (event) => { if (clay) clayRef.current?.poke(); else bot.current?.poke(event.clientX); } : undefined}
     >
-      {still ? (
+      {clay ? (
+        <ClayDuck
+          ref={clayRef}
+          shape={shape}
+          colour={colour}
+          eyes={eyes}
+          state={shown}
+          size={size}
+          animated={animated}
+          gaze={watching.current ? COMPOSER_GAZE : gaze}
+          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
+        />
+      ) : still ? (
         <svg
           aria-hidden="true"
           width={box.drawn}
@@ -204,8 +228,15 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
  * `corners` the ring leaves out the cells that touch the body only at a corner, so a slanted edge is one cell thick. */
 export function BodyRing({ body, size, className, corners = true }: { body: string; size: number; className?: string; corners?: boolean }) {
   const shape = duskBody(body);
-  const d = useMemo(() => ringPath(shape, size, corners), [shape, size, corners]);
+  const duck = isDuckBodyId(shape);
+  const d = useMemo(() => (duck ? null : ringPath(shape, size, corners)), [shape, size, corners, duck]);
   const { drawn, left, top } = fitBox(bodyFit(shape), size);
+  if (duck || !d) {
+    // clay ducks have a soft rounded outline: one smooth ring instead of a pixel-cell ring
+    return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" overflow="visible" className={className}>
+      <ellipse cx="32" cy="35" rx="29" ry="27" fill="none" stroke="currentColor" strokeWidth="2.4" />
+    </svg>;
+  }
   // the viewBox is widened so the ring lands where the fitted mark is drawn
   const unit = d.G / drawn;
   return (

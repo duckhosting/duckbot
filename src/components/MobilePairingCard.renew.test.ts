@@ -72,7 +72,7 @@ it("opens Android's link page with the APK download beside the same qr", async (
   expect(steps.querySelectorAll(":scope > li")).toHaveLength(2);
   expect(steps.textContent).toContain("Get the DuckBot app");
   const apk = steps.querySelector("[data-phone-apk]")!;
-  expect(apk.getAttribute("href")).toBe("https://dusk.bot/download#android");
+  expect(apk.getAttribute("href")).toBe("https://github.com/duckhosting/duckbot");
   expect(apk.textContent).toBe("Download");
   expect(apk.getAttribute("aria-label")).toBe("Download DuckBot for Android");
   expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
@@ -151,7 +151,7 @@ it("says when the phone links, then folds into the linked phones with a way to l
   expect(host.querySelector("[data-phone-flow]"), "back again returns to the linked phones").toBeNull();
 });
 
-it("on a dusk cloud shows one qr that opens the app's log in with the account's email, never a pairing code the cloud refuses", async () => {
+it("on a Duck Cloud shows one qr that opens the app's log in with the account's email, never a pairing code the cloud refuses", async () => {
   let sessions: { id: string; label: string; scopes: string[] }[] = [{ id: "me", label: "This window", scopes: ["admin"] }];
   const base = api.getMockImplementation()!;
   api.mockImplementation(async (path: string, init?: unknown) => path === "/api/auth/sessions" ? { sessions, current: "me" } : base(path, init));
@@ -160,7 +160,7 @@ it("on a dusk cloud shows one qr that opens the app's log in with the account's 
   await click("[data-phone-platform=ios]");
   expect(host.querySelector("[data-phone-cloud]")).not.toBeNull();
   expect(host.textContent).toContain("Log in on your iPhone");
-  expect(host.querySelector("[data-phone-steps=ios]")?.textContent).toContain("Open it, tap log in to dusk cloud and use the same email");
+  expect(host.querySelector("[data-phone-steps=ios]")?.textContent).toContain("Open it, tap log in to Duck Cloud and use the same email");
   expect(host.querySelector("[data-phone-camera-hint]")?.textContent).toBe("Or scan this with your iPhone's camera app");
   expect(host.querySelector("[data-phone-cloud-sign-in]")?.textContent).toContain("Log in with");
   expect(host.querySelector("[data-phone-cloud-sign-in]")?.textContent).toContain("owner@example.test");
@@ -240,7 +240,7 @@ it("a cloud's phone page has no browser code to type into the app, and Connect y
   expect(host.querySelector<HTMLElement>("#server-pairing-code")?.hidden).toBe(true);
 });
 
-describe("a dusk cloud in the desktop app", () => {
+describe("a Duck Cloud in the desktop app", () => {
   type Answer = Awaited<ReturnType<NonNullable<NonNullable<NonNullable<Window["duskDesktop"]>["cloudPlan"]>["phoneSignIn"]>>>;
   let signIns: Array<boolean | undefined>, answer: () => Answer, sessions: { id: string; label: string; scopes: string[] }[];
   beforeEach(() => {
@@ -294,7 +294,7 @@ describe("a dusk cloud in the desktop app", () => {
     await act(async () => root.unmount());
     await mount({ remote: false, cloudHome: true });
     await flush();
-    expect(host.querySelector("[data-pairing-failed] [role=alert]")?.textContent).toBe("Sign in to dusk cloud on this computer first, then try again.");
+    expect(host.querySelector("[data-pairing-failed] [role=alert]")?.textContent).toBe("Sign in to Duck Cloud on this computer first, then try again.");
   });
 
   it("asks again by itself while the account service does not answer, and shows the code once it does", async () => {
@@ -347,7 +347,7 @@ describe("a dusk cloud in the desktop app", () => {
     vi.stubGlobal("duskDesktop", { cloudPlan: { phoneSignIn: async () => ({ outcome: "signed-out" }), signIn } });
     await mount({ remote: false, cloudHome: true });
     await flush();
-    expect(host.querySelector("[data-pairing-failed] [role=alert]")?.textContent).toBe("Sign in to dusk cloud on this computer first, then try again.");
+    expect(host.querySelector("[data-pairing-failed] [role=alert]")?.textContent).toBe("Sign in to Duck Cloud on this computer first, then try again.");
     expect(host.querySelector("[data-pairing-failed] [data-phone-new-code]")?.textContent).toBe("Sign in");
     await click("[data-pairing-failed] [data-phone-new-code]");
     await flush();

@@ -73,7 +73,7 @@ describe("a pairing without a working relay channel", () => {
   });
 });
 
-describe("a dusk cloud signed in with the account", () => {
+describe("a Duck Cloud signed in with the account", () => {
   it("keeps its https address beside the relay channel it opens", async () => {
     const save = vi.fn(async () => {});
     const channel = { base: "https://link.dusk.bot", channel: "cdefghijkl", agentPub: "C".repeat(43) };

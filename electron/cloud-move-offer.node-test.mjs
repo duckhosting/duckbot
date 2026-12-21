@@ -257,7 +257,7 @@ test("rollback: a move that fails after this computer paused lifts the pause, de
   } finally { home.close(); }
 });
 
-test("once all moved, My Cloud opens on Open dusk cloud, or by itself when nobody presses it, and only once", (t) => {
+test("once all moved, My Cloud opens on Open Duck Cloud, or by itself when nobody presses it, and only once", (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const opened = [];
   const held = createOpenWhenAsked({ open: () => opened.push("cloud"), waitMs: 1_000 });

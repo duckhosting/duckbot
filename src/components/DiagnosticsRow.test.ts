@@ -50,5 +50,5 @@ it("on My Cloud's page (no desktop bridge) offers no buttons that do nothing, an
   (window as { duskDesktop?: unknown }).duskDesktop = { platform: "win32" };
   await render();
   expect(host.querySelectorAll("button")).toHaveLength(0);
-  expect(host.querySelector("[data-logs-help]")!.textContent).toContain("dusk cloud support can read the cloud's.");
+  expect(host.querySelector("[data-logs-help]")!.textContent).toContain("Duck Cloud support can read the cloud's.");
 });

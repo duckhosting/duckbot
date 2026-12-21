@@ -74,7 +74,7 @@ beforeEach(() => {
   f.opened = [];
   f.held = null;
   resetServerCompat();
-  // a dusk cloud on 0.2.29: api level 1, no usage-shared route
+  // a Duck Cloud on 0.2.29: api level 1, no usage-shared route
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ app: "duskbot", version: "0.2.29", capabilities: { api: 1 } }), { status: 200, headers: { "content-type": "application/json" } })));
 });
 afterEach(async () => { await act(async () => root?.unmount()); root = null; vi.unstubAllGlobals(); });

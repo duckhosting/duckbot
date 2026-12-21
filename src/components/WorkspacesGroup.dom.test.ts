@@ -38,7 +38,7 @@ it("offers adding a cloud or a server of one's own on this computer's own page, 
   expect(onAdd).toHaveBeenCalledTimes(1);
 });
 
-it("leaves the row out entirely in a dusk cloud or server window and in a remote client", async () => {
+it("leaves the row out entirely in a Duck Cloud or server window and in a remote client", async () => {
   expect((await addRow({ app: { version: "1", ownPage: false }, workspaces: {} })).shown).toBe(false);
   expect((await addRow({ app: { version: "1", ownPage: true }, remoteClient: { active: true } })).shown).toBe(false);
 });

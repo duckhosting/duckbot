@@ -1,5 +1,8 @@
-/** The twenty pixel bodies a bot can wear and the electric palette they are painted from. Pure data: the engine in
- * src/pixel draws them. Each body sits on an N by N grid (16 unless set), floor at N, centre at N / 2. */
+import { DUCK_BODY_IDS, type DuckBodyId } from "./duck-bodies.ts";
+
+/** The pixel bodies a bot can wear and the electric palette they are painted from. Pure data: the engine in
+ * src/pixel draws them. Each body sits on an N by N grid (16 unless set), floor at N, centre at N / 2.
+ * The clay ducks lead the list (see shared/duck-bodies.ts); the twenty pixel bodies that came before stay for older bots. */
 
 /** One colour per bot; the eyes are white. */
 export const ELECTRIC = {
@@ -33,6 +36,37 @@ export interface PixelBodyDef {
 const mo = (x: PartOptions): PartOptions => ({ mir: 1, ...x });
 
 export const PIXEL_BODIES = {
+  // DuckBot's clay ducks, as pixel fallbacks for surfaces that draw the pixel engine (OS widget, dashboard, tiny icons).
+  quack: { eyes: { w: 2, h: 3, gap: 4, y: 8 }, parts: [
+    ["s", 8, 10.4, 6.4, 5.4, 2.6], ["c", 7.8, 5.2, 4.2], ["p", 12.4, 5.6, 15.6, 5.6, 15.6, 8.2, 12.4, 8.2],
+  ] },
+  puddle: { eyes: { w: 2, h: 3, gap: 4, y: 8.4 }, parts: [
+    ["s", 8, 10.2, 6.2, 5, 2.8], ["e", 8, 13.6, 7.6, 1.8], ["p", 12.4, 8, 15.4, 8, 15.4, 9.8, 12.4, 9.8],
+  ] },
+  duckling: { eyes: { w: 2, h: 3, gap: 3, y: 6 }, parts: [
+    ["e", 8, 11.2, 5, 4.4], ["c", 8, 6.6, 4.4], ["l", 8, 2.4, 8, 0.6, 0.9], ["p", 12, 6.4, 15, 6.4, 15, 8, 12, 8],
+  ] },
+  mallard: { eyes: { w: 2, h: 3, gap: 4, y: 7.4 }, parts: [
+    ["e", 8, 10.6, 6, 5], ["c", 8, 5.4, 4.2], ["p", 12.2, 5.4, 15.6, 5.4, 15.6, 7.8, 12.2, 7.8],
+  ] },
+  splash: { eyes: { w: 2, h: 3, gap: 4, y: 9 }, parts: [
+    ["s", 8, 11, 5.8, 4.6, 2.8], ["c", 3.4, 4.4, 1.5], ["c", 12.6, 3.8, 1.5], ["p", 12, 9, 15.2, 9, 15.2, 10.6, 12, 10.6],
+  ] },
+  nest: { eyes: { w: 2, h: 3, gap: 4, y: 7.8 }, parts: [
+    ["e", 8, 10.2, 5.8, 4.6], ["e", 8, 13.8, 7.4, 2.2], ["p", 12, 8, 15.2, 8, 15.2, 9.8, 12, 9.8],
+  ] },
+  rubber: { eyes: { w: 2, h: 3, gap: 4, y: 7.6 }, parts: [
+    ["s", 8, 10.4, 6.4, 5.2, 2.2], ["e", 7.8, 5, 3.8, 3.4], ["p", 11.8, 4.6, 15.8, 5.6, 11.8, 7.6],
+  ] },
+  plop: { eyes: { w: 2, h: 3, gap: 4, y: 8.6 }, parts: [
+    ["s", 8, 10.4, 6.2, 5.2, 3.4], ["p", 13, 9.4, 15.6, 9.4, 15.6, 10.8, 13, 10.8],
+  ] },
+  pond: { eyes: { w: 2, h: 3, gap: 4, y: 8.2 }, parts: [
+    ["e", 8, 10, 6, 4.8], ["e", 8, 13.6, 7.6, 2], ["p", 12.2, 8.4, 15.4, 8.4, 15.4, 10, 12.2, 10],
+  ] },
+  fluff: { eyes: { w: 2, h: 3, gap: 3, y: 9.2 }, parts: [
+    ["c", 4.8, 11.2, 3.4], ["c", 8.4, 8.8, 4.6], ["c", 11.8, 11.4, 3.2], ["r", 1.4, 11, 14.8, 15, 2.4], ["p", 12.4, 8.6, 15.6, 8.6, 15.6, 10.4, 12.4, 10.4],
+  ] },
   kit: { eyes: { w: 2, h: 3, gap: 4, y: 9 }, parts: [
     ["s", 8, 10.8, 6.8, 5.3, 3],
     ["p", 1.8, 8, 2.6, 1.4, 6.8, 6, mo({ piv: [4.4, 7], q: "twitch", amp: 10 })],
@@ -89,11 +123,17 @@ export const PIXEL_BODIES = {
 
 export type PixelBodyId = keyof typeof PIXEL_BODIES;
 
-/** Picker order: kit, the brand's own, first. */
+/** Every clay duck body id has a pixel fallback definition. */
+export type _DuckBodiesHavePixels = Record<DuckBodyId, PixelBodyDef>;
+export const DUCK_PIXEL_BODIES: _DuckBodiesHavePixels = Object.fromEntries(DUCK_BODY_IDS.map((id) => [id, PIXEL_BODIES[id]])) as unknown as _DuckBodiesHavePixels;
+
+/** Engine order: DuckBot's clay ducks first, then the thirty legacy pixel bodies kept for older bots. */
 export const PIXEL_BODY_IDS = Object.keys(PIXEL_BODIES) as [PixelBodyId, ...PixelBodyId[]];
 
 /** Each body's own colour where nothing else paints it. */
 export const PIXEL_BODY_COLOUR: Record<PixelBodyId, string> = {
+  quack: ELECTRIC.sun, puddle: ELECTRIC.sky, duckling: ELECTRIC.sun, mallard: ELECTRIC.emerald, splash: ELECTRIC.cyan,
+  nest: ELECTRIC.tangerine, rubber: ELECTRIC.sun, plop: ELECTRIC.mint, pond: ELECTRIC.lime, fluff: ELECTRIC.cyan,
   kit: "#ffffff", pip: ELECTRIC.blue, hop: ELECTRIC.sky, bruin: ELECTRIC.emerald, boo: ELECTRIC.indigo, mochi: ELECTRIC.pink,
   loaf: ELECTRIC.tangerine, cheep: ELECTRIC.sun, ribbit: ELECTRIC.lime, goo: ELECTRIC.mint, puff: ELECTRIC.cyan,
   sprout: ELECTRIC.emerald, drip: ELECTRIC.blue, hearty: ELECTRIC.pink, starry: ELECTRIC.sun, hoot: ELECTRIC.violet,

@@ -7,13 +7,13 @@ export const CLOUD_TRIAL_NOTICE = "cloud-trial-notice";
 export const CLOUD_NOTICE = "cloud-notice";
 /** Bots on this computer and on another place of the person's (two-places.ts): dismissed per place, by main. */
 export const TWO_PLACES_NOTICE = "two-places";
-/** A routine on this computer ran late or not at all while it slept: dusk cloud offered once, at that moment. */
+/** A routine on this computer ran late or not at all while it slept: Duck Cloud offered once, at that moment. */
 export const LATE_ROUTINE_NOTICE = "late-routine-v1";
-/** This computer's sleep costs its routines: dusk cloud or keep awake while plugged in, offered once. */
+/** This computer's sleep costs its routines: Duck Cloud or keep awake while plugged in, offered once. */
 export const ROUTINE_SLEEP_NOTICE = "routine-sleep-v1";
-/** A bot was working when this computer went to sleep: dusk cloud offered once, after it wakes. */
+/** A bot was working when this computer went to sleep: Duck Cloud offered once, after it wakes. */
 export const ASLEEP_NOTICE = "asleep-work-v1";
-/** Someone clearly invested (shared/cloud-upsell.ts INVESTED): the sidebar dusk cloud card says it once, in their numbers.
+/** Someone clearly invested (shared/cloud-upsell.ts INVESTED): the sidebar Duck Cloud card says it once, in their numbers.
  * Not a corner notice: the id only records that it was said. */
 export const INVESTED_NOTICE = "cloud-invested-v1";
 /** The Move from Grok Bot popup: each person sees it once, first of all, after their welcome. */
@@ -66,7 +66,7 @@ export function launchNotice(): NoticeId | null {
 }
 
 const launchWatchers = new Set<() => void>();
-/** Told when this launch claims its notice, so the sidebar's dusk cloud card can step aside at once. */
+/** Told when this launch claims its notice, so the sidebar's Duck Cloud card can step aside at once. */
 export function watchLaunchNotice(watch: () => void): () => void {
   launchWatchers.add(watch);
   return () => { launchWatchers.delete(watch); };

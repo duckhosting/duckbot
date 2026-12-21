@@ -32,7 +32,7 @@ Object.assign(window, { cloudMoveCalls: calls });
 let ticker: ReturnType<typeof setInterval> | null = null;
 
 // ?cloud=ready: the account already has My Cloud, and this computer's bots have not moved (?clean=1: the clean workspace runs,
-// so main offers no move from it). Switch to dusk cloud is recorded as "switch-cloud".
+// so main offers no move from it). Switch to Duck Cloud is recorded as "switch-cloud".
 const cloud = params.get("cloud") === "ready";
 const HOME = { id: "c-home", name: "My Cloud", color: null, role: "owner", tier: "pro", runsOn: "cloud", status: "ready", origin: "https://home.example.test", teamId: null, primary: true, managed: true, provider: "managed" };
 const account = { status: "connected", account: { id: "acct-1", email: "owner@qa.dusk.test" }, entitlement: { plan: "pro", tier: "personal", status: "active" }, clouds: [HOME] };

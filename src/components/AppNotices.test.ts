@@ -165,7 +165,7 @@ describe("the card after the update", () => {
     vi.stubEnv("VITE_DUSK_PHONE_APP", "0");
     returning();
     const html = await launch();
-    const words = [INTRO, "Free for 7 days", "dusk cloud runs your bots for you in the cloud, always available.", "Routines run on time, day and night",
+    const words = [INTRO, "Free for 7 days", "Duck Cloud runs your bots for you in the cloud, always available.", "Routines run on time, day and night",
       "Then from $15/month + tax where applicable. Cancel any time.",
       "14-day money-back on every plan.", "Start free trial", "Show me how", "Sign in to your cloud plan", "Not now"];
     for (const text of words) expect(html).toContain(text);
@@ -203,7 +203,7 @@ describe("the card after the update", () => {
     offer = null; expect(await relaunch()).not.toContain(INTRO);
     offer = { ...TRIAL_OFFER, refundDays: undefined };
     html = await relaunch();
-    expect(html).toContain(INTRO); expect(html).toContain("dusk cloud runs your bots for you in the cloud, always available.");
+    expect(html).toContain(INTRO); expect(html).toContain("Duck Cloud runs your bots for you in the cloud, always available.");
     expect(html).not.toContain("money-back"); expect(html).not.toContain("Claude credit");
   });
 
@@ -221,12 +221,12 @@ describe("the card after the update", () => {
     expect(org).not.toContain(INTRO); expect(org).not.toContain(STAR);
   });
 
-  it("a bot working when this computer slept: dusk cloud offered once, counted as its own upsell", async () => {
+  it("a bot working when this computer slept: Duck Cloud offered once, counted as its own upsell", async () => {
     sleep.found = { botId: "q", name: "Quill", wokeAt: NOW };
     launchCardsSeen();
     expect(await launch()).toContain("Quill paused while this Mac slept");
     expect(track).toHaveBeenCalledWith("upsell_shown", { source: "app_asleep" });
-    press("Get dusk cloud"); await flush();
+    press("Get Duck Cloud"); await flush();
     expect(f.dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: "openCloudAdd", source: "app_asleep" }));
     expect(track).toHaveBeenCalledWith("upsell_click", expect.objectContaining({ source: "app_asleep" }));
     expect(hints()).toContain(ASLEEP_NOTICE);

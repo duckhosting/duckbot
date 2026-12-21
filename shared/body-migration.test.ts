@@ -17,7 +17,7 @@ const SMOOTH = { circle: "pip", squircle: "loaf", pill: "mochi", hex: "boxo", st
 describe("body migration", () => {
   it("names exactly the bodies the engine draws", () => {
     expect([...DUSK_BODY_IDS].sort()).toEqual(Object.keys(PIXEL_BODIES).sort());
-    expect(DUSK_BODY_IDS).toHaveLength(20);
+    expect(DUSK_BODY_IDS).toHaveLength(30);
     expect(Object.keys(DUSK_BODY_NAMES).sort()).toEqual([...DUSK_BODY_IDS].sort());
   });
 

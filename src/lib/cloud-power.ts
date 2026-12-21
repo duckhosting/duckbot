@@ -177,7 +177,7 @@ export function asleepAnswer(response: Pick<Response, "status" | "headers">): bo
   return response.status === 503 && readHeader(response.headers, CLOUD_POWER_HEADER) === "asleep";
 }
 
-/** The edge's answer for a dusk cloud that was deleted: nothing will ever answer at this address again. */
+/** The edge's answer for a Duck Cloud that was deleted: nothing will ever answer at this address again. */
 export function goneAnswer(response: Pick<Response, "status" | "headers">): boolean {
   return response.status === 410 && readHeader(response.headers, CLOUD_POWER_HEADER) === "gone";
 }

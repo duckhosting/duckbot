@@ -99,13 +99,13 @@ describe("Start fresh", () => {
     expect(bridge.run).toHaveBeenCalledWith("Start fresh");
   });
 
-  it("says the account, plan and dusk cloud stay, and sends account deletion to the account page instead", async () => {
+  it("says the account, plan and Duck Cloud stay, and sends account deletion to the account page instead", async () => {
     const openPage = vi.fn(async () => ({ outcome: "opened" }));
     (window as { duskDesktop?: unknown }).duskDesktop = { cloudAccount: { openPage } };
     act(() => root.render(createElement(StartFreshDialog, { bridge: fakeBridge() as never, onClose: vi.fn() })));
     await settle();
     const text = $("[role=alertdialog]")!.textContent!;
-    expect(text).toContain("Your DuckBot account, your plan or trial, your dusk cloud and your servers stay as they are");
+    expect(text).toContain("Your DuckBot account, your plan or trial, your Duck Cloud and your servers stay as they are");
     expect(text).not.toMatch(/cancel(s|led)? (your|the|its) plan|destroy/i);
     act(() => $<HTMLButtonElement>("[data-start-fresh-delete-account]")!.click());
     expect(openPage).toHaveBeenCalledWith("account");

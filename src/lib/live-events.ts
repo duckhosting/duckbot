@@ -60,7 +60,7 @@ export interface LiveEventsPlatform {
   random?: () => number;
   /** A background read that never wakes a sleeping Cloud: true when it answers, so it was woken elsewhere. */
   cloudAnswers?: () => Promise<boolean>;
-  /** A read that tells a deleted dusk cloud from one that is only unreachable: true when the edge says it is gone. */
+  /** A read that tells a deleted Duck Cloud from one that is only unreachable: true when the edge says it is gone. */
   placeGone?: () => Promise<boolean>;
 }
 

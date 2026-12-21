@@ -22,7 +22,7 @@ describe("the disk card", () => {
     expect(view({ report: null })).toBeNull();
   });
 
-  it("speaks of the fuller disk when a dusk cloud's system disk is the one filling up", () => {
+  it("speaks of the fuller disk when a Duck Cloud's system disk is the one filling up", () => {
     const system = { totalBytes: 20 * GIB, freeBytes: 0.5 * GIB, usedPercent: 97.5 };
     expect(view({ report: report({ system }) })).toMatchObject({ sentence: expect.stringMatching(/^19\.5 GB of 20 GB used\./), usedPercent: 97.5 });
   });

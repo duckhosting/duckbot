@@ -26,7 +26,7 @@ export function mobileProfile(account: unknown): Pick<MobileAccount, "name" | "a
 }
 /** `payment`: its renewal failed; it keeps running until `fixBy`. `deleteAfter`: an ended one's bots and chats are deleted then */
 export type MobileCloud = { id: string; name: string; status: string; origin: string | null; primary: boolean; asleep: boolean; payment?: { fixBy: number; trial?: true }; deleteAfter?: number };
-/** a team's dusk cloud this account is a member of, as the session lists it */
+/** a team's Duck Cloud this account is a member of, as the session lists it */
 export type MobileTeamCloud = { id: string; name: string; status: string; origin: string | null; asleep: boolean };
 /** one of the account's computers (a Mac, a pc or a server it linked), as the service lists it */
 export type MobileComputer = { id: string; name: string; kind: "vps" | "mac" | "linux" | "windows"; presence: "online" | "asleep" | "offline"; environmentId: string | null };

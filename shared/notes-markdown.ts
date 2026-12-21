@@ -199,7 +199,7 @@ function document(front: Record<string, string>, lines: string[]): Record<string
     if (owner) (owner.routines as unknown[]).push(one);
     return !owner;
   });
-  const setup = at("setup instructions for DuckBot");
+  const setup = at("setup instructions for duckbot", "setup instructions for dusk bot");
   return {
     format: front.format, version: Number(front.version) || undefined, from: front.from ?? "",
     about_me: about,
@@ -215,7 +215,7 @@ function document(front: Record<string, string>, lines: string[]): Record<string
 }
 
 const KNOWN_TOP = new Set([
-  "setup instructions for DuckBot", "about me", "about the user", "about you", "contacts", "people", "how i like answers", "custom instructions",
+  "setup instructions for duckbot", "setup instructions for dusk bot", "about me", "about the user", "about you", "contacts", "people", "how i like answers", "custom instructions",
   "instructions", "personalization", "memories", "saved memories", "open threads", "to dos", "todos", "routines", "recurring tasks",
   "scheduled tasks", "connected apps", "apps", "skills", "skills and tools", "bots", "assistants", "custom gpts", "agents",
 ]);

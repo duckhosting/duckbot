@@ -17,9 +17,9 @@ export interface VpsCloudMoveBridge {
   /** The four below need the person's click. */
   start(): Promise<VpsCloudMoveView>;
   /** Opens the plans on dusk.bot already signed in; signed out, main opens the sign-in here first (`signingIn`) and the
-   *  checkout follows it by itself. Rejects with "Sign in to dusk cloud first." only where this app has no sign-in. */
+   *  checkout follows it by itself. Rejects with "Sign in to Duck Cloud first." only where this app has no sign-in. */
   buy(plan?: "plus" | "pro"): Promise<VpsCloudMoveView>;
-  /** What dusk cloud sells, signed in or out; absent on an older app. */
+  /** What Duck Cloud sells, signed in or out; absent on an older app. */
   offer?(): Promise<CloudOffer | null>;
   retry(): Promise<VpsCloudMoveView>;
   /** The sign-in a purchase waits on, opened again. */
@@ -32,7 +32,7 @@ export interface VpsCloudMoveBridge {
   onShow?(callback: () => void): () => void;
 }
 
-export const SIGN_IN_FIRST = "Sign in to dusk cloud first.";
+export const SIGN_IN_FIRST = "Sign in to Duck Cloud first.";
 
 export function vpsCloudMoveBridge(): VpsCloudMoveBridge | null {
   const bridge = typeof window === "undefined" ? undefined : window.duskDesktop?.vpsCloudMove;
@@ -67,7 +67,7 @@ export function useVpsCloudOffer(enabled: boolean): CloudOffer | null {
   return offer;
 }
 
-/** the plan Get dusk cloud buys: the cheapest one on offer (Plus) */
+/** the plan Get Duck Cloud buys: the cheapest one on offer (Plus) */
 export function cheapestPlan(offer: CloudOffer | null): CloudOffer["plans"][number] | null {
   return offer?.plans.length ? offer.plans.reduce((low, plan) => (plan.amount < low.amount ? plan : low)) : null;
 }

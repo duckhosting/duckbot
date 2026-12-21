@@ -75,7 +75,7 @@ function useStorageReport(cloudHome: boolean) {
   return [report, setReport] as const;
 }
 
-/** The sidebar's foot and the phone's bar hold one card at a time: a dusk cloud that is almost full first, since chats,
+/** The sidebar's foot and the phone's bar hold one card at a time: a Duck Cloud that is almost full first, since chats,
  * bots and memory need that space, then the room card and the usage card. */
 export function SidebarCloudCards() {
   const { state } = useStore();

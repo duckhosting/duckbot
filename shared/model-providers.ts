@@ -36,7 +36,7 @@ export interface ModelProviderDef {
   keyPlaceholder?: string;
   /** A server on this machine or its network that needs no key. */
   keyless?: true;
-  /** Runs on the machine itself: offered only where it can be reached, never on dusk cloud. */
+  /** Runs on the machine itself: offered only where it can be reached, never on Duck Cloud. */
   local?: { port: number };
   /** Engines that sign in with a subscription, by driver kind; their instances count as this provider connected. */
   signIn?: { label: string; driverKinds: readonly string[] };
@@ -221,12 +221,12 @@ export function requiredFields(def: Pick<ModelProviderDef, "fields">): ProviderF
 
 export interface ProviderOffer {
   offered: boolean;
-  /** Why not, or why it is marked: a local server dusk cloud cannot reach, or one this machine does not run. */
+  /** Why not, or why it is marked: a local server Duck Cloud cannot reach, or one this machine does not run. */
   reason?: "cloud" | "not-running";
 }
 
 /** Whether a provider is offered where the bots run. A local server is offered on a computer (marked when it is not
- * running), on a server only when that server runs it, and never on dusk cloud, which reaches no one's local models. */
+ * running), on a server only when that server runs it, and never on Duck Cloud, which reaches no one's local models. */
 export function providerOffer(def: ModelProviderDef, place: Place, running: ReadonlySet<string>): ProviderOffer {
   if (!def.local) return { offered: true };
   if (place === "cloud") return { offered: false, reason: "cloud" };

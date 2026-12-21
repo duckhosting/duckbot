@@ -25,9 +25,9 @@ type AccountContextValue = { account: MobileAccount | null; origin: string;
   switchAccount(id: string): Promise<boolean>;
   /** the account only, for a sign-in screen moving to another service */
   signOut(): Promise<void>;
-  /** Settings' Sign out: the account in use and its dusk clouds leave the phone, which opens again on what is left */
+  /** Settings' Sign out: the account in use and its Duck Clouds leave the phone, which opens again on what is left */
   signOutOfPhone(): Promise<void>;
-  /** Every account and every dusk cloud leave the phone, for a move to another account service. */
+  /** Every account and every Duck Cloud leave the phone, for a move to another account service. */
   signOutEverywhere(): Promise<void>;
   /** deletes the account from the app; false when it could not be done (nothing changed) */
   deleteAccount(): Promise<boolean>; enrollGrant(): Promise<{ enrollToken: string; dashboardUrl: string } | null>;

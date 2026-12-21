@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { StoreProvider, type Bot } from "@/state/store";
-import { DUSK_BODY_IDS, DUSK_BODY_NAMES } from "../../shared/body-migration";
+import { DUCK_BODY_IDS as DUSK_BODY_IDS, DUCK_BODY_NAMES as DUSK_BODY_NAMES } from "../../shared/duck-bodies";
 import { BotProfileAvatarCard } from "./BotProfileAvatarCard";
 
 function makeBot(overrides: Partial<Bot> = {}): Bot {
@@ -47,26 +47,26 @@ describe("BotProfileAvatarCard body picker", () => {
     }
   });
 
-  it("offers only the pixel bodies, and marks a costume as the body it draws as", () => {
+  it("offers only DuckBot's clay ducks and no Halloween costumes", () => {
     const markup = renderCard(makeBot({ mascotBody: "witch" }));
 
     expect(markup).not.toContain(">Halloween<");
     expect(markup.match(/aria-label="Use the [^"]+ body"/g)).toHaveLength(DUSK_BODY_IDS.length);
-    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.drip} body"`);
+    expect(markup).not.toContain('aria-pressed="true" aria-label="Use the');
   });
 
-  it("marks the current body pressed and the rest unpressed, defaulting to kit", () => {
+  it("marks the current body pressed and the rest unpressed, defaulting to quack", () => {
     const markup = renderCard(makeBot());
 
-    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.kit} body"`);
-    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.starry} body"`);
+    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.quack} body"`);
+    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
   });
 
   it("reflects an explicitly chosen body", () => {
-    const markup = renderCard(makeBot({ mascotBody: "starry" }));
+    const markup = renderCard(makeBot({ mascotBody: "puddle" }));
 
-    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.starry} body"`);
-    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.loaf} body"`);
+    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
+    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.duckling} body"`);
   });
 
   it("offers zoom and drag framing for a custom image", () => {
@@ -90,7 +90,7 @@ describe("BotProfileAvatarCard body picker", () => {
     const markup = renderCard(makeBot({ avatarCrop: "circle" }));
 
     expect(markup).not.toContain(">Body<");
-    expect(markup).not.toContain(`aria-label="Use the ${DUSK_BODY_NAMES.loaf} body"`);
+    expect(markup).not.toContain(`aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
   });
 
   it("hides the body picker for every flat crop, not just circle", () => {

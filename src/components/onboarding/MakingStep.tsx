@@ -1,4 +1,4 @@
-// The first run's last screen on dusk cloud: the Cloud being made, step by step as the Admin reports it (the session's
+// The first run's last screen on Duck Cloud: the Cloud being made, step by step as the Admin reports it (the session's
 // `clouds` entry, else its `machine`). This computer's AI sign-ins are handed to the Admin once, to be held for that Cloud
 // until it runs. Ready opens its chat here; the app may be closed meanwhile and the run resumes on this screen.
 import { useEffect, useRef, useState } from "react";

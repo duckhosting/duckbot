@@ -48,7 +48,7 @@ const COMPUTER = `(() => {
       if (path === "/api/config") {
         data.vps = { ...(data.vps ?? {}), configured: true, mode: "shared", sshAlias: "fixture" };
         data.onboarding = { ...(data.onboarding ?? {}), completedAt: Date.now(), version: 999 };
-        // the owner's case: the app is a dusk cloud's, so the bot's computer is the cloud's own desktop
+        // the owner's case: the app is a Duck Cloud's, so the bot's computer is the cloud's own desktop
         data.cloudHome = true;
       }
       const instances = Array.isArray(data) ? data : Array.isArray(data.instances) ? data.instances : [];

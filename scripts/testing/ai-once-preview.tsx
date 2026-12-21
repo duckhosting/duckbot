@@ -2,7 +2,7 @@
 // desktop bridge, signed in, ChatGPT, Claude and Grok connected on this computer (Claude's sign-in stays here).
 // ?side=desktop|cloud: this computer's window, or the new cloud's own page; chat: the new cloud's first chat with Dusk
 // when nothing came along. ?beat=: the screen to open (a resumed run).
-// ?cloud=1: the run picked dusk cloud. Served by scripts/verify-ai-once.ts.
+// ?cloud=1: the run picked Duck Cloud. Served by scripts/verify-ai-once.ts.
 import { createRoot } from "react-dom/client";
 import { WelcomeFlow } from "../../src/components/onboarding/WelcomeFlow";
 import { SimpleHelperIntro } from "../../src/components/SimpleHelperIntro";

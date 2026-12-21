@@ -47,7 +47,7 @@ beforeEach(() => {
 });
 
 describe("signing out on the phone", () => {
-  it("with only a dusk cloud: forgets it everywhere on the phone, revokes it there, ends the account and lands on the first screen", async () => {
+  it("with only a Duck Cloud: forgets it everywhere on the phone, revokes it there, ends the account and lands on the first screen", async () => {
     save([cloud], "cloud");
     const signOutAccount = vi.fn(async () => {});
     expect(await signOutPhone({ platform, signOutAccount, fetch: fetcher })).toBe("first-screen");
@@ -96,7 +96,7 @@ describe("signing out on the phone", () => {
   });
 });
 
-describe("two accounts, each with its own dusk cloud", () => {
+describe("two accounts, each with its own Duck Cloud", () => {
   const aliceCloud = record("alice-cloud", { origin: "https://d1111111111111111111a.dusk.bot", account: { id: "alice", email: "alice@example.com" }, lastUsedAt: 30 });
   const bobCloud = record("bob-cloud", { origin: "https://d2222222222222222222b.dusk.bot", account: { id: "bob", email: "bob@example.com" }, lastUsedAt: 20 });
 

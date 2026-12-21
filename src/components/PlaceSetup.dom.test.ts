@@ -316,7 +316,7 @@ it("a server signed in to the account but not connected here goes straight to it
   expect(q("[data-place-setup-way=address]")).toBeTruthy();
 });
 
-it("choosing dusk cloud opens the buying sheet, never Settings", async () => {
+it("choosing Duck Cloud opens the buying sheet, never Settings", async () => {
   vi.stubGlobal("duskDesktop", { cloudAccount: {} });
   const { openPlaceSetup } = await import("@/lib/place-setup");
   const { PlaceSetupHost } = await import("./PlaceSetupHost");

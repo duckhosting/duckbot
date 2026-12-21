@@ -194,7 +194,7 @@ function reviewDetail(notes) {
   return { missing, attributes: {
     notes: filled, demoAccountRequired: true, demoAccountName: email, demoAccountPassword: code,
     contactFirstName: env("APP_REVIEW_CONTACT_FIRST_NAME") || "Siddharth", contactLastName: env("APP_REVIEW_CONTACT_LAST_NAME") || "Meena",
-    contactEmail: env("APP_REVIEW_CONTACT_EMAIL") || "hello@dusk.bot", contactPhone: phone } };
+    contactEmail: env("APP_REVIEW_CONTACT_EMAIL") || "support@duckhost.top", contactPhone: phone } };
 }
 
 /** the app is free: price USD 0 (Free) and available everywhere except mainland China, where AI chat apps need a

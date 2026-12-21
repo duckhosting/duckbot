@@ -248,7 +248,7 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
   };
   cleanups.push(() => (child ? waitForExit(child, { signal: "SIGTERM" }) : undefined));
   const up = await startHome(`c${"3".repeat(24)}`);
-  if (!check("a dusk cloud home starts", up, up ? undefined : said.slice(-1500))) return;
+  if (!check("a Duck Cloud home starts", up, up ? undefined : said.slice(-1500))) return;
   const signed = async (path: string, body: unknown, pairing = false) => {
     const text = JSON.stringify(body), timestamp = String(Math.floor(Date.now() / 1000)), nonce = randomBytes(16).toString("base64url");
     const signature = pairing ? cloudPairingSignature(secret, timestamp, nonce, text) : cloudRequestSignature(secret, timestamp, nonce, "POST", path, text);
@@ -282,12 +282,12 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
   const made = await fetch(`${url}/api/bots`, { method: "POST", headers: { authorization: `Bearer ${ownerToken}`, "content-type": "application/json" }, body: JSON.stringify({ name: "Probe", modelSelection: { instanceId: "claude", model: "claude-sonnet-5" } }) }).then((res) => res.json()) as { bot?: { id: string } };
   const botId = made.bot?.id ?? "";
 
-  const platform = fakePlatform("ios", "iPhone next (dusk cloud)");
-  const token = await signIn("iPhone next (dusk cloud)");
+  const platform = fakePlatform("ios", "iPhone next (Duck Cloud)");
+  const token = await signIn("iPhone next (Duck Cloud)");
   let record: PhoneRecord = { id: randomUUID(), environmentId: "cloud", label: "My Cloud", transport: "https", via: [{ kind: "https", url: edgeUrl }], sessionRef: "", ...({ origin: edgeUrl } as object) } as PhoneRecord;
-  const phone: Phone = { name: "iPhone next (dusk cloud)", shipped: phoneBuild, platform, record, token };
+  const phone: Phone = { name: "iPhone next (Duck Cloud)", shipped: phoneBuild, platform, record, token };
   const first = await launch(phone);
-  check("iPhone next (dusk cloud): opens on the cloud's https address first", routeOf(first) === `bearer ${edgeUrl}`, routeOf(first));
+  check("iPhone next (Duck Cloud): opens on the cloud's https address first", routeOf(first) === `bearer ${edgeUrl}`, routeOf(first));
   if (typeof first === "string") return;
   const ask = (async (path: string, init: RequestInit = {}) => fetch(`${edgeUrl}${path}`, { ...init, headers: { ...Object.fromEntries(new Headers(init.headers)), authorization: `Bearer ${token}` } })) as typeof fetch;
   const opened = await until(async () => {
@@ -295,7 +295,7 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
     await phoneBuild.learnRoutes!(record, first, async (_id, via, relay) => { if (relay) healed = { ...record, via, relay, ...(via?.some((one) => one.kind === "relay") ? {} : { relayLate: true as const }) }; }, ask, () => phoneBuild.relaySecrets!(platform, record.id));
     return healed as PhoneRecord | null;
   }, 30_000);
-  if (!check("iPhone next (dusk cloud): opens its own relay channel on the cloud's relay", Boolean(opened?.relay?.agentPub), JSON.stringify(opened?.relay ?? null))) return;
+  if (!check("iPhone next (Duck Cloud): opens its own relay channel on the cloud's relay", Boolean(opened?.relay?.agentPub), JSON.stringify(opened?.relay ?? null))) return;
   record = opened!;
   await expectCloud({ ...phone, record }, "with its https address answering, still opens on it first", (route) => route === `bearer ${edgeUrl}`);
   const out = await silentAddress();
@@ -309,7 +309,7 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
   if (!check("the cloud's home starts on another machine", moved, moved ? undefined : said.slice(-1500))) return;
   check("the next entitlement push reaches the moved home", (await entitle(`c${"4".repeat(24)}`)).status === 200);
   const again = await launch({ ...phone, record });
-  check("iPhone next (dusk cloud): after the move, opens on the https address", routeOf(again) === `bearer ${edgeUrl}`, routeOf(again));
+  check("iPhone next (Duck Cloud): after the move, opens on the https address", routeOf(again) === `bearer ${edgeUrl}`, routeOf(again));
   if (typeof again === "string") return;
   const repaired = await until(async () => {
     let healed: PhoneRecord | null = null;
@@ -317,7 +317,7 @@ async function cloudPlace(scratch: string, cleanups: Array<() => unknown>, linkB
     return healed as PhoneRecord | null;
   }, 30_000);
   closeRoute(again);
-  check("iPhone next (dusk cloud): learns the moved home's relay key", Boolean(repaired && repaired.relay?.agentPub !== record.relay?.agentPub), JSON.stringify(repaired?.relay ?? null));
+  check("iPhone next (Duck Cloud): learns the moved home's relay key", Boolean(repaired && repaired.relay?.agentPub !== record.relay?.agentPub), JSON.stringify(repaired?.relay ?? null));
   if (repaired) await expectCloud({ ...phone, record: { ...repaired, via: [{ kind: "https", url: out.url }] } }, "after the move, https address out: reaches the moved cloud through its new tunnel and chats", (route) => route === "relay", botId);
 }
 
@@ -641,7 +641,7 @@ async function main() {
       await serverRoute(phone, "removed on the server: unpairs", (route) => route === "refused");
     }
 
-    // a dusk cloud: its home makes its own relay tunnel with the link grant the account service sends beside its
+    // a Duck Cloud: its home makes its own relay tunnel with the link grant the account service sends beside its
     // entitlement; a phone signed in with the account keeps the cloud's https address first and opens a relay channel
     // on its next connect, so with the https address out it still reaches the cloud through the relay
     if (builds.next) await cloudPlace(scratch, cleanups, link.base(), () => signer.grant(), builds.next);

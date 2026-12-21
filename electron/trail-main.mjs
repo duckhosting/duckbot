@@ -8,7 +8,7 @@ import fs from "node:fs";
 import { randomBytes } from "node:crypto";
 import { TRAIL_DAYS, TRAIL_EXPORT_PREVIEW, readTrail, scrubForExport, trail, trailError, trailFrom } from "./trail.mjs";
 
-export const SUPPORT_EMAIL = "hello@dusk.bot";
+export const SUPPORT_EMAIL = "support@duckhost.top";
 const RENDERER_PER_MINUTE = 3000;
 
 /** the events of the last `days` in `dir`, scrubbed for leaving this computer, one JSON line each */

@@ -1,6 +1,7 @@
 /** The bodies a bot can wear, and the one each body id saved by an older version now draws as. */
 
 import { PIXEL_BODY_IDS, type PixelBodyId } from "./pixel-bodies.ts";
+import { DUCK_BODY_IDS, DUCK_BODY_NAMES, DEFAULT_DUCK_BODY, type DuckBodyId } from "./duck-bodies.ts";
 
 export const DUSK_BODY_IDS = PIXEL_BODY_IDS;
 
@@ -8,13 +9,18 @@ export type DuskBodyId = PixelBodyId;
 
 /** What a body is called in a picker and its accessible name. */
 export const DUSK_BODY_NAMES: Record<DuskBodyId, string> = {
+  ...DUCK_BODY_NAMES,
   kit: "Kit", pip: "Pip", hop: "Hop", bruin: "Bruin", boo: "Boo", mochi: "Mochi", loaf: "Loaf", cheep: "Cheep",
   ribbit: "Ribbit", goo: "Goo", puff: "Puff", sprout: "Sprout", drip: "Drip", hearty: "Hearty", starry: "Starry",
   hoot: "Hoot", boxo: "Boxo", egg: "Egg", wisp: "Wisp", tofu: "Tofu",
 };
 
-/** The body a new bot wears, and what an unknown or missing id draws as. */
-export const DEFAULT_BOT_BODY: DuskBodyId = "kit";
+/** The body a new bot wears, and what an unknown or missing id draws as: DuckBot's own clay duck. */
+export const DEFAULT_BOT_BODY: DuskBodyId = DEFAULT_DUCK_BODY;
+
+/** The clay duck bodies a picker offers, with their readable names. */
+export { DUCK_BODY_IDS, DUCK_BODY_NAMES };
+export type { DuckBodyId };
 
 /**
  * Every body id an older version saved, in stored bots, synced bots, backups, team files and server data, and the body

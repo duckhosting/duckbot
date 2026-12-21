@@ -46,14 +46,14 @@ export const SHOTS = [
   },
   {
     id: "08-cloud", screen: "home-dark", bg: "white", dark: true,
-    headline: "on 24/7 with\ndusk cloud.",
+    headline: "on 24/7 with\nDuck Cloud.",
     line: "close your laptop. your bots keep going on a computer of their own.",
     art: { prop: ["s-clock", 0.68], bots: [["boo", "cyan", 0.3]] },
   },
   {
     id: "09-private", screen: "pair", bg: "white", dark: true,
     headline: "private,\nand yours.",
-    line: "your bots live on your own computer or your dusk cloud. no ads, no tracking.",
+    line: "your bots live on your own computer or your Duck Cloud. no ads, no tracking.",
     art: { prop: ["p-shield", 0.3], bots: [["bruin", "tangerine", 0.7]] },
   },
   {
@@ -64,8 +64,8 @@ export const SHOTS = [
   },
 ];
 
-/** the App Store set leaves out what iOS v1 does not offer or must not advertise: dusk cloud (sold on the web, 3.1.1),
- * other companies' apps and AI models (5.2.1, 2.3.7), and the pairing screen, which names dusk cloud */
+/** the App Store set leaves out what iOS v1 does not offer or must not advertise: Duck Cloud (sold on the web, 3.1.1),
+ * other companies' apps and AI models (5.2.1, 2.3.7), and the pairing screen, which names Duck Cloud */
 export const IOS_SHOTS = ["01-team", "02-text", "03-work", "04-approve", "05-sleep", "06-rooms"];
 
 /** Google Play takes eight phone screenshots at most */

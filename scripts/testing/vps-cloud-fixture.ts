@@ -32,7 +32,7 @@ export interface VpsCloudFixture {
   cloud: Side;
   place: { id: string; kind: "remote"; name: string; origin: string };
   main: ReturnType<typeof installVpsCloudMove>;
-  /** The dusk cloud sign-in's state main reads; a test empties `machine` for "no Cloud yet". */
+  /** The Duck Cloud sign-in's state main reads; a test empties `machine` for "no Cloud yet". */
   account: { state: any };
   journalFile: string;
   /** Throwing here is the app killed the moment that journal write would land. */

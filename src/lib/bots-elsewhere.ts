@@ -62,7 +62,7 @@ export function nothingElsewhere(view: ElsewhereView | null, counts: Record<stri
 
 /** What the page shows instead of a fresh start; null when it starts as it would. `dismissed`: the places the person chose
  * to start fresh here instead of opening. `counts`: each place's bots once main answered (null while it is asked, absent
- * from an app that can't ask); `hold`: this computer's first run is on its way to dusk cloud, which opens by itself. */
+ * from an app that can't ask); `hold`: this computer's first run is on its way to Duck Cloud, which opens by itself. */
 export function elsewhereScreen({ view, empty, dismissed, counts, hold = false }: { view: ElsewhereView | null; empty: boolean; dismissed: readonly string[];
   counts?: Record<string, number> | null; hold?: boolean }): ElsewhereScreen | null {
   if (!view || !empty || view.chosen || hold || counts === null || placesChosenHere()) return null;
@@ -103,7 +103,7 @@ export function useMacEmpty(): ElsewherePlace | null {
 }
 
 /** The sheets this screen's own ways out open over the page: Settings (where the switcher's "connect a server" lands), the
- * dusk cloud offer, Add your VPS and a move to dusk cloud. The screen steps aside while one is up, or it would cover it. */
+ * Duck Cloud offer, Add your VPS and a move to Duck Cloud. The screen steps aside while one is up, or it would cover it. */
 export function elsewhereCovered({ settings, cloudAdd, addVps, cloudMove, placeSetup = false }: { settings: boolean; cloudAdd: boolean; addVps: boolean; cloudMove: boolean; placeSetup?: boolean }): boolean {
   return settings || cloudAdd || addVps || cloudMove || placeSetup;
 }

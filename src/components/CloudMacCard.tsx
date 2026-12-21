@@ -24,7 +24,7 @@ export function useCloudMacState(bridge: CloudMacBridge | undefined): [CloudMacS
   return [state, setState];
 }
 
-/** Settings > Your computer on the person's dusk cloud: whether its bots may use this Mac, or where to turn that on. */
+/** Settings > Your computer on the person's Duck Cloud: whether its bots may use this Mac, or where to turn that on. */
 export function CloudMacCard() {
   const bridge = cloudMacBridge();
   if (bridge) return <CloudMacControls bridge={bridge} />;

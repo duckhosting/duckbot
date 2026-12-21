@@ -72,7 +72,7 @@ import {
 import { phoneAppEnabled } from "@/lib/feature-flags";
 import { friendlyError } from "@/lib/plain-error";
 
-/** The dusk cloud account signed in on this computer lends its name and photo where this place's profile has none: the same
+/** The Duck Cloud account signed in on this computer lends its name and photo where this place's profile has none: the same
  * person by address, or a profile with no address of its own. */
 export function withAccountFace(profile: { name?: string; email?: string; avatarUrl?: string } | undefined, account: { id?: string; email: string; name?: string; avatarUrl?: string; avatar?: string } | null): { name?: string; email?: string; avatarUrl?: string; face?: { id: string; avatarUrl?: string; avatar?: string } } | undefined {
   if (!account) return profile;
@@ -179,7 +179,7 @@ function useAccountFace(
 /** What `UserFace` draws for a person: an id to seed the drawn head, and the photo and choice that may stand in for it. */
 export type PersonFace = { id: string; avatarUrl?: string; avatar?: string };
 
-/** The person's face: the dusk cloud account's, where it lends one (withAccountFace); else this place's synced account
+/** The person's face: the Duck Cloud account's, where it lends one (withAccountFace); else this place's synced account
  * face or photo, or a head drawn from their address or name. Nobody to draw for a profile with neither. */
 export function personFace(
   profile: { name?: string; email?: string; avatarUrl?: string; accountFace?: SyncedAccountFace | null } | undefined,
@@ -678,7 +678,7 @@ export function grokProfileMenuItems({ onGetApp, onHelp, onShortcuts, onFeedback
   const who: MenuAccountHeader | null = header ?? (active ? { name: active.name, email: active.email, plan: accountPlanText(active.plan), face: <UserFace account={active} size={32} /> } : null);
   const named = who?.name?.trim();
   const top: SidebarMenuItem[] = who
-    ? [{ key: "who", label: named || who.email, ...(who.plan ? { labelNote: who.plan.replace(/^dusk cloud · /, "").replace(/ free trial$/, " trial") } : {}), title: who.email, ...(named ? { subtitle: who.email } : {}), icon: who.face, large: true, onSelect: onDashboard ?? accounts.openSheet ?? onSettings }]
+    ? [{ key: "who", label: named || who.email, ...(who.plan ? { labelNote: who.plan.replace(/^Duck Cloud · /, "").replace(/ free trial$/, " trial") } : {}), title: who.email, ...(named ? { subtitle: who.email } : {}), icon: who.face, large: true, onSelect: onDashboard ?? accounts.openSheet ?? onSettings }]
     // nobody signed in here: Sign in, first, where the account would be; it continues in the browser for its context (the
     // account context redirect), where this app can; otherwise the sheet that signs in right there
     : signOut ? [] : [{ key: "sign-in", label: t("accounts.signIn"), icon: icon("person"), onSelect: typeof window !== "undefined" && window.duskDesktop?.cloudAccount?.continueInBrowser ? () => openSignIn() : accounts.view ? () => accounts.add() : onAddAccount }];

@@ -589,7 +589,7 @@ export interface AppState {
   hydrated?: true;
   /** the first chat snapshot failed; it is being asked for again (`retryLoad` asks now) */
   loadFailed?: true;
-  /** the first chat snapshot is waiting for the person's dusk cloud to wake; asked for again every moment meanwhile */
+  /** the first chat snapshot is waiting for the person's Duck Cloud to wake; asked for again every moment meanwhile */
   loadWaking?: true;
   /** what still loads after the open chat is drawn: the side data (engines, settings, routines, notifications,
    *  webhooks) and the other chats' messages; a loading mark shows beside the name while either is syncing */
@@ -747,7 +747,7 @@ export type Action =
   | { type: "deleteTask"; botId: string; threadId: string }
   | { type: "newBot"; section?: string; preserveSelection?: boolean; onCreated?: (bot: Bot) => void; onError?: (message: string) => void;
       /** Create New Bot's choices: the name, the shape and the colour, over the New bot defaults. */
-      look?: { name: string; color: MausColor; mascotBody: BotBodyId } }
+      look?: { name: string; color: MausColor; mascotBody: BotBodyId; avatarUrl?: string; avatarCrop?: "mascot" | "circle" | "rounded" | "square" } }
   | { type: "botCreationPending"; on: boolean }
   | { type: "updateTask"; botId: string; threadId: string; patch: TaskUpdatePatch }
   | { type: "refreshTaskPermissions"; botId: string; threadId: string; acknowledgeLocalAuto?: boolean }
@@ -3133,7 +3133,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         } while (alive && rehydrateRequested);
         if (!alive) return false;
         if (!loaded) {
-          // a dusk cloud waking up answers nothing useful for a while: keep asking every moment, not as a failure
+          // a Duck Cloud waking up answers nothing useful for a while: keep asking every moment, not as a failure
           if (!wakeGaveUp && cloudWakingLoad(chatError, wakingSince > 0) && Date.now() - (wakingSince ||= Date.now()) < WAKING_LOAD_MS) {
             rawDispatch({ type: "loadWaking" });
             clearTimeout(loadRetry);

@@ -140,7 +140,7 @@ export function BotsElsewhere() {
 }
 
 /** The bots-on screen: a short heading and every place as one selectable row, how many bots it has and whether it is up,
- * then getting dusk cloud (or moving to it) and adding a place. `lit`: the
+ * then getting Duck Cloud (or moving to it) and adding a place. `lit`: the
  * place main says holds the bots, marked when no count says otherwise. */
 export function PlacesHub({ places, counts, lit, opening = null, failed = null, simulated = false, onOpen, getCloud, onAdd }: {
   places: RailPlace[]; counts: Record<string, number>; lit: string; opening?: string | null; failed?: string | null; simulated?: boolean;

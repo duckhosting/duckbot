@@ -142,7 +142,7 @@ describe("what a launch shows", () => {
     keepSignIn();
     accountAnswer = async () => json({ error: "invalid_token", code: "invalid_token" }, 401);
     await launch();
-    expect(heading()).toBe("Your bots, on your phone");
+    expect(heading()).toBe("DuckBot, in your pocket");
     expect(secrets.has("dusk.account")).toBe(false);
   });
 
@@ -152,7 +152,7 @@ describe("what a launch shows", () => {
     await signOutPhone({ platform, signOutAccount: async () => { secrets.delete("dusk.account"); }, fetch: async () => json({}) });
     platform = launchPlatform();
     await launch();
-    expect(heading()).toBe("Your bots, on your phone");
+    expect(heading()).toBe("DuckBot, in your pocket");
     expect(inside()).toBeNull();
     expect(readOpenChat("cloud")).toBeNull();
   });
@@ -176,20 +176,20 @@ describe("Settings in each storage state, and the chats", () => {
     vi.stubGlobal("localStorage", { getItem: (key: string) => stored.get(key) ?? null, setItem: (key: string, value: string) => { stored.set(key, value); }, removeItem: (key: string) => { stored.delete(key); } });
   });
 
-  it("a dusk cloud link with no account session (the owner's phone): chats open, Settings says the cloud and Sign out, never Log in", async () => {
+  it("a Duck Cloud link with no account session (the owner's phone): chats open, Settings says the cloud and Sign out, never Log in", async () => {
     keepCloud();
     await launchSettings();
     expect(settings()).toBe("my cloud | signOut");
   });
 
-  it("a dusk cloud link whose account the phone learned, with the session gone: signed in as that email, Sign out", async () => {
+  it("a Duck Cloud link whose account the phone learned, with the session gone: signed in as that email, Sign out", async () => {
     keepCloud();
     prefs.set("dusk.mobile.connections.v1", JSON.stringify([{ ...cloudRecord, account: person }]));
     await launchSettings();
     expect(settings()).toBe("person@example.com | signOut");
   });
 
-  it("a dusk cloud link and an expired session the service refuses: still the cloud and Sign out, never Log in", async () => {
+  it("a Duck Cloud link and an expired session the service refuses: still the cloud and Sign out, never Log in", async () => {
     keepCloud();
     secrets.set("dusk.account", JSON.stringify({ origin: ACCOUNT, token: accountToken, expiresAt: Date.now() - 1000, account: person, deviceId: "phone" }));
     accountAnswer = async () => json({ error: "invalid_token", code: "invalid_token" }, 401);
@@ -212,9 +212,9 @@ describe("Settings in each storage state, and the chats", () => {
     expect(heading()).toBe("Pick a cloud");
   });
 
-  it("neither: the first screen; with only a paired computer, Connected to it and the dusk cloud sign-in apart", async () => {
+  it("neither: the first screen; with only a paired computer, Connected to it and the Duck Cloud sign-in apart", async () => {
     await launchSettings();
-    expect(heading()).toBe("Your bots, on your phone");
+    expect(heading()).toBe("DuckBot, in your pocket");
     await act(async () => root?.unmount());
     prefs.set("dusk.mobile.connections.v1", JSON.stringify([{ ...cloudRecord, id: "mac", label: "Studio Mac", origin: CLOUD.replace("d0123456789abcdef0123.dusk.bot", "mac.example.org"), sessionRef: "token.mac" }]));
     prefs.set("dusk.mobile.active.v1", "mac");

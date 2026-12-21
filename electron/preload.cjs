@@ -186,9 +186,9 @@ const bridge = {
     // Make a server of the person's own their bots' home, from a click on the rail's own page (main refuses any other page).
     makeHome: (id) => isLocalPage || navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("workspaces:make-home", String(id)) : Promise.reject(new Error("Choose Make my home.")),
-    // Open a server of the person's own with its move to dusk cloud sheet, from a click on the rail's own page.
+    // Open a server of the person's own with its move to Duck Cloud sheet, from a click on the rail's own page.
     cloudMove: (id) => isLocalPage || navigator.userActivation?.isActive === true
-      ? ipcRenderer.invoke("workspaces:cloud-move", String(id)) : Promise.reject(new Error("Choose Move to dusk cloud.")),
+      ? ipcRenderer.invoke("workspaces:cloud-move", String(id)) : Promise.reject(new Error("Choose Move to Duck Cloud.")),
     onChanged: (cb) => {
       const handler = () => cb();
       ipcRenderer.on("workspaces:changed", handler);
@@ -671,8 +671,8 @@ const bridge = {
       : Promise.reject(new Error("Choose Move to move your bots.")),
     moveOfferDismiss: which => ipcRenderer.invoke("cloud-send:move-offer-dismiss", which === "banner" ? "banner" : "prompt"),
     moveOpen: () => isLocalPage || navigator.userActivation?.isActive === true
-      ? ipcRenderer.invoke("cloud-send:move-open") : Promise.reject(new Error("Choose Open dusk cloud to open it.")),
-    // Settings → dusk cloud, Advanced: "Keep this computer's bots on this computer".
+      ? ipcRenderer.invoke("cloud-send:move-open") : Promise.reject(new Error("Choose Open Duck Cloud to open it.")),
+    // Settings → Duck Cloud, Advanced: "Keep this computer's bots on this computer".
     keepHere: () => ipcRenderer.invoke("one-home:keep"),
     setKeepHere: on => isLocalPage || navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("one-home:keep-set", on === true) : Promise.reject(new Error("Turn the switch to keep this computer's bots here.")),
@@ -688,7 +688,7 @@ const bridge = {
     start: () => navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("vps-cloud-move:start") : Promise.reject(new Error("Choose Move to move your bots.")),
     buy: plan => navigator.userActivation?.isActive === true
-      ? ipcRenderer.invoke("vps-cloud-move:buy", plan === "pro" ? "pro" : "plus") : Promise.reject(new Error("Choose Get dusk cloud to continue.")),
+      ? ipcRenderer.invoke("vps-cloud-move:buy", plan === "pro" ? "pro" : "plus") : Promise.reject(new Error("Choose Get Duck Cloud to continue.")),
     offer: () => ipcRenderer.invoke("vps-cloud-move:offer"),
     retry: () => navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("vps-cloud-move:retry") : Promise.reject(new Error("Choose Try again to move.")),

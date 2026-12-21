@@ -15,7 +15,7 @@ export function tunnelOrigin(origin) {
 }
 
 /** "yes" when anything answers at `origin` (any HTTP status but a 5xx from a proxy in front of a stopped app), "gone" for a
- * dusk cloud that was deleted, else "no". */
+ * Duck Cloud that was deleted, else "no". */
 export async function serverLook(origin, fetchImpl, timeoutMs = SERVER_LOOK_MS) {
   try {
     const response = await fetchImpl(`${origin}/.well-known/duskbot/environment`, {
@@ -30,7 +30,7 @@ export async function serverLook(origin, fetchImpl, timeoutMs = SERVER_LOOK_MS) 
   }
 }
 
-/** Whether anything answers at `origin`; a deleted dusk cloud does not. */
+/** Whether anything answers at `origin`; a deleted Duck Cloud does not. */
 export async function serverAnswers(origin, fetchImpl, timeoutMs = SERVER_LOOK_MS) {
   return (await serverLook(origin, fetchImpl, timeoutMs)) === "yes";
 }

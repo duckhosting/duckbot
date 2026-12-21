@@ -745,3 +745,76 @@
   .settings-fold { transition: opacity 180ms var(--dusk-ease-out); }
 }
 :root[data-reduced-motion="true"] .settings-fold { transition: opacity 180ms var(--dusk-ease-out); }
+
+/* ── DuckBot Settings ───────────────────────────────────────────────────────
+   The Settings sheet reads as DuckBot's own: the warm duck gradient on its
+   active rail row, switches and primary actions, with the DuckBot badge and
+   "Built by DuckHost" line at the head of the rail. Dark ink on the orange
+   fills keeps every label above 6:1, and the heading tint mixes orange with
+   the skin's ink so it reads on both light and dark skins. */
+.settings-dialog,
+[data-settings-look] {
+  --settings-switch-on: var(--color-duck);
+  --duck-settings-heading: color-mix(in srgb, var(--color-duck) 55%, var(--color-ink));
+}
+.settings-brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 2px 10px;
+  padding: 8px 9px 10px;
+  border-radius: 12px;
+  background: var(--duck-gradient-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-duck) 22%, transparent);
+}
+.settings-brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px -7px rgb(255 107 44 / 0.7);
+}
+.settings-brand-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.settings-brand-name { font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -0.01em; color: var(--color-ink); }
+.settings-brand-by { font-size: 11px; font-weight: 500; line-height: 15px; color: var(--color-ink-secondary); }
+.settings-brand-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--duck-gradient);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-duck) 20%, transparent);
+}
+.settings-nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--color-duck) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-duck);
+}
+.settings-nav-item[aria-current="page"] .settings-nav-item-glyph,
+.settings-nav-item[aria-current="page"] > span { color: var(--color-ink); }
+.settings-pane-header { position: relative; }
+.settings-pane-header::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  width: 22px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--duck-gradient);
+  opacity: 0.9;
+}
+.settings-pane-header:has([data-settings-back])::before { display: none; }
+:root .settings-dialog .settings-pane [data-settings-heading],
+:root .settings-dialog .settings-pane [data-settings-group-head] {
+  color: var(--duck-settings-heading);
+}
+.settings-dialog .ui-button-primary:not(:disabled),
+[data-settings-look] .ui-button-primary:not(:disabled) {
+  background: var(--duck-gradient) !important;
+  color: var(--color-duck-ink) !important;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -10px rgb(255 107 44 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.settings-dialog .ui-button-primary:not(:disabled):hover,
+[data-settings-look] .ui-button-primary:not(:disabled):hover { filter: brightness(1.05); }

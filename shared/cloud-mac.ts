@@ -1,6 +1,6 @@
-/** "Cloud bots use this Mac": the person's own dusk cloud reaches their Mac through the DuckBot app on it. */
+/** "Cloud bots use this Mac": the person's own Duck Cloud reaches their Mac through the DuckBot app on it. */
 
-/** The Mac tools a dusk cloud's bots get. No screen tools: this never needs Screen Recording or Accessibility. */
+/** The Mac tools a Duck Cloud's bots get. No screen tools: this never needs Screen Recording or Accessibility. */
 export const CLOUD_MAC_TOOL_NAMES = ["mac_exec", "mac_read_file", "mac_write_file", "mac_list", "mac_open", "mac_download", "mac_send_file"] as const;
 export type CloudMacToolName = (typeof CLOUD_MAC_TOOL_NAMES)[number];
 
@@ -40,7 +40,7 @@ export interface CloudMacState {
   limitFolders: boolean;
   /** The folder list "Only these folders" uses, in ~ form. */
   folders: string[];
-  /** none: no dusk cloud; asleep: it sleeps; connecting; connected: it can reach this Mac; refused: it does not take this Mac yet. */
+  /** none: no Duck Cloud; asleep: it sleeps; connecting; connected: it can reach this Mac; refused: it does not take this Mac yet. */
   cloud: "none" | "asleep" | "connecting" | "connected" | "refused";
   /** One sentence for the person when something is in the way, else null. */
   problem: string | null;
@@ -54,7 +54,7 @@ export interface CloudMacState {
   onScreen: { bot: string } | null;
 }
 
-/** Sealed job from GET /api/mac/self/jobs on a dusk cloud: X25519 to the key the Mac sent, AES-256-GCM, and signed with
+/** Sealed job from GET /api/mac/self/jobs on a Duck Cloud: X25519 to the key the Mac sent, AES-256-GCM, and signed with
  * the cloud's own link key (Ed25519), whose public half the Mac gets from dusk.bot, never from the cloud's edge. */
 export interface SealedMacJob {
   v: 1;
@@ -76,7 +76,7 @@ export interface SealedMacOutcome {
   data: string;
 }
 
-export const CLOUD_MAC_SEAL_INFO = "dusk cloud mac v1";
+export const CLOUD_MAC_SEAL_INFO = "Duck Cloud mac v1";
 
 /** The bytes the cloud's link key signs: every part of the envelope but the signature. */
 export function cloudMacSignedBytes(envelope: Pick<SealedMacJob, "mac" | "eph" | "iv" | "data">): string {

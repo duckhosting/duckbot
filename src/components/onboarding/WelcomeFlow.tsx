@@ -57,8 +57,8 @@ export { cloudBought } from "./funnel";
  * already signed in; Continue without an account where the install works without one, and the chat asks again later),
  * then connecting an AI: whatever this computer is already signed in to connects by itself, any other in one tap, and
  * Continue goes on with it, or on the free model. It ends in Dusk's chat (Dusk made the Chief of Staff
- * where no other bot is one), where Dusk speaks first with three first jobs, and raises anything else (dusk cloud, the
- * phone, the Mac's permissions, apps) when a job needs it. A run already on its way to dusk cloud keeps the browser checkout, the AI while
+ * where no other bot is one), where Dusk speaks first with three first jobs, and raises anything else (Duck Cloud, the
+ * phone, the Mac's permissions, apps) when a job needs it. A run already on its way to Duck Cloud keeps the browser checkout, the AI while
  * the Cloud is made, then the Cloud, ending in that Cloud's chat. */
 export function WelcomeFlow({
   onDone,
@@ -104,7 +104,7 @@ export function WelcomeFlow({
   }, [account]);
   const desktop = !embedded && localDesktopPage() && window.duskDesktop?.remoteClient?.active !== true;
   const draft = useMemo(() => (keepsDraft ? readWelcomeDraft() : null), [keepsDraft]);
-  // where the bots live, once picked; a resumed dusk cloud run past its checkout is paid for (the AI or the Cloud being made)
+  // where the bots live, once picked; a resumed Duck Cloud run past its checkout is paid for (the AI or the Cloud being made)
   const [path, setPath] = useState<FunnelPath | null>(draft?.cloud === true ? "cloud" : null);
   const [paid, setPaid] = useState(draft?.cloud === true && (draft.beat === "ai" || draft.beat === "bring" || draft.beat === "making"));
   const [checkoutStart, setCheckoutStart] = useState(false);
@@ -230,7 +230,7 @@ export function WelcomeFlow({
     setAt("making");
   }, []);
 
-  // an account with a dusk cloud plan (bought on the website a moment ago, a trial, or earlier) goes to its cloud being
+  // an account with a Duck Cloud plan (bought on the website a moment ago, a trial, or earlier) goes to its cloud being
   // made from wherever the run is, and back to this computer's run if the plan goes before the cloud is there. Read on
   // every account change, and again each time the window comes back from the browser
   const cloudAccount = desktop && !replay ? window.duskDesktop?.cloudAccount : undefined;

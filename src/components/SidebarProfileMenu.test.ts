@@ -235,7 +235,7 @@ describe("Simple mode's account menu", () => {
     phone: simplePhoneItems({ connected: false, onGetApp: noop }),
     usage: true,
     update: { key: "update", label: "check for updates", onSelect: noop },
-    account: "dusk cloud",
+    account: "Duck Cloud",
     simple: { tools, places: placeMenuItems(place(), { owner: null, onCloudSettings: noop }) },
     onUsage: noop, onSettings: noop, onShortcuts: noop, onAbout: noop, onHelp: noop, onFeedback: noop, onAccount: noop,
     ...patch,
@@ -302,11 +302,11 @@ describe("Simple mode's account menu", () => {
   });
 
   it("adds the move to My Cloud: a short warning once failing, shared with automations, and a quiet segment on its way", () => {
-    expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: "failed" })).toBe("Omkar · Your move to dusk cloud needs you");
+    expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: "failed" })).toBe("Omkar · Your move to Duck Cloud needs you");
     expect(accountLabel("Omkar", { automationsNeedYou: true, update: null, move: "failed" })).toBe("Omkar · Your move and routines need you");
     expect(accountLabel("Omkar", { automationsNeedYou: true, update: "update ready", move: "failed" })).toBe("Omkar · Your move and routines need you · update ready");
-    expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: "sending" })).toBe("Omkar · Moving to dusk cloud…");
-    expect(accountLabel("Omkar", { automationsNeedYou: true, update: null, move: "sending" })).toBe("Omkar · Automations need you · Moving to dusk cloud…");
+    expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: "sending" })).toBe("Omkar · Moving to Duck Cloud…");
+    expect(accountLabel("Omkar", { automationsNeedYou: true, update: null, move: "sending" })).toBe("Omkar · Automations need you · Moving to Duck Cloud…");
     expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: "done" })).toBe("Omkar");
     expect(accountLabel("Omkar", { automationsNeedYou: true, update: null, move: "done" })).toBe("Omkar · Automations need you");
     expect(accountLabel("Omkar", { automationsNeedYou: false, update: null, move: null })).toBe("Omkar");
@@ -326,7 +326,7 @@ describe("Simple mode's account menu", () => {
   });
 
   it("puts the move's row first, in its own group, above a raised update", () => {
-    const move = [{ key: "cloud-move", label: "Try moving to dusk cloud again", title: "My Cloud did not answer.", onSelect: noop }];
+    const move = [{ key: "cloud-move", label: "Try moving to Duck Cloud again", title: "My Cloud did not answer.", onSelect: noop }];
     const update = { key: "update", label: "DuckBot 0.2.0 ready, restart", onSelect: noop };
     expect(groups(build({ move }))).toEqual([
       ["cloud-move"],
@@ -352,7 +352,7 @@ describe("Simple mode's account menu", () => {
   });
 
   it("puts the move's row first in Advanced's account menu too, under its own divider", () => {
-    const move = [{ key: "cloud-move", label: "moving to dusk cloud…", title: "moving your bots to dusk cloud… 34 of 120 chats", onSelect: noop }];
+    const move = [{ key: "cloud-move", label: "moving to Duck Cloud…", title: "moving your bots to Duck Cloud… 34 of 120 chats", onSelect: noop }];
     expect(groups(build({ simple: undefined, move }))).toEqual([["cloud-move"], ["usage", "phone-app", "support", "feedback", "settings", "update"], ["account"]]);
     expect(groups(build({ simple: undefined }))).toEqual([["usage", "phone-app", "support", "feedback", "settings", "update"], ["account"]]);
   });
@@ -474,7 +474,7 @@ describe("grok's profile menu", () => {
     expect(items[1]).toMatchObject({ key: "mobile", separatorBefore: true });
   });
 
-  it("signs in right there on this app's own page, not in Settings and not about dusk cloud", () => {
+  it("signs in right there on this app's own page, not in Settings and not about Duck Cloud", () => {
     const add = vi.fn(), onAddAccount = vi.fn();
     const items = grokProfileMenuItems({ ...base, onAddAccount, accounts: { view: { active: null, others: [] }, openSheet: null, signOut: vi.fn(), add } as never });
     items[0]!.onSelect();
@@ -505,7 +505,7 @@ describe("grok's profile menu", () => {
 
   it("on a Cloud's page shows the block it is given and a Sign out that opens the sheet, never one combined row", () => {
     const openSheet = vi.fn();
-    const header = { email: "ada@qa.dusk.test", plan: "dusk cloud · Pro", face: null };
+    const header = { email: "ada@qa.dusk.test", plan: "Duck Cloud · Pro", face: null };
     const items = grokProfileMenuItems({ ...base, header, accounts: { view: null, openSheet, signOut: vi.fn(), add: vi.fn() } as never });
     expect(items.map((item) => item.key)).toEqual(["who", "mobile", "support", "feedback", "settings", "log-out"]);
     expect(items[0]).toMatchObject({ label: "ada@qa.dusk.test", labelNote: "Pro" });
@@ -529,7 +529,7 @@ describe("grok's profile menu", () => {
 });
 
 describe("personFace", () => {
-  it("draws the dusk cloud account's face, else this place's synced accountFace or photo, else a head from the address or name; nothing for nobody", async () => {
+  it("draws the Duck Cloud account's face, else this place's synced accountFace or photo, else a head from the address or name; nothing for nobody", async () => {
     const { personFace, syncedAccountFace } = await import("./SidebarProfileMenu");
     const account = { id: "acc_1", email: "ada@example.test", avatar: "g:abc123" };
     expect(personFace({ email: "ada@example.test" }, account)).toEqual({ id: "acc_1", avatar: "g:abc123" });
@@ -560,7 +560,7 @@ describe("personFace", () => {
 });
 
 describe("withAccountFace", () => {
-  it("lends the dusk cloud account's photo and name to the same person's profile, or to none, never to someone else's", async () => {
+  it("lends the Duck Cloud account's photo and name to the same person's profile, or to none, never to someone else's", async () => {
     const { withAccountFace } = await import("./SidebarProfileMenu");
     const account = { email: "ada@example.test", name: "Ada", avatarUrl: "https://photos.example.test/ada.png" };
     expect(withAccountFace(undefined, account)).toEqual(account);
@@ -597,7 +597,7 @@ describe("the account on a Cloud's page", () => {
     const lent = { ...face, email: "ada@example.test" };
     expect(placeAccount(undefined, { face: lent, owner: null })).toEqual({ profile: { email: "ada@example.test" }, account: lent });
     expect(placeAccount({}, { face: lent, owner: null })?.profile.email).toBe("ada@example.test");
-    expect(snapshotPlanText({ status: "paid", tier: "starter" })).toBe("dusk cloud · Plus");
+    expect(snapshotPlanText({ status: "paid", tier: "starter" })).toBe("Duck Cloud · Plus");
     expect(snapshotPlanText({ status: "none" })).toBeNull();
   });
 });

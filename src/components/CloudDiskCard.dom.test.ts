@@ -73,7 +73,7 @@ describe("the disk card in the sidebar", () => {
     expect(card()).toBeNull();
   });
 
-  it("asks nothing off a dusk cloud, and shows nothing to a session without the admin scope", async () => {
+  it("asks nothing off a Duck Cloud, and shows nothing to a session without the admin scope", async () => {
     store.cloudHome = false;
     await show();
     expect(calls).toEqual([]);

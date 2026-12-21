@@ -98,7 +98,7 @@ export function buildApplicationMenu({ environments, activeId, onSwitch, onAddFr
       { label: "DuckBot help", click: () => void shell.openExternal("https://github.com/duckhosting/duckbot#readme") },
       { label: "What's new", click: () => void shell.openExternal("https://dusk.bot/changelog") },
       { type: "separator" },
-      { label: "Contact support", click: () => void shell.openExternal("mailto:hello@dusk.bot") },
+      { label: "Contact support", click: () => void shell.openExternal("mailto:support@duckhost.top") },
       ...(onExportUsageLog ? [{ label: "Export usage log…", click: () => onExportUsageLog() }] : []),
     ] },
   ];

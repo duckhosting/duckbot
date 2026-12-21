@@ -12,7 +12,7 @@ export const RETRY_SECONDS = [5, 10, 20, 40, 60];
 
 /** A saved computer that did not answer at launch: the link is kept, so this is never the pairing screen. It retries
  * on its own, on demand, when the phone comes back online or to the front, and lets the person open another saved one.
- * `gone`: a dusk cloud that was deleted, which never answers again: no retries, only Remove and the other places. */
+ * `gone`: a Duck Cloud that was deleted, which never answers again: no retries, only Remove and the other places. */
 export function Unreachable({ record, others, attempts, trying, gone = false, refused = false, onRetry, onSwitch, onRemove, onLinkAgain, onAddPlace }: {
   record: MobileConnectionRecord;
   others: MobileConnectionRecord[];

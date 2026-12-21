@@ -31,7 +31,7 @@ function ComputerTabFixture({ bot }: { bot: Bot }) {
 
 function Fixture() {
   const { state, dispatch } = useStore();
-  // ?home=cloud: the page acts as a dusk cloud home, where a bot's Computer tab shows its own cloud screen
+  // ?home=cloud: the page acts as a Duck Cloud home, where a bot's Computer tab shows its own cloud screen
   const cloudHome = new URLSearchParams(location.search).get("home") === "cloud";
   useEffect(() => { if (cloudHome && state.config && !state.config.cloudHome) dispatch({ type: "configStatus", config: { ...state.config, cloudHome: true } }); }, [cloudHome, state.config, dispatch]);
   const id = new URLSearchParams(location.search).get("bot");

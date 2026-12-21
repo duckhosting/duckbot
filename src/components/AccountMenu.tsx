@@ -41,7 +41,7 @@ export function switchNote(result: Pick<RailOpenResult | AccountSwitchResult, "o
   }
 }
 
-/** Signing out of dusk cloud asks first, over whatever is open (the accounts sheet sits at z-[60]): what happens, in one line. */
+/** Signing out of Duck Cloud asks first, over whatever is open (the accounts sheet sits at z-[60]): what happens, in one line. */
 export function CloudSignOutConfirm({ open, pending = false, onCancel, onConfirm }: { open: boolean; pending?: boolean; onCancel: () => void; onConfirm: () => void }) {
   return <ConfirmDialog open={open} art={<PixelIcon name="cloud" size={28} />} title={t("accounts.signOutConfirmTitle")}
     body={t("accounts.signOutConfirmBody")} confirmLabel={t("accounts.signOut")} tone="neutral" pending={pending} layer="z-[70]"
@@ -109,12 +109,12 @@ function subscribeActive(listener: () => void) {
     if (!activeListeners.size) { activeStop?.(); activeStop = null; }
   };
 }
-/** The dusk cloud account in use on this app's own page, for its face; null anywhere else or signed out. */
+/** The Duck Cloud account in use on this app's own page, for its face; null anywhere else or signed out. */
 export function useActiveAccount(): AccountRow | null {
   return useSyncExternalStore(subscribeActive, () => activeRow, () => null);
 }
 
-/** The You menu's row for the dusk cloud page, on this app's own page: Sign in while nobody is signed in here, so whoever was
+/** The You menu's row for the Duck Cloud page, on this app's own page: Sign in while nobody is signed in here, so whoever was
  * told to sign in finds the words. Any other page knows nothing of who is signed in. */
 export function cloudRowLabel(view: AccountsView | null): string {
   return t(view && !view.active ? "accounts.signIn" : "settings.section.cloudAccount");
@@ -247,7 +247,7 @@ async function manageAccount(): Promise<void> {
   await cloud.openDashboard();
 }
 
-/** What the account card says of the plan: Free, or dusk cloud with its plan. Renewal dates live on the billing page. */
+/** What the account card says of the plan: Free, or Duck Cloud with its plan. Renewal dates live on the billing page. */
 export function accountPlanText(plan: AccountPlanLine | undefined): string | null {
   if (!plan) return null;
   if (plan.status === "free") return t("accounts.card.free");

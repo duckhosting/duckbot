@@ -51,7 +51,7 @@ export function pairedButUnreachable(error: unknown): boolean {
   return !(error instanceof PairError && error.code === "refused");
 }
 
-/** which signed-in account lists this dusk cloud, the one in use asked first */
+/** which signed-in account lists this Duck Cloud, the one in use asked first */
 async function cloudOwner(account: { accounts: { id: string; email: string }[]; places(accountId?: string): Promise<AccountPlaces | null> },
   record: MobileConnectionRecord): Promise<{ id: string; email: string } | null> {
   for (const one of account.accounts) {
@@ -82,9 +82,9 @@ export function ConnectionGate({ children, forcePair }: { children: ReactNode; f
   const [celebrate, setCelebrate] = useState<{ name: string; sequence: number } | null>(null);
   const [entered, setEntered] = useState(false);
   const [adding, setAdding] = useState(0);
-  // "dusk:sign-in" (Settings, signed out) opens the dusk cloud sign-in, "dusk:add-account" an empty one beside it
+  // "dusk:sign-in" (Settings, signed out) opens the Duck Cloud sign-in, "dusk:add-account" an empty one beside it
   const [addingStep, setAddingStep] = useState<OnboardingStart>("welcome");
-  // a dusk cloud's qr opens the app at that sign-in, its email filled in
+  // a Duck Cloud's qr opens the app at that sign-in, its email filled in
   const [signInEmail, setSignInEmail] = useState<{ email: string; code?: string; cloud?: string; sequence: number } | null>(null);
   useEffect(() => {
     const signIn = () => { setAddingStep("signin"); setAdding((n) => n + 1); };
@@ -225,7 +225,7 @@ export function ConnectionGate({ children, forcePair }: { children: ReactNode; f
     return () => { controller.abort(); stop(); };
   }, [readyId, store, platform, retry]);
 
-  // the place's edge said its dusk cloud was deleted: connecting again finds that out and shows it, final
+  // the place's edge said its Duck Cloud was deleted: connecting again finds that out and shows it, final
   useEffect(() => (state.kind === "ready" ? onCloudGone(retry) : undefined), [state.kind, retry]);
 
   // the workspace stopped taking this phone's session (it was removed there): connecting again finds out which it is,
@@ -245,7 +245,7 @@ export function ConnectionGate({ children, forcePair }: { children: ReactNode; f
   // the app coming back is the person using it, also when the web view misses its visibilitychange
   useEffect(() => platform.onResume?.(() => noteCloudPageActivity()), [platform]);
 
-  // the account in use follows the place on screen: a dusk cloud opens with the account it belongs to, so Settings,
+  // the account in use follows the place on screen: a Duck Cloud opens with the account it belongs to, so Settings,
   // pairing and enrollment speak for that account and never for another one signed in on the phone
   const [placeAccount, setPlaceAccount] = useState<{ id: string; owner: string | null } | null>(null);
   const tagged = useRef(new Set<string>());

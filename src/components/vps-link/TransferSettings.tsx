@@ -65,7 +65,7 @@ export function TransferSettings() {
   const loadSequence = useRef(0);
   const device = deviceWord();
   const { state, dispatch } = useStore();
-  // dusk cloud is the way offered here; a server of one's own stays on the Connect from elsewhere page
+  // Duck Cloud is the way offered here; a server of one's own stays on the Connect from elsewhere page
   const cloud = Boolean(window.duskDesktop?.cloudAccount) && window.duskDesktop?.remoteClient?.active !== true && !state.config?.cloudHome;
 
   const load = useCallback(() => {

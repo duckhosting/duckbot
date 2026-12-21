@@ -82,7 +82,7 @@ export async function makeHome(id: string): Promise<true | string> {
   }
 }
 
-/** Move to dusk cloud, from a server's menu: main opens that server with its move sheet. True once it did, else main's
+/** Move to Duck Cloud, from a server's menu: main opens that server with its move sheet. True once it did, else main's
  * own words for why not. */
 export async function cloudMove(id: string): Promise<true | string> {
   const open = bridge()?.cloudMove;

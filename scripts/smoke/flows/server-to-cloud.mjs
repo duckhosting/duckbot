@@ -1,6 +1,6 @@
-// A server's bots to dusk cloud from an app that is not signed in to its DuckBot account (the owner's report: the
+// A server's bots to Duck Cloud from an app that is not signed in to its DuckBot account (the owner's report: the
 // checkout sheet said "sign in on this Mac's own page first"). A fresh app that skips the account, its own server (a
-// throwaway InstaBox machine, always deleted), the server's page, Get dusk cloud: the sign-in must open right there (the
+// throwaway InstaBox machine, always deleted), the server's page, Get Duck Cloud: the sign-in must open right there (the
 // accounts sheet in the rail's view), and after it the checkout opens by itself, is paid in Dodo TEST mode, and the move
 // follows. Sink addresses only.
 //
@@ -14,7 +14,7 @@ import { createVm, leftoverVms, removeVm } from "./instabox-vm.mjs";
 
 const { root, out, profile, email, stamp, flag } = flowArgs("s2c");
 const moveFirst = flag("--move-first");
-const flow = createFlow({ name: "server-to-cloud", title: "server to dusk cloud, signed out", root, out, profile, email, env: { DUSK_ALLOW_SIGNED_OUT: "1", DUSK_SMOKE_MENU_PICK: "workspace-cloud-move" } });
+const flow = createFlow({ name: "server-to-cloud", title: "server to Duck Cloud, signed out", root, out, profile, email, env: { DUSK_ALLOW_SIGNED_OUT: "1", DUSK_SMOKE_MENU_PICK: "workspace-cloud-move" } });
 
 /** in the main window, as a person's click (user activation), awaiting the answer */
 const act = async (expression) => {
@@ -24,7 +24,7 @@ const act = async (expression) => {
 };
 
 /** as a person does it on the server's page: the bot's name in the chat header opens its panel, the Computer tab's
- *  dusk cloud card opens "Move to dusk cloud", and its "Get dusk cloud" starts the buy */
+ *  Duck Cloud card opens "Move to Duck Cloud", and its "Get Duck Cloud" starts the buy */
 async function getCloudFromPanel() {
   await flow.app.reattach(serverOrigin).catch(() => {});
   await flow.waitFor(`Boolean(document.querySelector('textarea[aria-label^="Message"]'))`, "the server's chat", 60_000);
@@ -33,25 +33,25 @@ async function getCloudFromPanel() {
   await flow.waitFor(`Boolean(document.querySelector("[data-panel-tabs]"))`, "the bot's panel", 15_000);
   await sleep(1200);
   await flow.clickSelector('[data-panel-tab="computer"]', 10_000);
-  await flow.waitFor(`Boolean(document.querySelector('[data-panel-action="move-cloud"]'))`, "the panel's dusk cloud card", 15_000);
+  await flow.waitFor(`Boolean(document.querySelector('[data-panel-action="move-cloud"]'))`, "the panel's Duck Cloud card", 15_000);
   await sleep(1500);
   await flow.clickSelector('[data-panel-action="move-cloud"]', 10_000);
   return buyFromSheet();
 }
 
-/** The Server menu (the sidebar's place button) with the rail gone: its Move "<server>" to dusk cloud row opens the move
+/** The Server menu (the sidebar's place button) with the rail gone: its Move "<server>" to Duck Cloud row opens the move
  * sheet. The native popup can't be clicked headless, so the dev app picks that row by itself (DUSK_SMOKE_MENU_PICK). */
 async function getCloudFromServerMenu() {
   await flow.app.reattach(serverOrigin).catch(() => {});
   await flow.waitFor(`Boolean(document.querySelector('textarea[aria-label^="Message"]'))`, "the server's chat", 60_000);
   await sleep(1500);
   await flow.clickSelector('[data-tour="server-switcher"]', 15_000);
-  walkthrough.did('opens the Server menu and picks Move to dusk cloud');
+  walkthrough.did('opens the Server menu and picks Move to Duck Cloud');
   return buyFromSheet();
 }
 
 async function buyFromSheet() {
-  await flow.waitFor(`Boolean(document.querySelector('[data-cloud-move-action="buy"]'))`, "the move sheet's Get dusk cloud", 30_000);
+  await flow.waitFor(`Boolean(document.querySelector('[data-cloud-move-action="buy"]'))`, "the move sheet's Get Duck Cloud", 30_000);
   await sleep(2000);
   const label = await act(`(() => { const b = document.querySelector('[data-cloud-move-action="buy"]'); b.click(); return b.innerText.trim(); })()`);
   walkthrough.did(`clicks "${label}"`);
@@ -115,7 +115,7 @@ await runFlow(flow, async () => {
   }, { critical: true });
 
   // --move-first: the bots go to the server first ("move everything here", as in add-server.mjs), so its page opens on
-  // their chat, where a person who later wants dusk cloud finds it
+  // their chat, where a person who later wants Duck Cloud finds it
   await flow.step("server-page", moveFirst ? "moves the bots to the server, which opens on their chat" : "opens the server's own page", async () => {
     await flow.waitText(/is connected/i, "the connected screen", { timeout: 60_000 });
     if (moveFirst) {
@@ -136,17 +136,17 @@ await runFlow(flow, async () => {
   }, { critical: true });
 
   let since = 0, web = null;
-  await flow.step("get-cloud", "Get dusk cloud while signed out continues in the browser (no 'sign in on this Mac's page first')", async () => {
+  await flow.step("get-cloud", "Get Duck Cloud while signed out continues in the browser (no 'sign in on this Mac's page first')", async () => {
     since = Date.now();
     let answer;
     // the Server menu and the sheet, as a person does it with no rail; the bot panel's card next; the move's own call last
     try { answer = await getCloudFromServerMenu(); flow.facts.getCloudVia = "Server menu, move sheet"; }
     catch (menuError) {
-      flow.friction("confusing", "get dusk cloud", `the walkthrough could not reach "Get dusk cloud" through the Server menu: ${menuError.message.slice(0, 160)}`);
+      flow.friction("confusing", "get Duck Cloud", `the walkthrough could not reach "Get Duck Cloud" through the Server menu: ${menuError.message.slice(0, 160)}`);
       try { answer = await getCloudFromPanel(); flow.facts.getCloudVia = "bot panel, Computer tab, move sheet"; }
       catch (error) {
       flow.facts.getCloudVia = `the bridge (${error.message.slice(0, 120)})`;
-      flow.friction("confusing", "get dusk cloud", `the walkthrough could not reach "Get dusk cloud" through the bot panel and the sheet: ${error.message.slice(0, 160)}`);
+      flow.friction("confusing", "get Duck Cloud", `the walkthrough could not reach "Get Duck Cloud" through the bot panel and the sheet: ${error.message.slice(0, 160)}`);
       try { answer = await act(`window.duskDesktop.vpsCloudMove.buy("plus")`); }
       catch (failed) { throw new Error(`the buy refused: ${failed.message}`); }
       }
@@ -187,17 +187,17 @@ await runFlow(flow, async () => {
     return `${Math.round((Date.now() - started) / 1000)}s: ${[...seen].join(" > ")}`;
   });
 
-  await flow.step("cloud-chat", "opens dusk cloud: the moved bots and a chat there", async () => {
+  await flow.step("cloud-chat", "opens Duck Cloud: the moved bots and a chat there", async () => {
     const started = Date.now();
     for (;;) {
       const where = await flow.evaluate(`location.origin`).catch(() => "");
       if (!where) await flow.app.reattach().catch(() => {});
       const chat = await flow.evaluate(`Boolean(document.querySelector('textarea[aria-label^="Message"]'))`).catch(() => false);
-      const welcome = await flow.evaluate(`/welcome to dusk cloud/i.test(document.body.innerText)`).catch(() => false);
+      const welcome = await flow.evaluate(`/welcome to Duck Cloud/i.test(document.body.innerText)`).catch(() => false);
       if (where && where !== serverOrigin && where.startsWith("https://") && chat && !welcome) break;
       const pressed = await flow.evaluate(`(() => {
         const shown = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && !e.disabled);
-        for (const word of ["open dusk cloud", "start chatting", "open chat", "continue"]) { const b = shown("button").find((e) => e.innerText.trim().toLowerCase() === word); if (b) { b.click(); return b.innerText.trim(); } }
+        for (const word of ["open Duck Cloud", "start chatting", "open chat", "continue"]) { const b = shown("button").find((e) => e.innerText.trim().toLowerCase() === word); if (b) { b.click(); return b.innerText.trim(); } }
         return null; })()`).catch(() => null);
       if (pressed) { walkthrough.did(`clicks "${pressed}"`); flow.facts.pressedForCloud = [...(flow.facts.pressedForCloud ?? []), pressed]; }
       if (Date.now() - started > 6 * 60_000) throw new Error(`not on the cloud's chat after 6 minutes (window at ${where})`);
@@ -205,7 +205,7 @@ await runFlow(flow, async () => {
       if (where === serverOrigin || !where) await flow.app.reattach().catch(() => {});
     }
     flow.facts.cloudOrigin = await flow.evaluate(`location.origin`);
-    await walkthrough.capture("app", "looks at the moved bots on dusk cloud");
+    await walkthrough.capture("app", "looks at the moved bots on Duck Cloud");
     const asked = Date.now();
     const outcome = await flow.chatOk();
     if (outcome.startsWith("said:")) flow.friction("confusing", "the cloud's chat", `the first message on the cloud got: ${outcome.slice(5).replace(/\s+/g, " ").slice(0, 160)}`);

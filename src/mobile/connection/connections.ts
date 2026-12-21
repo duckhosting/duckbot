@@ -12,14 +12,14 @@ import { PairError } from "./pair";
 import { raceRoutes, routeTryMs, routeHeadStart, routeKey, routeOrder, type RouteOutcome } from "./route-order";
 import { asleepAnswer, goneAnswer, wakingAnswer } from "@/lib/cloud-power";
 
-/** `asleep`: the place's edge said its dusk cloud sleeps (or is waking). It is still the place: the app opens on it and
+/** `asleep`: the place's edge said its Duck Cloud sleeps (or is waking). It is still the place: the app opens on it and
  * wakes it, because the edge never wakes a cloud for a read, so asking again could never get past this answer. */
 export type WorkspaceTransport = PhoneTransport & { asleep?: true };
 
-/** The place's edge says its dusk cloud was deleted: no route will ever reach it again. */
+/** The place's edge says its Duck Cloud was deleted: no route will ever reach it again. */
 export class PlaceGoneError extends Error {
   constructor() {
-    super("this dusk cloud was deleted");
+    super("this Duck Cloud was deleted");
     this.name = "PlaceGoneError";
   }
 }
@@ -122,7 +122,7 @@ async function moveOutbox(platform: MobilePlatform, from: string, to: string): P
   await platform.prefs.set(outboxKey(to), held);
 }
 
-/** The same installation linked again: at the same address, or a dusk cloud (https, with its own environment id) that
+/** The same installation linked again: at the same address, or a Duck Cloud (https, with its own environment id) that
  * moved to another one, whose old address will never answer again. */
 function sameInstallation(a: MobileConnectionRecord, b: MobileConnectionRecord): boolean {
   if (a.environmentId !== b.environmentId) return false;

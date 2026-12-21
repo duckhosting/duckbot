@@ -1,4 +1,4 @@
-// Adding a place: dusk cloud, or a server of the person's own, linked by one line through the relay
+// Adding a place: Duck Cloud, or a server of the person's own, linked by one line through the relay
 // (electron/vps-link.mjs) or reached at an address it serves (main's connectHostedWorkspace).
 import { useSyncExternalStore } from "react";
 import type { VpsLinkView } from "./vps-link";

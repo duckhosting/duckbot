@@ -209,7 +209,7 @@ export interface TeamView {
   };
   members: TeamMemberView[];
   invites: TeamInviteView[];
-  /** the team's dusk cloud; `joinable`: it runs as a team cloud, so members open it from their app */
+  /** the team's Duck Cloud; `joinable`: it runs as a team cloud, so members open it from their app */
   cloud: { id: string; name: string; joinable: boolean } | null;
   subscriptionId: string | null;
 }

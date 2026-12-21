@@ -217,10 +217,10 @@ const __APP_VERSION__: string;
       sealTrust?: { check(identity: string): Promise<{ ok: boolean; pinned: boolean }> };
       /** A linked server's page only: the direct ssh path for that link (null where it does not apply). */
       linkDirect?: { state(): Promise<LinkDirectState | null>; set(on: boolean): Promise<LinkDirectState | null> };
-      /** This computer's page and the person's own dusk cloud page: whether that cloud's bots may use this Mac, its
+      /** This computer's page and the person's own Duck Cloud page: whether that cloud's bots may use this Mac, its
        * folders, the work running now and the kill switch. Absent in a browser, on the phone and on an older app. */
       cloudMac?: CloudMacBridge;
-      /** A VPS's own page: its bots straight to dusk cloud. Absent on an older app. */
+      /** A VPS's own page: its bots straight to Duck Cloud. Absent on an older app. */
       vpsCloudMove?: import("../lib/vps-cloud-move").VpsCloudMoveBridge;
       /** Settings > Vault: copy chosen items to another of the person's own places. Absent on older builds. */
       vaultCopy?: {
@@ -314,7 +314,7 @@ const __APP_VERSION__: string;
         remove?: (id: string) => Promise<{ outcome: import("../../electron/cloud-account.mjs").CloudRemoveOutcome }>;
         /** Make a server of the person's own, which the rail lists with `makeHome`, their bots' home: the move starts. */
         makeHome?: (id: string) => Promise<{ started: true }>;
-        /** Opens a server the rail lists with `cloudMove`, with its move to dusk cloud sheet. */
+        /** Opens a server the rail lists with `cloudMove`, with its move to Duck Cloud sheet. */
         cloudMove?: (id: string) => Promise<boolean>;
         /** Main's word that the places or the sign-in changed: read them again. */
         onChanged?: (callback: () => void) => () => void;
@@ -532,7 +532,7 @@ const __APP_VERSION__: string;
       /** The desktop shell's app-menu Preferences… item was activated; open
        * app Settings. Every server's page in the window receives it, and the
        * bridge is absent in the browser. "cloud" is the
-       * duskbot://cloud link (Settings → dusk cloud, opened by the link). */
+       * duskbot://cloud link (Settings → Duck Cloud, opened by the link). */
       onOpenAppSettings?(cb: (section?: "organization" | "cloud" | "cloud-settings" | "cloud-add" | "cloud-add-howto") => void): () => void;
       /** Updates the native Dock/taskbar unread indicator. */
       setUnreadCount?(count: number): void;

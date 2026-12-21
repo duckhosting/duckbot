@@ -1,4 +1,4 @@
-// Add a place, without leaving where the person is: dusk cloud (the buying sheet), or a server of their own, linked by one
+// Add a place, without leaving where the person is: Duck Cloud (the buying sheet), or a server of their own, linked by one
 // line (with the way it should be reached on the end) with its progress and anything it needs from the person shown live,
 // or a DuckBot already running somewhere, by its address and code.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -57,7 +57,7 @@ const depth = (view: View) => (view === "choose" ? 0 : view === "server" || view
 
 /** The one sheet for adding a place, from the rail's ＋, the places hub, the switcher and Settings (it never reads the
  * app's store, so the window's own rail can draw it too). `choices`: main's offer for the rail (a new organization,
- * another account); `onBuy`: buying a first dusk cloud; `onServer`: the rail hands a server of one's own to the app
+ * another account); `onBuy`: buying a first Duck Cloud; `onServer`: the rail hands a server of one's own to the app
  * window's sheet, which has the setup's whole flow; `connect`: a server of theirs signed in to their account but not
  * connected to this app yet; `start`: the screen it opens on. */
 export function PlaceSetup({ onClose, start, choices, onAccount, onBuy, onServer, connect }: {

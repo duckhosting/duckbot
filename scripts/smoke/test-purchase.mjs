@@ -1,4 +1,4 @@
-// A dusk cloud for a test account on preview, bought for real in Dodo's TEST mode (nothing is charged): signs the account
+// A Duck Cloud for a test account on preview, bought for real in Dodo's TEST mode (nothing is charged): signs the account
 // in (a qa.dusk.test address, so no mail is sent), asks the operator grant for a test-mode checkout, pays it with the
 // test card in a headless Chrome, and waits until the plan is active. For stress harnesses that need a cloud.
 //

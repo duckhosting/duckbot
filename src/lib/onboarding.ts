@@ -100,7 +100,7 @@ export function hintSeenPatch(
 
 
 /** Every screen the first run can show, in the order it shows them; the chat comes after the last. On the desktop app it
- * is the hello and the AI choice; an account only where the install requires one, and dusk cloud's checkout and making
+ * is the hello and the AI choice; an account only where the install requires one, and Duck Cloud's checkout and making
  * only for a run already on its way there. Everything else is raised in the chat when it is needed. */
 export const BEAT_ORDER = ["welcome", "account", "checkout", "ai", "bring", "making"] as const;
 export type BeatId = (typeof BEAT_ORDER)[number];

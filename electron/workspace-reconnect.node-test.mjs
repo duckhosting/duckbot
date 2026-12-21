@@ -174,7 +174,7 @@ test("a proxy's own page for a gone server, Cloudflare's tunnel errors included,
   for (const code of [200, 204, 301, 401, 403, 404, 500, 501, 505]) assert.equal(proxyAnswersForDownServer(code), false, String(code));
 });
 
-test("a dusk cloud the edge says was deleted is said once, with Remove and the other places, and never looked at again", async (t) => {
+test("a Duck Cloud the edge says was deleted is said once, with Remove and the other places, and never looked at again", async (t) => {
   const served = [];
   const server = createServer((req, res) => {
     served.push(req.url);
@@ -201,7 +201,7 @@ test("a dusk cloud the edge says was deleted is said once, with Remove and the o
   assert.deepEqual(w.removed, ["vps"]);
 });
 
-test("a dusk cloud the edge says is asleep is asked to wake once, then opens when it is up; Try now asks again", async (t) => {
+test("a Duck Cloud the edge says is asleep is asked to wake once, then opens when it is up; Try now asks again", async (t) => {
   let awake = false;
   const server = createServer((req, res) => {
     if (!awake) return void res.writeHead(503, { "content-type": "text/plain", "x-dusk-cloud-power": "asleep" }).end("This DuckBot is asleep. It wakes when someone uses it.");

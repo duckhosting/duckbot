@@ -299,7 +299,7 @@ export function justUpdated(memory, current, installedHere = () => false) {
   return typeof before === "string" ? newer(current, before) : installedHere();
 }
 
-export const DOWNLOAD_PAGE = "https://dusk.bot/download";
+export const DOWNLOAD_PAGE = "https://github.com/duckhosting/duckbot";
 /** dusk.bot's own copy of a release file, next to its SHA256SUMS (scripts/mirror-release.sh puts it there) */
 export const mirrorUrl = (version, name) => `https://dusk.bot/releases/${version}/${name}`;
 /** where a release's update zip can come from, in the order they are tried */

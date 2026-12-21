@@ -1,6 +1,6 @@
 // publish once, everything updates (docs/releases-auto-update.md). Run on the Mac from a clean checkout of the release
 // tag after Release published v<version>: it stages the desktop rollout, puts the desktop build on dusk.bot, builds and
-// signs the dusk cloud home package and offers it to the canary clouds, watches them and the desktops' error rate, then
+// signs the Duck Cloud home package and offers it to the canary clouds, watches them and the desktops' error rate, then
 // widens to every cloud and desktop, publishes the own-server build to the link service and ships a changed link agent.
 // Each step is recorded in release/auto/<version>.json, so a rerun goes on where it stopped; --dry-run changes nothing.
 //
@@ -333,7 +333,7 @@ export async function release(r: Release, opt: ReleaseOptions): Promise<"done" |
 export function printFleet(f: FleetAnswer, log: (line: string) => void) {
   log(`desktops (opted-in installs, last ${f.desktops.days} days):`);
   for (const row of f.desktops.versions) log(`  ${row.version.padEnd(10)} ${String(row.installs).padStart(6)} installs ${String(row.errors).padStart(6)} errors`);
-  log("dusk clouds:");
+  log("Duck Clouds:");
   for (const row of f.clouds.versions) log(`  ${row.version.padEnd(10)} ${String(row.clouds).padStart(6)} clouds${row.onTrial ? `, ${row.onTrial} on trial` : ""}`);
   for (const c of f.clouds.canary) log(`  canary ${c.id}: ${c.version ?? "?"}${c.trial ? `, self-test ${c.trial}` : ""}${c.rolledBack ? `, rolled back ${c.rolledBack}` : ""}${c.refused ? `, refused (${c.refused})` : ""}${c.stuck ? ", STUCK" : ""}`);
   log(f.servers ? `own servers (last ${Math.round(f.servers.windowMs / 3_600_000)} h):` : "own servers: the link service could not be read");

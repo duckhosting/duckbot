@@ -96,7 +96,7 @@ describe("the sidebar's feedback and update spot", () => {
     await mount();
     await act(async () => { spot()!.click(); });
     expect(spot()?.dataset.appUpdateState).toBe("failed");
-    expect(spot()?.textContent).toBe("Download from dusk.bot0.2.7");
+    expect(spot()?.textContent).toBe("Download from duckhost.top0.2.7");
     await act(async () => { spot()!.click(); });
     expect(bridge.open).toHaveBeenCalledTimes(1);
     expect(bridge.download).toHaveBeenCalledTimes(1);
@@ -173,10 +173,10 @@ describe("the sidebar's feedback and update spot", () => {
 
   describe("an offer in Give feedback's place", () => {
     const started = vi.fn();
-    /** the footer's side: the offer holds until its close ends it, as the dusk cloud nudge does */
+    /** the footer's side: the offer holds until its close ends it, as the Duck Cloud nudge does */
     function WithOffer() {
       const [on, setOn] = useState(true);
-      const cta: SpotCta | null = on ? { id: "cloud", title: "Keep your bots working", hint: "On dusk cloud, they keep replying", art: "clock", closeLabel: "Hide",
+      const cta: SpotCta | null = on ? { id: "cloud", title: "Keep your bots working", hint: "On Duck Cloud, they keep replying", art: "clock", closeLabel: "Hide",
         onStart: started, onClose: () => setOn(false) } : null;
       return createElement(SidebarSpot, { cta });
     }

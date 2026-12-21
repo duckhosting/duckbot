@@ -14,7 +14,8 @@ const SHOWN = [
 // comments and paths keep working names; only strings people read are checked here
 const NOT_SHOWN = /^\s*(?:#|\/\/|\/?\*)/;
 // the `duskbot` CLI command and module names stay as they are; this guard looks for the old display name only
-const OLD_NAME = /\bdusk\s+bot\b|\bDuskBot\b/i;
+// matches the old display names ("dusk bot", "Dusk Bot", "DuskBot") but not the internal `duskbot` CLI command
+const OLD_NAME = /\bdusk\s+bot\b|\bDusk\s+Bot\b|\bDuskBot\b/;
 
 describe("the app name is DuckBot", () => {
   it("in every locale, always written DuckBot", () => {

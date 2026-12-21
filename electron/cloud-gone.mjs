@@ -1,4 +1,4 @@
-// Dusk clouds the edge said were deleted (410 with x-dusk-cloud-power: gone). Main's
+// Duck Clouds the edge said were deleted (410 with x-dusk-cloud-power: gone). Main's
 // background work (settings and connector sync, Files, the inbox counts, the egress link, focus pings) leaves such an
 // origin alone for the rest of this run: its fetch answers the same 410 without the network, and the lists the syncers
 // walk leave it out, so nothing polls an address that will never answer again.

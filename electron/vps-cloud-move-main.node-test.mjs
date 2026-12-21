@@ -75,7 +75,7 @@ test("bought: the move leaves waiting once the account service's session says th
 
 test("signed out, the buy says so and the page goes to sign-in", async () => {
   const { call } = setup({ handoff: async () => ({ signedOut: true }) });
-  await assert.rejects(call("vps-cloud-move:buy", { origin: VPS.origin }, "pro"), /Sign in to dusk cloud first/);
+  await assert.rejects(call("vps-cloud-move:buy", { origin: VPS.origin }, "pro"), /Sign in to Duck Cloud first/);
 });
 
 test("asked from the rail or the dashboard, only that server's own page opens the sheet, once", () => {

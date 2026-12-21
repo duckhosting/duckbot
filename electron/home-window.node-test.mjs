@@ -588,9 +588,9 @@ test("My Cloud as home with nothing else still opens the list of places, My Clou
   assert.equal(MAIN.slice(start, end).includes("homeAlone()"), false, "home alone does not refuse the menu");
   const cloud = { id: "c", kind: "remote", name: "My Cloud", origin: CLOUD, home: true };
   const rows = environments.workspaceMenuTemplate({ environments: [cloud], activeId: "c" }, { onSwitch() {}, onConnect() {}, onForget() {}, homeOrigin: CLOUD });
-  assert.deepEqual(rows.map((row) => [row.label, row.checked]), [["dusk cloud", true]]);
+  assert.deepEqual(rows.map((row) => [row.label, row.checked]), [["Duck Cloud", true]]);
   const withAdd = environments.workspaceMenuTemplate({ environments: [cloud], activeId: "c" }, { onSwitch() {}, onConnect() {}, onForget() {}, onAddCloud() {}, homeOrigin: CLOUD });
-  assert.deepEqual(withAdd.map((row) => row.label ?? row.type), ["dusk cloud"], "home is dusk cloud: no Add dusk cloud…");
+  assert.deepEqual(withAdd.map((row) => row.label ?? row.type), ["Duck Cloud"], "home is Duck Cloud: no Add Duck Cloud…");
 });
 
 test("the place asked for: My Cloud unless a team is asked or remembered; a team is the session's, one the connected session no longer lists is gone, and one the Admin can't vouch for opens as saved", () => {

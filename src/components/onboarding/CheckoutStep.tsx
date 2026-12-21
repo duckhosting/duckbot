@@ -1,4 +1,4 @@
-// dusk cloud's purchase as one step of the first run: the account, the plan and the checkout happen in the browser (the
+// Duck Cloud's purchase as one step of the first run: the account, the plan and the checkout happen in the browser (the
 // account context redirect, src/lib/account-intent.ts), and this screen waits calmly beside it. It moves on by itself
 // once the payment shows on the account; the page opens again in one press, and this Mac is always one press away.
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -22,7 +22,7 @@ export function checkoutLine(account: CloudAccountState | null, signingIn: boole
 }
 
 export function CheckoutStep({ start, onPaid, onMac }: {
-  /** open the browser on arrival (the person just picked dusk cloud); a resumed run waits for a press instead */
+  /** open the browser on arrival (the person just picked Duck Cloud); a resumed run waits for a press instead */
   start: boolean;
   onPaid: () => void;
   onMac: () => void;

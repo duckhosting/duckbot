@@ -124,12 +124,12 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
     if (stage === "resting" && !introOpen) return false;
     return introOpen || stage === "due" ? true : null;
   };
-  // this computer's sleep costs its routines: dusk cloud or keep awake while plugged in, said once and in place of the late card
+  // this computer's sleep costs its routines: Duck Cloud or keep awake while plugged in, said once and in place of the late card
   const sleepOpen = Boolean(bridge) && !noticeSeen(record, ROUTINE_SLEEP_NOTICE);
   const routinesBridge = sleepOpen && window.duskDesktop?.routines?.keepAwakePluggedIn ? window.duskDesktop.routines : undefined;
   const [wake] = useRoutineWake(routinesBridge);
   const sleep = sleepOpen && routinesBridge ? routineSleep(wake, state.routines ?? [], state.routineRuns ?? [], now()) : null;
-  // a routine here that ran late or not at all while this computer slept: the plainest case for dusk cloud, said once
+  // a routine here that ran late or not at all while this computer slept: the plainest case for Duck Cloud, said once
   const late = bridge && !noticeSeen(record, LATE_ROUTINE_NOTICE) && !noticeSeen(record, ROUTINE_SLEEP_NOTICE) ? lateRoutineRun(state.routines ?? [], state.routineRuns ?? [], now()) : null;
   const asleep = useAsleepWork(state.bots, Boolean(bridge) && !noticeSeen(record, ASLEEP_NOTICE), now);
   const slept = bridge && !noticeSeen(record, ASLEEP_NOTICE) ? asleepFresh(asleep, now()) : null;

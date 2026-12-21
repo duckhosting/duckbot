@@ -81,10 +81,10 @@ afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); setLocale("en"); })
 describe("each screen of the sheet says one thing and offers one next step", () => {
   it("choose: the one reason, the plans side by side as cards with what each is for, its price and its machine, one button that names the picked one; the money once, under it", () => {
     const { html, tree, handlers } = panel({ kind: "offer", offer: TRIAL, signedOut: true, notice: null });
-    inOrder(text(html), ["dusk cloud", "Keep your bots working when this computer is off", "Plus", "Your bots keep working with the laptop shut", "$15", "a month after 7 days free",
+    inOrder(text(html), ["Duck Cloud", "Keep your bots working when this computer is off", "Plus", "Your bots keep working with the laptop shut", "$15", "a month after 7 days free",
       "Pro", "For heavy workloads, and for work", "$49", "a month after 7 days free", "4 vCPU, 4 GB RAM", "10 GB disk, grows to 100 GB", "Priority wake", "Work license for one person",
       "Max", "The biggest machine, for heavy work", "$99", "Try Pro free for 7 days", "7 days free, then $49/month + tax where applicable. Nothing charged until then. Cancel any time.", "14-day money-back.", "Already have a plan? Sign in"]);
-    expect(html, "the name and the reason head the sheet").toMatch(/<header[^>]*><p[^>]*>dusk cloud<\/p><h2 id="cloud-add-title"/);
+    expect(html, "the name and the reason head the sheet").toMatch(/<header[^>]*><p[^>]*>Duck Cloud<\/p><h2 id="cloud-add-title"/);
     const radios = tree.filter(node => node.type === "input" && node.props.type === "radio");
     expect(radios.map(node => [node.props["data-plan-pick"], node.props.name, node.props.checked, node.props.tabIndex]),
       "one radio per card, the Admin's recommended one picked and the only one in the tab order").toEqual([["starter", "cloud-plan", false, -1], ["pro", "cloud-plan", true, 0], ["max", "cloud-plan", false, -1]]);
@@ -196,16 +196,16 @@ describe("each screen of the sheet says one thing and offers one next step", () 
 
   it("Choose to move bots: what moves after paying, between the plans and the button; any other way in shows the plans alone", () => {
     const moving = text(panel({ kind: "offer", offer: PLAIN, signedOut: false, notice: null }, { offerShown: PLAIN, moving: true }).html);
-    inOrder(moving, ["Max", "After you pay, this moves to dusk cloud", "Bots and their chats", "Memory and files", "Routines", "Saved logins and passwords",
+    inOrder(moving, ["Max", "After you pay, this moves to Duck Cloud", "Bots and their chats", "Memory and files", "Routines", "Saved logins and passwords",
       "Connected apps and AI keys", "This computer keeps working until the move is done, then keeps a copy.", "Get Pro for $49/month"]);
     expect(moving).not.toMatch(/Claude or ChatGPT|minutes/u);
     expect(text(panel({ kind: "offer", offer: PLAIN, signedOut: false, notice: null }, { offerShown: PLAIN }).html)).not.toContain("this moves");
   });
 
   it("checking, Cloud out of reach and a checkout that did not open each say so, with Try again", () => {
-    expect(text(panel({ kind: "checking" }).html)).toContain("Checking with dusk cloud…");
+    expect(text(panel({ kind: "checking" }).html)).toContain("Checking with Duck Cloud…");
     const unreachable = panel({ kind: "unreachable" });
-    expect(text(unreachable.html)).toContain("Can't reach dusk cloud right now. Check your connection and try again.");
+    expect(text(unreachable.html)).toContain("Can't reach Duck Cloud right now. Check your connection and try again.");
     button(unreachable.tree, "Try again")!.props.onClick(); expect(unreachable.handlers.retry).toHaveBeenCalledOnce();
     expect(text(panel({ kind: "error", reason: "failed" }).html)).toContain("Checkout couldn't open. Nothing was charged. Try again.");
     expect(text(panel({ kind: "error", reason: "rate-limited" }).html)).toContain("You've opened several checkouts in the last hour.");
@@ -222,7 +222,7 @@ describe("each screen of the sheet says one thing and offers one next step", () 
     button(tree, "Plans")!.props.onClick(); expect(handlers.back).toHaveBeenCalledOnce();
     button(tree, "Continue in browser")!.props.onClick(); expect(handlers.browser).toHaveBeenCalledOnce();
     expect(text(panel({ kind: "sign-in", phase: { step: "email", intent: false, problem: null } }, { email: "else@example.test" }).html))
-      .toMatch(/^Plans Sign in to dusk cloud(?!.*from your profile)/);
+      .toMatch(/^Plans Sign in to Duck Cloud(?!.*from your profile)/);
     expect(text(panel({ kind: "sign-in", phase: { step: "email", intent: true, problem: null } }, { profileEmail: null }).html)).not.toContain("from your profile");
   });
 
@@ -263,7 +263,7 @@ describe("each screen of the sheet says one thing and offers one next step", () 
     expect(text(expired.html)).toContain("That code can't be used any more. Send a new one.");
     button(expired.tree, "Send a new code")!.props.onClick(); expect(expired.handlers.resend).toHaveBeenCalledOnce();
     for (const [problem, line] of [["signup-closed", "New cloud accounts aren't available yet."], ["device-limit", "Sign one out on your plan page"],
-      ["rate-limited", "Too many codes were asked for just now."], ["failed", "Couldn't reach dusk cloud."]] as const) expect(text(panel(code(problem)).html)).toContain(line);
+      ["rate-limited", "Too many codes were asked for just now."], ["failed", "Couldn't reach Duck Cloud."]] as const) expect(text(panel(code(problem)).html)).toContain(line);
     const sso = panel({ kind: "sign-in", phase: { step: "email", intent: true, problem: "sso" } });
     expect(text(sso.html)).toContain("Your organization uses single sign-on. Continue in browser");
     expect(text(sso.html)).not.toContain("Work account with single sign-on?");
@@ -339,7 +339,7 @@ describe("each screen of the sheet says one thing and offers one next step", () 
     button(tree, "Open Studio")!.props.onClick(); expect(handlers.openCloud).toHaveBeenCalledOnce();
     const sent = text(panel({ kind: "has-cloud" }, { interest: "sent" }).html);
     expect(sent).toContain("Thanks. We'll email you when you can add another cloud."); expect(sent).not.toContain("Email me");
-    expect(text(panel({ kind: "has-cloud" }, { interest: "failed" }).html)).toContain("Couldn't reach dusk cloud, so nothing was saved.");
+    expect(text(panel({ kind: "has-cloud" }, { interest: "failed" }).html)).toContain("Couldn't reach Duck Cloud, so nothing was saved.");
     for (const word of ["error", "Error", "Already have"]) expect(text(html)).not.toContain(word);
   });
 
@@ -364,7 +364,7 @@ describe("each screen of the sheet says one thing and offers one next step", () 
     expect(sheet("offer")).toContain('aria-label="Close"');
     expect(sheet("offer"), "above Settings, the welcome flow (z-50) and the full-screen places picker (z-60), which it opens over").toContain("z-index:61");
     expect(sheet("offer")).not.toContain("data-cloud-staging");
-    expect(text(sheet("offer", true))).toMatch(/Staging ?: This app uses the staging dusk cloud: test payments and test clouds, not real ones\./);
+    expect(text(sheet("offer", true))).toMatch(/Staging ?: This app uses the staging Duck Cloud: test payments and test clouds, not real ones\./);
   });
 
   it("a click beside the sheet closes it while choosing, never mid sign-in, checkout or setup", () => {
@@ -651,7 +651,7 @@ describe("the sheet", () => {
 
   it("opened at Sign in (the card, Settings): the sign-in first, without a plan; signed in, a ready Cloud is theirs to open", async () => {
     f.state = { cloudAdd: { source: "app_settings", signIn: true }, config: {} };
-    expect(await settle()).toContain("Sign in to dusk cloud");
+    expect(await settle()).toContain("Sign in to Duck Cloud");
     bridge.signInVerify.mockResolvedValueOnce({ outcome: "signed-in", state: paid({ machine: ready }) });
     tree().find(node => node.props.id === "cloud-add-email")!.props.onChange({ target: { value: "me@example.test" } });
     await settle();
@@ -665,7 +665,7 @@ describe("the sheet", () => {
 
   it("signed in here to a Team plan: the team's Cloud is ready to open, never a My Cloud being set up; Open opens the team and closes", async () => {
     f.state = { cloudAdd: { source: "app_settings", signIn: true }, config: {} };
-    expect(await settle()).toContain("Sign in to dusk cloud");
+    expect(await settle()).toContain("Sign in to Duck Cloud");
     bridge.signInVerify.mockResolvedValueOnce({ outcome: "signed-in", state: onTeam() });
     tree().find(node => node.props.id === "cloud-add-email")!.props.onChange({ target: { value: "me@example.test" } });
     await settle();
@@ -696,7 +696,7 @@ describe("the sheet", () => {
   it("Settings' Sign in after a saved sign-in was removed signs in here, instead of handing back to Settings at once", async () => {
     f.state = { cloudAdd: { source: "app_settings", signIn: true }, config: {} };
     account = { status: "signed-out", message: "restore-removed" }; offer = null;
-    expect(await settle()).toContain("Sign in to dusk cloud");
+    expect(await settle()).toContain("Sign in to Duck Cloud");
     expect(f.dispatch).not.toHaveBeenCalledWith({ type: "closeCloudAdd" });
     tree().find(node => node.props.id === "cloud-add-email")!.props.onChange({ target: { value: EMAIL } }); await settle();
     tree().find(node => node.type === "form")!.props.onSubmit({ preventDefault() {} }); await flush();

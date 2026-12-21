@@ -9,7 +9,7 @@ const COLORS: Record<string, string> = {
 };
 
 const ART = {
-  // dusk cloud: a cloud at dusk, the moon coming up behind it
+  // Duck Cloud: a cloud at dusk, the moon coming up behind it
   cloud: [
     ".......444.",
     "......4yyy4",

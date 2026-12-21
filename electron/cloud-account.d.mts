@@ -20,7 +20,7 @@ export interface CloudAccountState {
   entitlement?: { plan: "free" | "pro"; tier?: string; status: "active" | "inactive"; expiresAt: number | null; version: number };
   verifiedAt?: number;
   verifiedUntil?: number;
-  /** Connected, but the last checks with dusk cloud failed; the snapshot is the last verified one. */
+  /** Connected, but the last checks with Duck Cloud failed; the snapshot is the last verified one. */
   checking?: true;
   /** Not connected (unavailable, or the sign-in ended): the paid plan last
    * verified for this account, for display only. It activates nothing. */
@@ -42,7 +42,7 @@ export interface CloudAccountState {
    * whether main keeps that page (`link`), and `done` once it was opened or announced. */
   /** `cloudId` null: a checkout the Admin said is still open, before the session lists its Cloud. */
   adding?: { cloudId: string | null; name: string; color: import("./cloud-list.mjs").CloudSwatch | null; tier: string | null; startedAt: number; link?: true; done?: true };
-  /** A payment dusk cloud received and is still linking to this account. */
+  /** A payment Duck Cloud received and is still linking to this account. */
   purchase?: import("./cloud-home.mjs").CloudPurchase;
   /** Connected: "open" while the website takes this new account through its first steps (name, plan), which the app's
    * first run waits on; then where those steps put the bots, "free" (this computer) or "cloud" (a plan picked). Absent
@@ -190,9 +190,9 @@ export interface CloudAccountBridge {
   connectHomeForPhone(): Promise<CloudAccountState>;
   /** Opens a team's Cloud in this window, as the switcher does: one the verified session lists, by its id. Absent on an older app. */
   openTeam?(teamId: string): Promise<void>;
-  /** The first run on dusk cloud: this computer's AI sign-ins, held for the account's own Cloud until it runs. */
+  /** The first run on Duck Cloud: this computer's AI sign-ins, held for the account's own Cloud until it runs. */
   holdSignIns?(): Promise<CloudHeldSignIns>;
-  /** The first run on dusk cloud: the AIs signed in here (instance ids) whose sign-in goes along to the account's own Cloud. Absent on an older app. */
+  /** The first run on Duck Cloud: the AIs signed in here (instance ids) whose sign-in goes along to the account's own Cloud. Absent on an older app. */
   carriedAis?(): Promise<{ instanceIds: string[] }>;
   onState(callback: (state: CloudAccountState) => void): () => void;
   files?: import("./cloud-sync.mjs").CloudFilesBridge;
@@ -270,7 +270,7 @@ export interface CloudPlanBridge {
   manage(): Promise<void>;
   /** A page of the account website, opened signed in (only from the person's click). Absent on an older app. */
   openPage?(page: Exclude<CloudHandoffPage, "plans">, workspaceId?: string): Promise<CloudWebHandoffResult>;
-  /** This device's dusk cloud sign-in, again, once it has ended: only from the person's click. */
+  /** This device's Duck Cloud sign-in, again, once it has ended: only from the person's click. */
   signIn?(): Promise<void>;
   /** A code (and its QR) that logs a phone in to this account, after main's presence check; `renew` swaps the one on
    * screen without asking again for about an hour. Absent on an older app. */

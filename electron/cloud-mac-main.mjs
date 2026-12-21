@@ -70,7 +70,7 @@ export function installCloudMac(deps) {
     const options = {
       type: "warning", buttons: ["Let them use this Mac", "Cancel"], defaultId: 1, cancelId: 1, noLink: true,
       message: "Let your cloud bots use this Mac?",
-      detail: "Bots on your dusk cloud will be able to run any command, download files, open apps and links, and read and change your files on this Mac, as you. By default they ask you first only for risky things. You can change that, or keep them to some folders, in Settings, and turn this off any time.",
+      detail: "Bots on your Duck Cloud will be able to run any command, download files, open apps and links, and read and change your files on this Mac, as you. By default they ask you first only for risky things. You can change that, or keep them to some folders, in Settings, and turn this off any time.",
     };
     const win = parent();
     const { response } = win ? await deps.dialog.showMessageBox(win, options) : await deps.dialog.showMessageBox(options);
@@ -81,8 +81,8 @@ export function installCloudMac(deps) {
     const options = {
       type: "warning", buttons: ["Change it", "Cancel"], defaultId: 1, cancelId: 1, noLink: true,
       message: what === "mode" ? "Let your cloud bots ask you less often on this Mac?" : "Let your cloud bots use any folder on this Mac?",
-      detail: what === "mode" ? "More of what bots on your dusk cloud do on this Mac will run without a card first. It all still shows in the chat and the log."
-        : "Bots on your dusk cloud will be able to read and change files anywhere on this Mac, not only in the folders you listed.",
+      detail: what === "mode" ? "More of what bots on your Duck Cloud do on this Mac will run without a card first. It all still shows in the chat and the log."
+        : "Bots on your Duck Cloud will be able to read and change files anywhere on this Mac, not only in the folders you listed.",
     };
     const win = parent();
     const { response } = win ? await deps.dialog.showMessageBox(win, options) : await deps.dialog.showMessageBox(options);
@@ -93,7 +93,7 @@ export function installCloudMac(deps) {
     const options = {
       type: "warning", buttons: ["Let them use the screen", "Cancel"], defaultId: 1, cancelId: 1, noLink: true,
       message: "Let your cloud bots use this Mac's screen?",
-      detail: "Bots on your dusk cloud will be able to see the apps on this Mac and click and type in them, as you, when you ask them to. While one does, the menu bar says so, with Stop.",
+      detail: "Bots on your Duck Cloud will be able to see the apps on this Mac and click and type in them, as you, when you ask them to. While one does, the menu bar says so, with Stop.",
     };
     const win = parent();
     const { response } = win ? await deps.dialog.showMessageBox(win, options) : await deps.dialog.showMessageBox(options);

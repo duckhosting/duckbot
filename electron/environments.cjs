@@ -125,14 +125,14 @@ function workspaceSenderAllowed(event, contents, state, localOrigin, screens = [
   }
 }
 
-/** The places popup names this computer the way people call it, and My Cloud as dusk cloud. */
+/** The places popup names this computer the way people call it, and My Cloud as Duck Cloud. */
 const hereName = (platform) => (platform === "darwin" ? "This Mac" : "This computer");
-const DUSK_CLOUD = "dusk cloud";
+const DUSK_CLOUD = "Duck Cloud";
 /** Mid-sentence "This computer" reads "this computer"; "This Mac" keeps Mac. */
 const lowerHere = (here) => (typeof here === "string" && here.startsWith("This ") ? `this ${here.slice(5)}` : here);
 const placeKind = (entry, myCloud) => (entry.kind === "local" ? "computer" : myCloud || listedPlace(entry) ? "cloud" : "server");
 
-/** One saved place as a popup row: its name (dusk cloud for My Cloud), its status or what it is, and its kind's icon
+/** One saved place as a popup row: its name (Duck Cloud for My Cloud), its status or what it is, and its kind's icon
  * (`kindIcon`) or else its colour's dot (`iconFor`). */
 function placeRow(entry, { myCloud, checked, onSwitch, sublabels, iconFor, kindIcon, foldSublabels }) {
   const kind = placeKind(entry, myCloud);
@@ -149,7 +149,7 @@ function placeRow(entry, { myCloud, checked, onSwitch, sublabels, iconFor, kindI
 /** Native menu choices, never renderer-supplied destinations or callbacks. `iconFor`: a saved colour's small dot, when main can draw one;
  * `kindIcon`: a template icon per kind of place (computer, cloud, server), used instead where main has them (macOS).
  * `places`: the one line saying which side has which bots, shown first; `copyToCloud`: the send line under the list. `foldSublabels`: Windows and Linux, whose menus size a row by its label alone and clip
- * a sublabel: no sublabels there, and My Cloud's status line joins its name instead. `myCloudId`: My Cloud's saved place, named dusk cloud; `platform`: This Mac or This computer. */
+ * a sublabel: no sublabels there, and My Cloud's status line joins its name instead. `myCloudId`: My Cloud's saved place, named Duck Cloud; `platform`: This Mac or This computer. */
 function workspaceMenuTemplate(state, { onSwitch, onConnect, onForget, onAddCloud, onCloudMove = null, sublabels = {}, iconFor = null, kindIcon = null, places = null, copyToCloud = null, foldSublabels = false, homeOrigin = null, myCloudId = null, platform = null, onLocal = null, localShown = false }) {
   const active = activeEnvironment(state);
   // the server on screen is the person's own and can move: its move sheet, with the rail gone the menu's to offer
@@ -169,7 +169,7 @@ function workspaceMenuTemplate(state, { onSwitch, onConnect, onForget, onAddClou
       .map((entry) => placeRow(entry, { myCloud: isMine(entry), checked: entry.id === state.activeId, onSwitch, sublabels, iconFor, kindIcon, foldSublabels })),
     ...(copyToCloud ? [{ id: "workspace-copy-to-cloud", label: copyToCloud.label, click: copyToCloud.click }] : []),
     ...move,
-    ...(onAddCloud && !move.length && !hasCloud ? [{ id: "workspace-add-cloud", label: "Add dusk cloud…", ...(foldSublabels ? {} : { sublabel: "Keeps your bots running 24/7" }), click: onAddCloud }] : []),
+    ...(onAddCloud && !move.length && !hasCloud ? [{ id: "workspace-add-cloud", label: "Add Duck Cloud…", ...(foldSublabels ? {} : { sublabel: "Keeps your bots running 24/7" }), click: onAddCloud }] : []),
     { type: "separator" },
     { id: "workspace-connect", label: "Connect a server…", click: onConnect },
     ...(active && !listedPlace(active) ? [{ id: "workspace-forget", label: `Forget “${active.name}”…`, click: () => onForget(active.id) }] : []),

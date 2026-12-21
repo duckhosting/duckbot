@@ -23,7 +23,7 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); });
 const render = () => renderToStaticMarkup(createElement(SettingsModal));
 
-describe("Settings → Usage & Billing → dusk cloud on a server open in the app's window", () => {
+describe("Settings → Usage & Billing → Duck Cloud on a server open in the app's window", () => {
   const reachable = 'data-settings-block="cloudAccount"';
   it("is not offered on a server that is not a DuckBot Cloud home", () => {
     vi.stubGlobal("window", { duskDesktop: { cloudPlan: plan } });

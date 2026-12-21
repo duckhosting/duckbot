@@ -47,11 +47,11 @@ beforeEach(() => {
   });
 });
 
-describe("the dusk cloud offer in the sidebar's spot", () => {
-  it("is the website sidebar's card: dusk cloud keeps your bots working, and Keep them working, with no nap in it", async () => {
+describe("the Duck Cloud offer in the sidebar's spot", () => {
+  it("is the website sidebar's card: Duck Cloud keeps your bots working, and Keep them working, with no nap in it", async () => {
     const html = await launch();
     expect(html).toContain('data-spot-card=""');
-    expect(html).toContain("dusk cloud keeps your bots working, even when your Mac is off.");
+    expect(html).toContain("Duck Cloud keeps your bots working, even when your Mac is off.");
     expect(html).toContain(">Keep them working<");
     expect(html).not.toMatch(/\bnap/i);
     expect(track).toHaveBeenCalledWith("upsell_shown", { source: "app_sidebar" });
@@ -62,7 +62,7 @@ describe("the dusk cloud offer in the sidebar's spot", () => {
     const html = await launch();
     expect(html).toContain('data-spot-cta="cloud-invested"');
     expect(html).toContain("good crew of bots");
-    expect(html).toContain("dusk cloud keeps them working, even when your Mac is off.");
+    expect(html).toContain("Duck Cloud keeps them working, even when your Mac is off.");
     expect(track).toHaveBeenCalledWith("upsell_shown", { source: "app_invested" });
     expect(track).not.toHaveBeenCalledWith("upsell_shown", { source: "app_sidebar" });
     expect(f.state.config.onboarding.hintsSeen).toContain("cloud-invested-v1");
@@ -78,7 +78,7 @@ describe("the dusk cloud offer in the sidebar's spot", () => {
     expect(await launch()).toContain("routines are doing real work");
   });
 
-  it("Get dusk cloud opens Add a Cloud as app_invested, and that showing is over", async () => {
+  it("Get Duck Cloud opens Add a Cloud as app_invested, and that showing is over", async () => {
     f.state.bots = bots(3);
     await launch();
     f.index = 0; f.ref = 0;
@@ -128,7 +128,7 @@ describe("the dusk cloud offer in the sidebar's spot", () => {
     expect(track).not.toHaveBeenCalledWith("upsell_shown", expect.anything());
   });
 
-  it("steps aside when the corner dusk cloud card has this launch, so only one cloud offer is on screen", async () => {
+  it("steps aside when the corner Duck Cloud card has this launch, so only one cloud offer is on screen", async () => {
     vi.stubGlobal("sessionStorage", { getItem: () => "cloud-trial-intro-v1", setItem: () => {} });
     expect(await launch()).toBe("");
     expect(track).not.toHaveBeenCalledWith("upsell_shown", expect.anything());

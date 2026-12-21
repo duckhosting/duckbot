@@ -36,6 +36,8 @@ import { VaultNewItem } from "./LoginsSettings";
 import { VoiceInputSettings } from "./VoiceInputSettings";
 import { ArtifactsPane } from "./artifacts/ArtifactsPane";
 import { phoneApp } from "@/lib/store-app";
+import { PRODUCT_NAME } from "@/lib/brand";
+import duckBadge from "@/assets/duckbot-badge.png";
 import { BotsPane, chooseBotsScope, scopeOf, targetPage } from "./SettingsBots";
 import { BOT_SHARING_ENABLED } from "../../shared/bot-sharing";
 import { hasSharedPeople } from "./bot-access/access";
@@ -337,6 +339,14 @@ export function SettingsModal() {
         <button type="button" onClick={close} aria-label={t("settings.grok.close")} className="settings-phone-close">
           <Icon name="close" size={18} />
         </button>
+      </div>
+      <div className="settings-brand" data-settings-brand="">
+        <img src={duckBadge} alt="" aria-hidden="true" className="settings-brand-mark" width={34} height={34} draggable={false} />
+        <span className="settings-brand-copy">
+          <span className="settings-brand-name">{PRODUCT_NAME}</span>
+          <span className="settings-brand-by">{t("settings.brand.by")}</span>
+        </span>
+        <span aria-hidden="true" className="settings-brand-dot" />
       </div>
       {RAIL_GROUPS.map((group) => {
         const entries = group.panes.flatMap((id) => railPanes.filter((entry) => entry.id === id));

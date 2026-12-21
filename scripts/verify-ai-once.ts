@@ -1,4 +1,4 @@
-// Every screen of the first run, numbered, for the free path (bots on this computer) and the dusk cloud path (this
+// Every screen of the first run, numbered, for the free path (bots on this computer) and the Duck Cloud path (this
 // computer's window, then the new cloud's own first run), on an isolated fake-engine server
 // (scripts/testing/ai-once-preview.tsx). A screen is photographed only when the run lands on it, so the numbers are the
 // screens the person sees. Run: node --experimental-strip-types scripts/verify-ai-once.ts <dir>

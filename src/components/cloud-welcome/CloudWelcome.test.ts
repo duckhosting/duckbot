@@ -107,7 +107,7 @@ describe("CloudWelcome", () => {
     vi.stubEnv("VITE_DUSK_PHONE_APP", "0");
     render();
     expect(host.querySelector("[data-cloud-move-scene]")).not.toBeNull();
-    expect(host.querySelector("h1")?.textContent).toBe("Welcome to dusk cloud");
+    expect(host.querySelector("h1")?.textContent).toBe("Welcome to Duck Cloud");
     expect([...host.querySelectorAll("li")].map((item) => item.textContent)).toEqual([
       "Your bots keep working, even while your computer sleeps", "Routines run on time, every time"]);
     expect(host.querySelector("[data-welcome-rail]")).toBeNull();

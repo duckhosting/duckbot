@@ -12,6 +12,7 @@ import { useBotEditor } from "./BotEditorContext";
 import { PackageProvenance } from "./PackageProvenance";
 import { ProposalStatus } from "./ProposalStatus";
 import { randomBotName } from "@/lib/random-bot-name";
+import { surpriseBotName } from "../../../shared/bot-name-ideas";
 import { t } from "@/lib/i18n";
 
 export type IdentityPart = "avatar" | "provenance" | "name" | "title" | "blurb";
@@ -44,6 +45,12 @@ export function IdentitySection({
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <label htmlFor={`bot-name-${bot.id}`} className="text-[13px] text-ink-secondary">{t("botSettings.identity.name")}</label>
           {draft && <div className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              data-surprise-name=""
+              className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full bg-duck/14 px-2 text-[12px] font-medium leading-4 tracking-[0.01em] text-ink hover:bg-duck/24 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
+              onClick={() => patch({ name: surpriseBotName(state.bots.map(existing => existing.name), bot.name) })}
+            >{t("newBot.surpriseMe")}</button>
             {(["female", "male"] as const).map(kind => <button
               key={kind}
               type="button"

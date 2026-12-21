@@ -2,7 +2,11 @@ import { ModalLayer } from "./ui/ModalLayer";
 import { ScrimMotion, SheetMotion, useDialogMotion } from "./ui/SheetMotion";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useId, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { DUSK_BODY_IDS, type DuskBodyId } from "../../shared/body-migration";
+import { DUCK_BODY_IDS, type DuckBodyId } from "../../shared/duck-bodies";
+import { surpriseBotName } from "../../shared/bot-name-ideas";
+import { botAvatarUrlFromStoredPath } from "../../shared/bot-avatar";
+import { imageAttachmentFromFile } from "@/lib/composer-attachments";
+import { friendlyError } from "@/lib/plain-error";
 import { takeImportName } from "../../shared/import-name";
 import { MAUS_COLOR_LABEL, PICKER_COLORS, colorSwatch, rowsOfFive, type MausColor } from "@/lib/mascot";
 import { useStore } from "@/state/store";
@@ -16,14 +20,15 @@ import { cn } from "@/lib/cn";
 import { MausAvatar, type MausAvatarHandle } from "./Avatar";
 import { focusComposerWhenShown } from "./AskCard";
 import { Icon } from "./Icon";
+import { ImagePlus, Loader2, Sparkles } from "../icons";
 import { hoverGaze } from "./mascot-engine";
 import { BodyRing } from "./mascot-view";
 import { SIMPLE_BUTTONS, SIMPLE_CARD, SettingsGroup } from "./SettingsPrimitives";
 import { compactBackdropStyle, compactSheetStyle } from "./compact-settings-sheet";
 import "../styles/settings.css";
 
-/** Our bodies, in two rows of five. */
-const SHAPES: DuskBodyId[][] = rowsOfFive(DUSK_BODY_IDS);
+/** DuckBot's clay ducks, in two rows of five. */
+const SHAPES: readonly (readonly DuckBodyId[])[] = rowsOfFive(DUCK_BODY_IDS);
 
 
 export { openCreateBot };
@@ -51,8 +56,13 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
   const [name, setName] = useState("");
 
   // the dialog opens on a shape and colour of its own choosing, a new one each time
-  const [body, setBody] = useState<DuskBodyId>(() => pick(DUSK_BODY_IDS));
+  const [body, setBody] = useState<DuckBodyId>(() => pick(DUCK_BODY_IDS));
   const [color, setColor] = useState<MausColor>(() => pick(PICKER_COLORS));
+  // an uploaded picture of the person's own, used as the bot's avatar instead of a clay duck
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const avatarFile = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const played = useDialogMotion();
   const mascot = useRef<MausAvatarHandle>(null);
@@ -87,11 +97,29 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
     onFocus: (event: ReactFocusEvent<HTMLElement>) => { if (event.currentTarget.matches(":focus-visible")) lookAt(event.currentTarget); },
   };
   const rest = () => setLook(FACING);
-  const pickBody = (id: DuskBodyId) => { if (id !== body) { setBody(id); mascot.current?.react?.("hop"); } };
+  const pickBody = (id: DuckBodyId) => { if (avatarUrl) setAvatarUrl(null); if (id !== body) { setBody(id); mascot.current?.react?.("hop"); } };
   const pickColor = (next: MausColor) => { if (next !== color) { setColor(next); mascot.current?.react?.("wiggle"); } };
   const rename = (next: string) => {
     if (!name.trim() && next.trim()) mascot.current?.react?.("greet");
     setName(next);
+  };
+  const surprise = () => rename(surpriseBotName(state.bots.map((bot) => bot.name), name));
+  const uploadOwn = async (file: File | undefined) => {
+    if (!file || uploading) return;
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const stored = await imageAttachmentFromFile(file);
+      const url = stored ? botAvatarUrlFromStoredPath(stored.path) : null;
+      if (!url) throw new Error("The uploaded image could not be used as an avatar");
+      setAvatarUrl(url);
+      mascot.current?.react?.("greet");
+    } catch (cause) {
+      setUploadError(friendlyError(cause));
+    } finally {
+      setUploading(false);
+      if (avatarFile.current) avatarFile.current.value = "";
+    }
   };
 
   const create = () => {
@@ -100,7 +128,7 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
     started.current = false;
     setError(null);
     setCreating(true);
-    dispatch({ type: "newBot", section, look: { name: name.trim(), color, mascotBody: body },
+    dispatch({ type: "newBot", section, look: { name: name.trim(), color, mascotBody: body, ...(avatarUrl ? { avatarUrl, avatarCrop: "circle" as const } : {}) },
       // the new chat's box takes the keyboard from this closing dialog, however long the bot took to make
       onCreated: () => { if (dialog.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur(); onClose(); focusComposerWhenShown(); }, onError: (message) => { setCreating(false); setError(message); } });
   };
@@ -154,9 +182,11 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
           <div className="settings-scroll">
             <div className={cn("settings-pane", SIMPLE_BUTTONS)} style={{ gap: 20, paddingBottom: 12 }}>
               <span ref={preview} className="flex self-center" data-create-bot-preview>
-                <MausAvatar ref={mascot} bodyId={body} color={color} size={96} gaze={look} />
+                {avatarUrl
+                  ? <span className="block size-24 overflow-hidden rounded-full bg-raised shadow-[0_8px_24px_-12px_rgb(0_0_0/0.45)] ring-[3px] ring-(--color-duck)/45"><img src={avatarUrl} alt="" className="size-full object-cover" /></span>
+                  : <MausAvatar ref={mascot} bodyId={body} color={color} size={96} gaze={look} />}
               </span>
-              <div className={SIMPLE_CARD}>
+              <div className={cn(SIMPLE_CARD, "flex-row items-center gap-1 pe-1.5")}>
                 <input
                   autoFocus
                   type="text"
@@ -166,20 +196,61 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
                   maxLength={80}
                   onChange={(event) => rename(event.target.value)}
                   onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing) { event.preventDefault(); create(); } }}
-                  className="h-[34px] w-full rounded-lg border border-transparent bg-transparent px-2 text-[13px] leading-[18px] tracking-[0.015em] text-ink outline-none placeholder:text-ink-secondary focus:border-transparent!"
+                  className="h-[34px] min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 text-[13px] leading-[18px] tracking-[0.015em] text-ink outline-none placeholder:text-ink-secondary focus:border-transparent!"
                 />
+                <button
+                  type="button"
+                  data-create-bot-surprise=""
+                  onClick={surprise}
+                  aria-label={t("newBot.surpriseMe")}
+                  className="inline-flex h-[28px] shrink-0 cursor-pointer items-center gap-1 rounded-full bg-(--color-duck)/12 px-2.5 text-[12px] font-medium leading-4 text-ink transition-colors duration-[120ms] ease-[ease-out] hover:bg-(--color-duck)/20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
+                >
+                  <Sparkles size={13} aria-hidden className="text-(--color-duck-ink-on-light)" />
+                  {t("newBot.surpriseMe")}
+                </button>
               </div>
+              {uploadError && <p role="alert" data-create-bot-upload-error="" className="-mt-3 mb-0 px-3 text-[12px] leading-4 text-danger">{uploadError}</p>}
               {sameName && <p role="status" data-create-bot-same-name className="-mt-3 mb-0 px-3 text-[12px] leading-4 text-ink-secondary">{t("createBot.sameName", { name: sameName, next: takeImportName(name, new Set(state.bots.map((bot) => bot.name.toLowerCase())), 80) })}</p>}
               <SettingsGroup label={t("botPanel.avatar.shapes")}>
                 <div className={SIMPLE_CARD}>
                   <div role="group" aria-label={t("botPanel.avatar.shapes")} className="flex flex-col gap-1 py-1.5" onPointerLeave={rest} onBlur={rest}>
-                    {SHAPES.map((row) => (
-                      <div key={row[0]} className="flex justify-center gap-x-[clamp(0px,calc((100%-240px)/4),8px)]">
+                    {SHAPES.map((row, index) => (
+                      <div key={index} className="flex justify-center gap-x-[clamp(0px,calc((100%-240px)/4),8px)]">
                         {row.map((id) => (
-                          <ShapeTile key={id} id={id} color={color} selected={id === body} onPick={() => pickBody(id)} {...watch} />
+                          <ShapeTile key={id} id={id} color={color} selected={!avatarUrl && id === body} onPick={() => pickBody(id)} {...watch} />
                         ))}
                       </div>
                     ))}
+                  </div>
+                  <div className="mt-1 flex items-center justify-center gap-2 border-t border-ink/[0.07] px-2 pb-1 pt-2">
+                    <input
+                      ref={avatarFile}
+                      type="file"
+                      accept="image/png,image/jpeg,image/gif,image/webp"
+                      className="sr-only"
+                      onChange={(event) => void uploadOwn(event.target.files?.[0])}
+                    />
+                    <button
+                      type="button"
+                      data-create-bot-upload=""
+                      disabled={uploading || creating}
+                      onClick={() => avatarFile.current?.click()}
+                      className="inline-flex h-[28px] cursor-pointer items-center gap-1.5 rounded-full bg-ink/[0.06] px-3 text-[12px] font-medium leading-4 text-ink transition-colors duration-[120ms] ease-[ease-out] hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:opacity-50"
+                    >
+                      {uploading ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
+                      {t("createBot.uploadOwn")}
+                    </button>
+                    {avatarUrl && (
+                      <button
+                        type="button"
+                        data-create-bot-remove-upload=""
+                        disabled={uploading || creating}
+                        onClick={() => setAvatarUrl(null)}
+                        className="h-[28px] cursor-pointer rounded-full px-2 text-[12px] font-medium leading-4 text-ink-secondary transition-colors duration-[120ms] ease-[ease-out] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
+                      >
+                        {t("createBot.removeUpload")}
+                      </button>
+                    )}
                   </div>
                 </div>
               </SettingsGroup>
@@ -236,7 +307,7 @@ const FACING = { x: 0, y: 0 } as const;
 /** A shape to pick, in the chosen colour. Hovered, focused or chosen, a 1px ring follows its outline 3px out: faint on
  * hover, darker once chosen. */
 function ShapeTile({ id, color, selected, onPick, onPointerEnter, onFocus }: {
-  id: DuskBodyId; color: MausColor; selected: boolean; onPick: () => void;
+  id: DuckBodyId; color: MausColor; selected: boolean; onPick: () => void;
   onPointerEnter: (event: ReactPointerEvent<HTMLElement>) => void; onFocus: (event: ReactFocusEvent<HTMLElement>) => void;
 }) {
   return (

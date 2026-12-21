@@ -3,7 +3,7 @@ import { knownBeat, WELCOME_VERSION, type BeatId } from "./onboarding";
 /** The first run in progress: the screen it is on, so a reload resumes there. */
 export interface WelcomeDraft {
   beat: BeatId;
-  /** dusk cloud was picked in this run: it resumes on the browser checkout, or the Cloud being made once paid */
+  /** Duck Cloud was picked in this run: it resumes on the browser checkout, or the Cloud being made once paid */
   cloud?: true;
 }
 

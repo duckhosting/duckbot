@@ -20,17 +20,17 @@ import { useConnections } from "../connection/connections";
 import { LoadingMascot } from "../Illustration";
 import { MobileSignIn } from "../account/MobileSignIn";
 import { useMobileAccount } from "../account/AccountGate";
-import { MascotTrio } from "./SkyScene";
+import { DuckWelcome } from "./DuckWelcome";
 import { editCode, formatCode, fullCode, typedCodeComplete } from "./code-field";
 import { BackButton, ErrorLine, FIELD, HEADLINE, LINE, PRIMARY, QUIET, Screen, StepPane, TONAL } from "./parts";
 
 export type Step = "welcome" | "signin" | "clouds" | "switch" | "confirm" | "scan" | "code" | "paste" | "place";
-/** a dusk cloud's QR or link: the account it logs in to, its code when it carries one, and the cloud it was drawn on */
+/** a Duck Cloud's QR or link: the account it logs in to, its code when it carries one, and the cloud it was drawn on */
 type CloudQr = { email: string; code?: string; cloud?: string; pair?: TypedPairing };
 type Failure = { code: PairError["code"] | "account-offline"; name: string; companion: boolean };
 type PhoneCodeOutcome = Awaited<ReturnType<NonNullable<ReturnType<typeof useMobileAccount>>["signIn"]["phoneCode"]>>["outcome"];
 
-/** a dusk cloud code that did not log in, as the failure the code screen says */
+/** a Duck Cloud code that did not log in, as the failure the code screen says */
 export function phoneCodeFailure(outcome: Exclude<PhoneCodeOutcome, "signed-in">): Failure["code"] {
   switch (outcome) {
     case "wrong-code": return "unknown";
@@ -42,7 +42,7 @@ export function phoneCodeFailure(outcome: Exclude<PhoneCodeOutcome, "signed-in">
   }
 }
 
-export const DOWNLOAD_URL = "https://dusk.bot/download";
+export const DOWNLOAD_URL = "https://github.com/duckhosting/duckbot";
 /** the account sign-in a desktop's QR carries waits this long at most, then the pairing goes on without it */
 const CARRIED_SIGN_IN_MS = 5_000;
 /** how long the account's places may take to list before the computer just linked opens on its own */
@@ -83,20 +83,20 @@ function Failed({ failure, onSignIn }: { failure: Failure; onSignIn?: () => void
 }
 
 /** First launch to linked. Pairing with your own computer needs no account (App Store guideline 5.1.1(v)): scan its QR
- * code first, or type its code. Signing in is only for a dusk cloud (the account finds it and pairs with it). The success moment and the hand-off
+ * code first, or type its code. Signing in is only for a Duck Cloud (the account finds it and pairs with it). The success moment and the hand-off
  * to Home belong to the connection gate. */
 export function Onboarding({ initial = null, initialSignIn, reason = null, startAtLink = false, startAt = "welcome", email, signInCode, signInCloud, onLinked, onKept, onOpen, onCancel }: {
   /** keeps a link without opening it, for a computer linked beside the place the person picked to open */
   onKept?(record: MobileConnectionRecord, token: string): Promise<void>;
   /** the account sign-in a signed-in desktop's pairing QR carried with `initial` */
   initialSignIn?: PairSignIn;
-  /** the dusk cloud a QR or link was drawn on, opened once the phone is logged in */
+  /** the Duck Cloud a QR or link was drawn on, opened once the phone is logged in */
   signInCloud?: string;
   /** a place this phone already links, to open instead of pairing it again */
   onOpen?(id: string): void;
   /** where a sheet opened from inside the app starts */
   startAt?: OnboardingStart;
-  /** a dusk cloud's qr named the account to sign in with */
+  /** a Duck Cloud's qr named the account to sign in with */
   email?: string;
   /** and carried a desktop's code that logs the phone in: it is redeemed at once, on the code screen */
   signInCode?: string;
@@ -126,7 +126,7 @@ export function Onboarding({ initial = null, initialSignIn, reason = null, start
   // a sign-in made here opens its only cloud at once; one the phone already held (the Keychain keeps it through a
   // delete and reinstall) lists the places to pick from
   const [justSignedIn, setJustSignedIn] = useState(false);
-  // a dusk cloud's QR or link logged in here: its cloud (or the account's only one) opens without a pick
+  // a Duck Cloud's QR or link logged in here: its cloud (or the account's only one) opens without a pick
   const [qrTarget, setQrTarget] = useState<{ origin: string | null } | null>(null);
   const [switchTo, setSwitchTo] = useState<CloudQr | null>(null);
   const carriedSignIn = useRef(initialSignIn);
@@ -263,7 +263,7 @@ export function Onboarding({ initial = null, initialSignIn, reason = null, start
     }
   };
 
-  /** the 8 letters a desktop or dusk cloud showed: the phone logs in to their account and goes on to its cloud */
+  /** the 8 letters a desktop or Duck Cloud showed: the phone logs in to their account and goes on to its cloud */
   const codeSignIn = async (code: string, cloud: string | null, from: Step) => {
     if (!account) throw new PairError("sign-in");
     const result = await account.signIn.phoneCode(code);
@@ -289,7 +289,7 @@ export function Onboarding({ initial = null, initialSignIn, reason = null, start
     await linkDeadline(account.signIn.phoneCode(signIn.code), CARRIED_SIGN_IN_MS).catch(() => null);
     return true;
   };
-  /** a dusk cloud's QR or link: a phone on another account asks before it switches; one on this account or none goes on */
+  /** a Duck Cloud's QR or link: a phone on another account asks before it switches; one on this account or none goes on */
   const fromQr = async (qr: CloudQr, from: Step) => {
     const current = account?.account?.email;
     if (current && qr.email && current.toLowerCase() !== qr.email.toLowerCase()) { setSwitchTo(qr); go("switch"); return; }
@@ -416,7 +416,7 @@ export function Onboarding({ initial = null, initialSignIn, reason = null, start
       <AnimatePresence mode="wait" initial={false}>
         {step === "welcome" && (
           <StepPane id="welcome">
-            <Screen top={close} art={<MascotTrio scale={1.4} />} actions={<>
+            <Screen top={close} art={<DuckWelcome />} actions={<>
               <button type="button" data-entry="scan" className={PRIMARY} onClick={() => void openScanner()}><QrCode size={20} />{t("mobile.entry.scan")}</button>
               <button type="button" data-entry="signin" className={TONAL} onClick={() => { signInFrom.current = "welcome"; go(signedIn ? "clouds" : "signin"); }}><UserRound size={20} />{t("mobile.entry.signInCloud")}</button>
               <button type="button" data-entry="code" className={`${QUIET} gap-2`} onClick={() => go("code")}><Keyboard size={18} />{t("mobile.entry.code")}</button>

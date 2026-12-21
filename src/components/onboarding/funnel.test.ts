@@ -37,7 +37,7 @@ describe("the funnel's steps", () => {
     expect(steps).toEqual(["welcome", "account", "ai"]);
     expect(nextStep(steps, "welcome")).toBe("account");
     expect(nextStep(steps, "account")).toBe("ai");
-    expect(funnelSteps({ account: true, desktop: true, path: "cloud" }), "dusk cloud's checkout and making come after it").toEqual(["welcome", "account", "checkout", "making"]);
+    expect(funnelSteps({ account: true, desktop: true, path: "cloud" }), "Duck Cloud's checkout and making come after it").toEqual(["welcome", "account", "checkout", "making"]);
   });
 
   it("decides the sign-in step from the account: there until it is known to be signed in, never on a replay or where this window can't sign in", () => {
@@ -59,7 +59,7 @@ describe("the funnel's steps", () => {
     expect(funnelSteps({ account: false, desktop: false, aiFound: true })).toEqual(["welcome"]);
   });
 
-  it("a run already on its way to dusk cloud keeps its checkout and the cloud being made, never back to a purchase that is done", () => {
+  it("a run already on its way to Duck Cloud keeps its checkout and the cloud being made, never back to a purchase that is done", () => {
     const steps = funnelSteps({ account: false, desktop: true, path: "cloud" });
     expect(steps, "never this computer's AI step: the cloud's own first run asks").toEqual(["welcome", "checkout", "making"]);
     expect(nextStep(steps, "checkout")).toBe("making");

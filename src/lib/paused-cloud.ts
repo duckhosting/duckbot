@@ -1,4 +1,4 @@
-// A dusk cloud that stopped running for its plan (ended, its payment failed, or its trial ended unpaid), in the words
+// A Duck Cloud that stopped running for its plan (ended, its payment failed, or its trial ended unpaid), in the words
 // the desktop and the phone both say: paused, and the day its bots and chats are deleted.
 import { activeLocale, t } from "./i18n";
 

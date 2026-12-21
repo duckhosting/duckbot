@@ -75,7 +75,7 @@ describe("bots elsewhere", () => {
 
 describe("the places chooser on a new subscriber's empty computer", () => {
   const cloud = { places: [{ id: "c1", name: "My Cloud", why: "cloud" as const }], known: null };
-  it("never shows while the first run is on its way to dusk cloud, which opens the cloud by itself", () => {
+  it("never shows while the first run is on its way to Duck Cloud, which opens the cloud by itself", () => {
     expect(elsewhereScreen({ view: cloud, empty: true, dismissed: [], counts: { c1: 3 }, hold: true })).toBeNull();
   });
   it("waits for main's bot counts, and shows nothing to pick when no place holds bots", () => {

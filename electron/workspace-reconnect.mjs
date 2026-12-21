@@ -100,7 +100,7 @@ export function createWorkspaceReconnect(deps) {
     const entry = lost;
     const look = await serverLook(entry.origin, fetchImpl);
     if (lost !== entry || !still()) return lost === entry ? stop() : undefined;
-    // a deleted dusk cloud never comes back: said once, with Remove and the other places, and never looked at again
+    // a deleted Duck Cloud never comes back: said once, with Remove and the other places, and never looked at again
     if (look === "gone") {
       log(`workspace: ${entry.name} was deleted; it is no longer looked at`);
       lost = { ...lost, gone: true, checking: false, nextAt: null };
@@ -116,7 +116,7 @@ export function createWorkspaceReconnect(deps) {
       schedule();
       return;
     }
-    // a sleeping dusk cloud is never woken by a look (a read): asked once per wait, then looked at quickly while it starts
+    // a sleeping Duck Cloud is never woken by a look (a read): asked once per wait, then looked at quickly while it starts
     if (look === "asleep" && !entry.wakeAsked) {
       lost = { ...lost, wakeAsked: true, attempt: 0 };
       log(`workspace: ${entry.name} is asleep; asking it to wake`);

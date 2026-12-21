@@ -492,7 +492,7 @@ export function UsagePane({ has, cloudAccount }: { has: Has; cloudAccount: React
   const { at } = useSubPage();
   const { usage, upgrade, dialog } = useCloudUsageSettings();
   const plan = useCloudPlan();
-  // while the plan row offers dusk cloud, a second dusk cloud row would only repeat it; a subscriber manages it there
+  // while the plan row offers Duck Cloud, a second Duck Cloud row would only repeat it; a subscriber manages it there
   const subscribed = plan !== null && plan.view.kind !== "signed-out" && plan.view.kind !== "removed" && !buyOfferAllowed(plan.view);
   const limits = useEngineLimits().filter(reportsUsage);
   const showsFigures = limits.length > 0 || Boolean(usage);

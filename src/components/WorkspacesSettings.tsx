@@ -121,8 +121,8 @@ export function withThisComputer(places: RailPlace[], desktop: boolean): RailPla
 }
 
 /** Settings → Computer's first group: every workspace the bots can live in, with the current one marked and one click to
- * switch, then moving to dusk cloud (or getting one) and adding another (only on this computer's own page, never in a
- * dusk cloud or server window). */
+ * switch, then moving to Duck Cloud (or getting one) and adding another (only on this computer's own page, never in a
+ * Duck Cloud or server window). */
 export function WorkspacesGroup({ onAdd }: { onAdd: () => void }) {
   const { state, dispatch } = useStore();
   const rail = usePlaces();

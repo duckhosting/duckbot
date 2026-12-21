@@ -19,7 +19,7 @@ async function relay(req: IncomingMessage, res: ServerResponse) {
 
 try {
   ui = await mountPreview(fixture, {
-    entry: "/scripts/testing/cloud-move-preview.tsx", route: "/__cloud-move.html", title: "Isolated move to dusk cloud",
+    entry: "/scripts/testing/cloud-move-preview.tsx", route: "/__cloud-move.html", title: "Isolated move to Duck Cloud",
     extraRoutes: [
       { path: "/api/config", method: "GET", handler: relay },
       { path: "/api/auth/session", method: "GET", handler: relay },

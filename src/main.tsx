@@ -40,7 +40,7 @@ import "./styles/motion.css";
 import "./styles/desktop-motion.css";
 
 watchStaleChunks();
-// a deleted dusk cloud: loading the page again gets the edge's 410, which the desktop window answers with its own screen
+// a deleted Duck Cloud: loading the page again gets the edge's 410, which the desktop window answers with its own screen
 onCloudGone(() => location.reload());
 
 // Before first paint.

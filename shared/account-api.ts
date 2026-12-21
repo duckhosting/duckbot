@@ -112,18 +112,18 @@ export const ACCOUNT_ROUTES = {
   /** bearer app session: a one-time token the app hands its own workspace so it enrolls into this account's dashboard. */
   enrollGrant: "/v1/app/enroll-grant", //       POST {} -> EnrollGrantAnswer
   /** bearer app session: takes a workspace this account owns off its dashboard, as when the app forgets a server it
-   * linked there. never a dusk cloud's own workspace. */
+   * linked there. never a Duck Cloud's own workspace. */
   workspaceUnlink: "/v1/app/workspace-unlink", // POST { workspaceId } -> { ok: true, removed: boolean }
   /** bearer app session: a five-minute signed grant the app hands the link service to open a VPS setup session. */
   linkGrant: "/v1/app/link-grant", //           POST {} -> { v: 1, grant, expiresAt }
   /** bearer desktop app session: a short letters-only code (and its QR) that logs a phone in to this account, single use,
    * PHONE_SIGN_IN_TTL_MS long. the phone redeems it at appPhoneSignIn. */
   phoneSignIn: "/v1/app/phone-sign-in", //      POST {} -> PhoneSignInGrant
-  /** bearer app session: every computer and server this account holds (its dusk clouds' own workspaces left out), with
+  /** bearer app session: every computer and server this account holds (its Duck Clouds' own workspaces left out), with
    * presence. never another account's. */
   appComputers: "/v1/app/computers", //         GET -> AppComputersAnswer
   /** bearer app session: renames (PATCH { name } -> AppComputerAnswer) or unlinks (DELETE -> { ok: true }) one of the
-   * account's computers. 404 for another account's computer or a dusk cloud's workspace; 400 invalid_name. */
+   * account's computers. 404 for another account's computer or a Duck Cloud's workspace; 400 invalid_name. */
   appComputer: (id: string) => `/v1/app/computers/${encodeURIComponent(id)}`,
   /** bearer app session: asks one of the account's computers, while it is online, for a one-time phone pairing link, so the
    * phone links to it without anyone at the computer. 404 for a computer that is not this account's; 409 { code }:
@@ -133,7 +133,7 @@ export const ACCOUNT_ROUTES = {
   /** bearer app session: short-lived Cloudflare TURN credentials for the direct screen path; 503 when TURN is off. */
   screenIce: "/v1/app/screen-ice", //           POST {} -> { v: 1, iceServers, expiresAt }
   /** bearer app session: deletes the account from the app, as deleteAccount does on the website, cancelling any plan
-   * (it does not renew; a dusk cloud is deleted after its paid time and the usual grace). `email` must be the account's. */
+   * (it does not renew; a Duck Cloud is deleted after its paid time and the usual grace). `email` must be the account's. */
   appDeleteAccount: "/v1/app/delete-account", // POST { email } -> { ok: true }
   /** bearer app session: a one-time link that opens the website signed in to the same account (WebHandoffRequest). */
   webHandoff: "/v1/app/web-handoff", //         POST WebHandoffRequest -> WebHandoffAnswer
@@ -278,7 +278,7 @@ export interface AppSessionIdentity {
    * put the bots. absent: done before, elsewhere, or a service older than this field */
   websiteSetup?: WebsiteSetup;
 }
-/** where the website's first steps put the bots: this computer (free) or dusk cloud (a plan picked, its checkout opened) */
+/** where the website's first steps put the bots: this computer (free) or Duck Cloud (a plan picked, its checkout opened) */
 export type WebsiteHome = "free" | "cloud";
 export type WebsiteSetup = "open" | WebsiteHome;
 export const WEBSITE_HOMES: readonly WebsiteHome[] = ["free", "cloud"];

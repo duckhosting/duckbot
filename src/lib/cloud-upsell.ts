@@ -61,7 +61,7 @@ export function useUpsellShown(source: UpsellSource): void {
   useEffect(() => watchUpsell(source), [source]);
 }
 
-/** may this page offer dusk cloud: only this computer's own page, to someone who could buy it (signed out or free) and is not
+/** may this page offer Duck Cloud: only this computer's own page, to someone who could buy it (signed out or free) and is not
  * in an organization; null while the plan or the organization is still loading */
 export function cloudUpsellAllowed({ here, view, managed }: { here: boolean; view: CloudPlanView | null; managed: boolean | null }): boolean | null {
   if (!here || !view || managed === true) return false;

@@ -61,7 +61,7 @@ function OwnAppRow({ bridge, update, other }: { bridge: AppUpdateBridge; update:
     return <NavRow data-settings-open="app-update" title={title} hint={t("appUpdate.moveHint", { app: productName() })} value={t("appUpdate.move")} drill={false} onClick={() => void bridge.move?.()} />;
   }
   if (update.manual) {
-    const open = () => void (bridge.open ? bridge.open() : openExternalLink("https://dusk.bot/download"));
+    const open = () => void (bridge.open ? bridge.open() : openExternalLink("https://github.com/duckhosting/duckbot"));
     return <NavRow data-settings-open="app-update" title={title} hint={t("appUpdate.manualHint", { version: update.manual.version })} value={t("appUpdate.manual", { version: update.manual.version })} drill={false} onClick={open} />;
   }
   if (update.available && update.retrying) {

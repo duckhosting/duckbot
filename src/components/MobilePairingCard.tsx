@@ -61,10 +61,10 @@ export const RENEW_BEFORE_MS = 60_000;
 /** silent swaps after the one the person asked for: about an hour with the screen open, then it ends and says so */
 export const AUTO_RENEWALS = 5;
 
-/** what the link screen shows: the qr's link, the typed code, and for a dusk cloud the account the code logs into */
+/** what the link screen shows: the qr's link, the typed code, and for a Duck Cloud the account the code logs into */
 type Offer = { qr: string; code: string | null; expiresAt: number; email?: string };
 
-/** a dusk cloud's phone sign-in codes come from the desktop app's own account sign-in; a browser tab or an older app has none */
+/** a Duck Cloud's phone sign-in codes come from the desktop app's own account sign-in; a browser tab or an older app has none */
 function cloudCodeBridge(cloudHome: boolean): (Required<Pick<CloudPlanBridge, "phoneSignIn">> & Pick<CloudPlanBridge, "signIn">) | null {
   if (!cloudHome || typeof window === "undefined") return null;
   const bridge = window.duskDesktop?.cloudPlan;
@@ -111,7 +111,7 @@ const retryable = (cause: unknown) => !(cause instanceof EmailLogInInstead || ca
 
 export function MobilePairingCard({ remote, cloudHome = false, email, direct, children }: {
   remote: boolean;
-  /** a dusk cloud refuses phone codes (server/index.ts createMobileLink refusal): the iPhone app reaches it by signing in */
+  /** a Duck Cloud refuses phone codes (server/index.ts createMobileLink refusal): the iPhone app reaches it by signing in */
   cloudHome?: boolean;
   /** the account's email, filled in on the phone's sign-in */
   email?: string;
@@ -670,7 +670,7 @@ export function MobilePairingCard({ remote, cloudHome = false, email, direct, ch
     signInEmail && <span data-phone-cloud-as="" className="break-all">{t("settings.phone.cloudAs", { email: signInEmail })}</span>,
     cloudCodeCard(), t(ios ? "settings.phone.openIos" : "settings.phone.openAndroid"));
 
-  // a cloud in a browser tab or an older app: no code to make, the qr opens the app at its dusk cloud log in with the email filled in
+  // a cloud in a browser tab or an older app: no code to make, the qr opens the app at its Duck Cloud log in with the email filled in
   const cloudEmailCard = () => card(qrTile(universalSignInLink(signInEmail), t("settings.phone.cloudQr")),
     signInEmail
       ? <span data-phone-cloud-sign-in="" className="max-w-[320px] break-all text-[14px] leading-5 text-ink-secondary">{t("settings.phone.logInWith")} <span className="font-medium text-ink">{signInEmail}</span></span>

@@ -332,9 +332,9 @@ function queueChatLink(rawLink) {
   return true;
 }
 
-/** A server's move to dusk cloud, asked for on its rail menu or the dashboard: its page opens with the move sheet. */
+/** A server's move to Duck Cloud, asked for on its rail menu or the dashboard: its page opens with the move sheet. */
 async function askServerCloudMove(id) {
-  if (!vpsCloudMove) throw new Error("Moving a server to dusk cloud isn't available here.");
+  if (!vpsCloudMove) throw new Error("Moving a server to Duck Cloud isn't available here.");
   vpsCloudMove.ask(id);
   if (environmentsState.activeId === id && mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoadingMainFrame()) { mainWindow.webContents.send("vps-cloud-move:show"); return true; }
   await workspaceMenuAction(() => switchEnvironment(id));
@@ -946,7 +946,7 @@ const accountGateNeeded = () => accountGateRequired({ env: process.env, packaged
 const signInEncryption = { ...cloudEncryption, available: () => safeStorage.isAsyncEncryptionAvailable() }; let activeSignIn = null; const cloudAccountStore = () => (activeSignIn ??= createCloudAccountStore({ file: path.join(app.getPath("userData"), cloudTarget(process.env).file), encryption: signInEncryption }));
 function ensureCloudAccount() {
   if (cloudAccount) return cloudAccount;
-  if ((!app.isPackaged && !cloudTarget(process.env).custom) || desktopRemoteAccess) throw new Error("dusk cloud sign-in requires the local desktop app.");
+  if ((!app.isPackaged && !cloudTarget(process.env).custom) || desktopRemoteAccess) throw new Error("Duck Cloud sign-in requires the local desktop app.");
   cloudAccount = createCloudAccountClient({
     store: cloudAccountStore(),
     platform: process.platform, deviceName: os.hostname().slice(0, 100) || "my computer", appVersion: app.getVersion(), origin: cloudTarget(process.env).origin, custom: cloudTarget(process.env).custom, fetch: accountFetch,
@@ -1986,8 +1986,8 @@ async function deliverOrganizationEntry() {
 }
 
 async function openCloudEntry() {
-  if (!app.isPackaged && !cloudTarget(process.env).custom) throw new Error("dusk cloud requires the installed desktop app.");
-  if (desktopRemoteAccess) throw new Error("This app is connected to another computer. Disconnect it to use dusk cloud on this computer.");
+  if (!app.isPackaged && !cloudTarget(process.env).custom) throw new Error("Duck Cloud requires the installed desktop app.");
+  if (desktopRemoteAccess) throw new Error("This app is connected to another computer. Disconnect it to use Duck Cloud on this computer.");
   if (!serverReady) throw new Error("This installation is unavailable. Restart the app and open My Cloud again.");
   await cloudAccountRestored();
   if ((await homeWindow.refresh()).kind !== "computer") { await showHome({ place: "cloud" }); void welcomedOnCloud(); return true; }
@@ -2415,7 +2415,7 @@ function createWindow({ deferNavigation = false } = {}) {
     workspaceReconnect.lost(remote);
   });
   win.webContents.on("did-navigate", (_event, url, code) => {
-    // 410: the edge's answer for a deleted dusk cloud: its own screen says so instead of a bare error page
+    // 410: the edge's answer for a deleted Duck Cloud: its own screen says so instead of a bare error page
     if (code === 410 && homeWindow.failed(url)) return;
     homeWindow.navigated(url);
     const remote = activeRemote(environmentsState);
@@ -2916,7 +2916,7 @@ ipcMain.handle("cloud-account:openPage", localWorkspaceOnly("cloud-account:openP
   return ensureCloudAccount().webHandoff({ page, ...(page === "workspace" ? { workspaceId: String(workspaceId) } : {}) });
 })); ipcMain.handle("artifacts-server-link:now", async (event) => (mainWindow && !mainWindow.isDestroyed() && event.sender === mainWindow.webContents && artifactsServerLink ? artifactsServerLink.now() : { linked: 0 })); ipcMain.handle("artifacts-panel:open", localWorkspaceOnly("artifacts-panel:open", (_event, id, version, theme, force) => openArtifact(String(id), { panel: { version: Number(version), theme: theme === "dark" ? "dark" : "light", force: force === true } }))); ipcMain.handle("artifacts-panel:place", localWorkspaceOnly("artifacts-panel:place", (_event, rect) => artifactsPanel.place(rect))); ipcMain.handle("artifacts-panel:hide", localWorkspaceOnly("artifacts-panel:hide", () => artifactsPanel.hide())); ipcMain.handle("artifacts-panel:focus", localWorkspaceOnly("artifacts-panel:focus", () => artifactsPanel.focus())); // an artifact docked beside the chat (artifacts-panel.mjs): the page says which and where, main builds every address
 ipcMain.handle("cloud-account:checkout", localWorkspaceOnly("cloud-account:checkout", async (_event, plan, source) => {
-  if (!(await cloudOffersReady())) throw new Error("dusk cloud isn't offered in this app.");
+  if (!(await cloudOffersReady())) throw new Error("Duck Cloud isn't offered in this app.");
   const client = ensureCloudAccount();
   if (typeof plan !== "string" || !CHECKOUT_SOURCES.includes(source)) throw new Error("Choose a plan to continue.");
   const offer = await client.offer();
@@ -3097,7 +3097,7 @@ function showHome(options) {
   return options?.place ? workspaceSwitch.around(shown) : shown();
 }
 const openOwnCloud = id => showHome({ place: { cloud: id, name: environmentsState.environments.find(entry => entry.cloud?.id === id)?.name } });
-/** A server of the person's own this app linked, which can move to dusk cloud from here now. */
+/** A server of the person's own this app linked, which can move to Duck Cloud from here now. */
 const serverCanMove = id => Boolean(!desktopRemoteAccess && vpsCloudMove && !vpsCloudMove.away() && vpsLink.servers().some(server => server.id === id));
 const railList = () => { ownHome?.refresh(); return railPlaces({ saved: environmentsState, home: homeWindow.cloudOrigin() ?? ownHome?.origin() ?? null, mine: myCloud(), state: desktopRemoteAccess ? null : cloudAccount?.state(), offers: entry => !desktopRemoteAccess && ownHome?.offers(entry) === true, cloudMoves: entry => serverCanMove(entry.id), accounts: accountRing.waiting() }); };
 // The accounts sheet's page over the window, and the frame's traffic lights (chrome-rail.mjs).

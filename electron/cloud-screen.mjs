@@ -1,5 +1,5 @@
 // The computer-control driver (cua-driver) this app already runs, spoken to over its own stdio MCP client, for the
-// screen jobs a dusk cloud's bots send this computer (cloud-mac.mjs). It acts through this app's own Accessibility and
+// screen jobs a Duck Cloud's bots send this computer (cloud-mac.mjs). It acts through this app's own Accessibility and
 // Screen Recording grants; nothing here opens a port.
 import { spawn } from "node:child_process";
 
@@ -79,7 +79,7 @@ export function createScreenDriver(deps) {
     proc.stderr?.on("data", () => {});
     proc.on("error", (error) => { log(`cloud screen: the computer-control helper did not start (${error?.message ?? error})`); if (child === proc) stop(); });
     proc.on("exit", () => { if (child === proc) stop(); });
-    ready = send("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "dusk cloud screen", version: "1" } }, START_MS).then((frame) => {
+    ready = send("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "Duck Cloud screen", version: "1" } }, START_MS).then((frame) => {
       if (frame.error) throw new Error(frame.error.message);
       version = typeof frame.result?.serverInfo?.version === "string" ? frame.result.serverInfo.version : "";
       proc.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`);

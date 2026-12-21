@@ -293,7 +293,7 @@ export function installVpsLink(deps) {
     for (const event of ["on-ac", "on-battery"]) deps.powerMonitor?.on(event, () => awake?.check());
     return link.resume();
   }).then(() => followMac(link.view())).catch((error) => log(`vps link: ${error?.message ?? error}`));
-  // the person's dusk cloud home (My Cloud) has no link agent: it gets this computer's connection over its own https,
+  // the person's Duck Cloud home (My Cloud) has no link agent: it gets this computer's connection over its own https,
   // for the sites that block it, while it is awake (home-egress-link.mjs)
   const homeEgress = deps.myCloud && process.env.DUSK_HOME_EGRESS !== "off" ? createHomeEgressLink({
     origin: () => deps.myCloud?.() ?? null,

@@ -413,7 +413,7 @@ describe("taking control of other computers", () => {
     expect(fixture.controls).toEqual([]);
   });
 
-  it("on dusk cloud, with no computer here, it offers to add one", async () => {
+  it("on Duck Cloud, with no computer here, it offers to add one", async () => {
     fixture.inline = true;
     fixture.surface = "browser";
     await open(makeBot({ busy: false }));
@@ -423,7 +423,7 @@ describe("taking control of other computers", () => {
     expect(document.body.textContent).not.toMatch(/browser only/);
   });
 
-  it("off dusk cloud, with no computer here, it draws nothing and says so, for the tab to show the browser", async () => {
+  it("off Duck Cloud, with no computer here, it draws nothing and says so, for the tab to show the browser", async () => {
     const reports: unknown[] = [];
     fixture.inline = true;
     fixture.surface = "browser";

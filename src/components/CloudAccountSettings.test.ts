@@ -62,7 +62,7 @@ it("names the verified tier; no tier is today's Pro, and a tier newer than the a
   await ready(free);
   for (const [tier, text] of [[undefined, "Pro active"], ["personal", "Personal active"], ["pro", "Pro active"], ["max", "Max active"], ["team", "Cloud active"], ["constructor", "Cloud active"]] as const) {
     push({ ...free, entitlement: { plan: "pro", ...(tier ? { tier } : {}), status: "active", expiresAt: 1_900_000_000_000, version: 3 } });
-    expect(render().html).toContain(`${text} · verified by dusk cloud`); expect(render().html).toContain("Manage cloud subscription");
+    expect(render().html).toContain(`${text} · verified by Duck Cloud`); expect(render().html).toContain("Manage cloud subscription");
   }
   push({ ...free, entitlement: { plan: "pro", tier: "max", status: "inactive", expiresAt: null, version: 4 } });
   expect(render().html).toContain("Max · not active right now"); expect(render().html).not.toContain("Max active");
@@ -72,10 +72,10 @@ it("names the verified tier; no tier is today's Pro, and a tier newer than the a
 it("sign-out requires confirmation and preserves local and organization wording", async () => {
   const ask = () => render().nodes.find(node => node.type === CloudSignOutConfirm)!.props as unknown as { open: boolean; onCancel(): void; onConfirm(): void };
   await ready(free); expect(ask().open).toBe(false);
-  click("Sign out of dusk cloud"); expect(bridge.signOut).not.toHaveBeenCalled(); expect(ask().open).toBe(true);
+  click("Sign out of Duck Cloud"); expect(bridge.signOut).not.toHaveBeenCalled(); expect(ask().open).toBe(true);
   ask().onCancel(); expect(ask().open).toBe(false); expect(bridge.signOut).not.toHaveBeenCalled();
   // asked once: the dialog's own confirm signs out, with no second step on the page
-  click("Sign out of dusk cloud"); ask().onConfirm(); await flush(); expect(bridge.signOut).toHaveBeenCalledExactlyOnceWith();
+  click("Sign out of Duck Cloud"); ask().onConfirm(); await flush(); expect(bridge.signOut).toHaveBeenCalledExactlyOnceWith();
   expect(render().html).toContain("Sign in to your cloud plan"); expect(fetch).not.toHaveBeenCalled();
 });
 it("never accesses account bridge from remote companion pages", async () => {
@@ -84,7 +84,7 @@ it("never accesses account bridge from remote companion pages", async () => {
 });
 it("a late initial snapshot cannot replace a newer revoked state", async () => {
   let resolve!: (state: CloudAccountState) => void; vi.mocked(bridge.state).mockReturnValueOnce(new Promise(done => { resolve = done; }));
-  render(); f.effects[0](); push({ status: "reauth-required" }); resolve(free); await flush(); expect(render().html).toContain("no longer signed in to dusk cloud");
+  render(); f.effects[0](); push({ status: "reauth-required" }); resolve(free); await flush(); expect(render().html).toContain("no longer signed in to Duck Cloud");
 });
 
 const all = (html: string, texts: string[]) => texts.forEach(text => expect(html).toContain(text));
@@ -97,13 +97,13 @@ it("a failed re-check keeps the plan, Cloud and Connect, and only says it is che
   const machine = { status: "ready" as const, origin: "https://home-7f3k2.fly.dev" };
   await ready({ ...free, entitlement: { plan: "pro", tier: "max", status: "active", expiresAt: 1_900_000_000_000, version: 3 }, machine, checking: true });
   const { html } = render();
-  all(html, ["Max active · verified by dusk cloud", "Checking with dusk cloud…", "Open the cloud", "Manage cloud subscription"]);
+  all(html, ["Max active · verified by Duck Cloud", "Checking with Duck Cloud…", "Open the cloud", "Manage cloud subscription"]);
   none(html, [...BUY, ...ALARM]);
 });
-it("dusk cloud out of reach: the plan last verified stays named, calmly, with no offer to buy", async () => {
+it("Duck Cloud out of reach: the plan last verified stays named, calmly, with no offer to buy", async () => {
   await ready({ status: "unavailable", message: "unreachable", account: { id: "fixture", email: "person@example.test" }, lastPlan: { tier: "personal", active: true } });
   let html = render().html;
-  all(html, ["Personal · checking with dusk cloud…", "be reached right now, so this app", "Nothing has changed with your plan", "Manage cloud subscription"]);
+  all(html, ["Personal · checking with Duck Cloud…", "be reached right now, so this app", "Nothing has changed with your plan", "Manage cloud subscription"]);
   none(html, [...BUY, ...ALARM]);
   push({ status: "unavailable", message: "unreachable", account: { id: "fixture", email: "person@example.test" } });
   html = render().html; expect(html).toContain("Open your plan page"); none(html, [...BUY, ...ALARM]);
@@ -113,9 +113,9 @@ it("a saved sign-in that couldn't be cleared names the Sign out button on the ca
     f.values = []; f.platform = platform;
     await ready({ status: "unavailable", message: "signout-storage-failed" });
     const { html } = render();
-    all(html, ["could not be read or cleared", "Choose sign out of dusk cloud, then sign in again."]);
+    all(html, ["could not be read or cleared", "Choose sign out of Duck Cloud, then sign in again."]);
     none(html, ["keychain"]);
-    expect(button("Sign out of dusk cloud")).toBeTruthy();
+    expect(button("Sign out of Duck Cloud")).toBeTruthy();
   }
 });
 const statusText = () => render().nodes.filter(node => node.type === "p" && (node.props as { role?: string }).role === "status")
@@ -140,13 +140,13 @@ it("a sign-in that ended asks to sign in again, keeps the plan, and offers nothi
   button("Sign in again")!.props.onClick!(); await flush();
   expect(bridge.signInAgain).toHaveBeenCalledExactlyOnceWith(); expect(bridge.signOut).not.toHaveBeenCalled(); expect(bridge.begin).not.toHaveBeenCalled();
   push({ status: "reauth-required", message: "access-ended", account: { id: "fixture", email: "person@example.test" } });
-  all(render().html, ["no longer signed in to dusk cloud", "Sign in again"]); none(render().html, BUY);
+  all(render().html, ["no longer signed in to Duck Cloud", "Sign in again"]); none(render().html, BUY);
 });
 it("a payment problem or a stopped Cloud is never 'Free account' with a plan to choose", async () => {
   const origin = "https://home-7f3k2.fly.dev";
   await ready({ ...free, machine: { status: "payment-problem", origin } });
   let html = render().html;
-  all(html, ["dusk cloud · not active right now", "problem with your payment", "Update payment in your browser"]); none(html, BUY);
+  all(html, ["Duck Cloud · not active right now", "problem with your payment", "Update payment in your browser"]); none(html, BUY);
   push({ ...free, machine: { status: "stopped", origin } });
   html = render().html; all(html, ["Subscribe again on your plan page", "Open your plan page"]); none(html, BUY);
   expect(html).not.toContain("shows why and how to fix it");
@@ -158,7 +158,7 @@ it("a payment being linked says so, with its date, and asks nobody to pay again"
   const html = render().html;
   all(html, ["Personal · payment received", "Received Oct 2, 2026", "no need to pay again", "Open your plan page"]); none(html, BUY);
   push({ ...free, purchase: { state: "held" } });
-  all(render().html, ["dusk cloud · payment received", "linking your payment"]); none(render().html, BUY);
+  all(render().html, ["Duck Cloud · payment received", "linking your payment"]); none(render().html, BUY);
 });
 it("where this app can keep another account beside this one, the other email is added, with nothing signed out", async () => {
   vi.stubGlobal("window", { duskDesktop: { cloudAccount: bridge, accounts: { addCancel: vi.fn(), list: vi.fn(), onChanged: vi.fn() } } });
@@ -203,7 +203,7 @@ it("a saved sign-in that can't be read right now says the app tries again by its
   await ready({ status: "unavailable", message: "restore-failed" });
   const html = render().html;
   expect(html).toContain("This computer couldn&#x27;t open its saved cloud sign-in. Unlock your keychain, and the app tries again by itself.");
-  none(html, ["could not be read or cleared", "sign out again", "Sign out of dusk cloud, then"]);
+  none(html, ["could not be read or cleared", "sign out again", "Sign out of Duck Cloud, then"]);
 });
 it("a sign-out that could not clear the saved sign-in still asks for it", async () => {
   await ready({ status: "unavailable", message: "signout-storage-failed" });
@@ -232,13 +232,13 @@ it("on the person's own Cloud, Settings shows the plan read only, with Manage, a
   const view = () => { f.index = 0; f.effects = []; let tree: ReactNode; function Capture() { tree = CloudPlanOnCloud({ bridge: plan }); return tree; }
     return { html: renderToStaticMarkup(createElement(Capture)), nodes: nodes(tree) }; };
   view(); f.effects[0](); await flush();
-  all(view().html, ["Max active · verified by dusk cloud", "Manage in your browser"]); none(view().html, [...BUY, "switch to this computer", "Sign in again"]);
+  all(view().html, ["Max active · verified by Duck Cloud", "Manage in your browser"]); none(view().html, [...BUY, "switch to this computer", "Sign in again"]);
   view().nodes.find(node => node.type === "button" && node.props.children === "Manage in your browser")!.props.onClick!();
   await flush(); expect(plan.manage).toHaveBeenCalledExactlyOnceWith();
   plan.state.mockResolvedValueOnce({ status: "checking", tier: "pro" }); f.values = []; view(); f.effects[0](); await flush();
-  expect(view().html).toContain("Pro · checking with dusk cloud…");
+  expect(view().html).toContain("Pro · checking with Duck Cloud…");
   plan.state.mockResolvedValueOnce({ status: "signin", tier: "max" }); f.values = []; view(); f.effects[0](); await flush();
-  all(view().html, ["Max plan", "This computer needs to sign in to dusk cloud again"]); none(view().html, [...BUY, "could not complete", "switch to this computer"]);
+  all(view().html, ["Max plan", "This computer needs to sign in to Duck Cloud again"]); none(view().html, [...BUY, "could not complete", "switch to this computer"]);
   expect(view().nodes.filter(node => node.type === "button" && node.props.children === "Sign in again")).toHaveLength(1);
   view().nodes.find(node => node.type === "button" && node.props.children === "Sign in again")!.props.onClick!();
   await flush(); expect(plan.signIn).toHaveBeenCalledExactlyOnceWith();
@@ -254,10 +254,10 @@ it("on My Cloud once it is home, Settings is that app's own: the plan is managed
   const view = () => { f.index = 0; f.effects = []; let tree: ReactNode; function Capture() { tree = CloudPlanOnCloud({ bridge: plan }); return tree; }
     return { html: renderToStaticMarkup(createElement(Capture)), nodes: nodes(tree) }; };
   view(); f.effects[0](); await flush();
-  all(view().html, ["Your plan is managed on your plan page.", "Your plan, as dusk cloud verified it.", "Manage in your browser"]);
+  all(view().html, ["Your plan is managed on your plan page.", "Your plan, as Duck Cloud verified it.", "Manage in your browser"]);
   none(view().html, ["DuckBot app", "On your computer"]);
   plan.state.mockResolvedValueOnce({ status: "paid", tier: "pro", home: true }); f.values = []; view(); f.effects[0](); await flush();
-  all(view().html, ["Pro active · verified by dusk cloud", "Your plan, as dusk cloud verified it."]); none(view().html, ["On your computer"]);
+  all(view().html, ["Pro active · verified by Duck Cloud", "Your plan, as Duck Cloud verified it."]); none(view().html, ["On your computer"]);
   plan.state.mockResolvedValueOnce({ status: "none" }); f.values = []; view(); f.effects[0](); await flush();
   all(view().html, ["Your plan is managed in the DuckBot app on your computer.", "verified it for the app on your computer"]);
 });
@@ -290,11 +290,11 @@ it("while the bots move to My Cloud, says how the move goes, with nothing to ope
   vi.stubGlobal("window", { duskDesktop: { cloudAccount: bridge, cloudSendPage: { notice: vi.fn(async () => ({ ready: true, bots: [], move })), onNotice: vi.fn(() => () => {}), dismiss: vi.fn() } } });
   const moving = async () => { await ready({ ...pro, machine: { status: "ready", origin } }); f.effects[2](); await flush(); return render(); };
   let view = await moving();
-  all(view.html, ["Moving your bots to dusk cloud…", "data-cloud-moving"]);
+  all(view.html, ["Moving your bots to Duck Cloud…", "data-cloud-moving"]);
   none(view.html, [">Open the cloud</button>", "Switch back to this computer", "The cloud is ready"]);
   move = { phase: "finishing" };
   f.values = []; view = await moving();
-  all(view.html, ["Moving your bots to dusk cloud… almost there"]); none(view.html, [">Open the cloud</button>", "Switch back to this computer"]);
+  all(view.html, ["Moving your bots to Duck Cloud… almost there"]); none(view.html, [">Open the cloud</button>", "Switch back to this computer"]);
   move = undefined;
   f.values = []; view = await moving();
   all(view.html, [">Open the cloud</button>", "Switch back to this computer", "The cloud is ready"]); none(view.html, ["data-cloud-moving", "Moving"]);
@@ -503,7 +503,7 @@ it("a free trial says what happens and when, in the notice's words, with its nex
   await ready({ ...pro, entitlement: { plan: "pro", tier: "pro", status: "active", expiresAt: ENDS + 3 * DAY, version: 3 }, machine,
     trial: onTrial("ending", { deleteAt: ENDS + 3 * DAY, keep: "portal" }) });
   const html = render().html;
-  all(html, ["Pro free trial · verified by dusk cloud", "Your free trial ends on Oct 15", "Renewal is off, so the cloud stops then and its files are deleted on Oct 18.",
+  all(html, ["Pro free trial · verified by Duck Cloud", "Your free trial ends on Oct 15", "Renewal is off, so the cloud stops then and its files are deleted on Oct 18.",
     'data-cloud-trial="ending"']);
   none(html, ["Pro active", "Manage cloud subscription", ...BUY]);
   click("Subscribe to keep it"); await flush(); expect(bridge.openDashboard).toHaveBeenCalledExactlyOnceWith();
@@ -545,11 +545,11 @@ it("on My Cloud, Settings shows the trial, and its button names the trial's next
   const view = () => { f.index = 0; f.effects = []; let tree: ReactNode; function Capture() { tree = CloudPlanOnCloud({ bridge: plan }); return tree; }
     return { html: renderToStaticMarkup(createElement(Capture)), nodes: nodes(tree) }; };
   view(); f.effects[0](); await flush();
-  all(view().html, ["Pro free trial · verified by dusk cloud", "Your free trial ends on Oct 15", "Then Pro is $49/month plus tax, charged on Oct 15."]);
+  all(view().html, ["Pro free trial · verified by Duck Cloud", "Your free trial ends on Oct 15", "Then Pro is $49/month plus tax, charged on Oct 15."]);
   view().nodes.find(node => node.type === "button" && node.props.children === "Manage subscription")!.props.onClick!();
   await flush(); expect(plan.manage).toHaveBeenCalledExactlyOnceWith();
   plan.state.mockResolvedValueOnce({ status: "paid", tier: "pro" }); f.values = []; view(); f.effects[0](); await flush();
-  all(view().html, ["Pro active · verified by dusk cloud", "Manage in your browser"]); none(view().html, ["free trial", "Claude credit"]);
+  all(view().html, ["Pro active · verified by Duck Cloud", "Manage in your browser"]); none(view().html, ["free trial", "Claude credit"]);
 });
 it("Sign in is the sheet's email code when Settings hands it over; the staging Admin is marked plainly", async () => {
   const onSignIn = vi.fn();

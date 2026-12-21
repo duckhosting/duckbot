@@ -40,7 +40,7 @@ afterEach(() => {
 describe("the working mascot's face", () => {
   it("wears an expression for every mood, never the plain resting eyes while it thinks", () => {
     reduce(false);
-    const resting = stillSvgPaths("kit", { scale: 1 }).eyes;
+    const resting = stillSvgPaths("quack", { scale: 1 }).eyes;
     for (const mood of WORKING_MOODS) expect(MOOD_FACES[mood].length, mood).toBeGreaterThan(0);
     for (const face of Object.values(MOOD_FACES).flat()) expect(face.ms, "a face changes no faster than every 2 s").toBeGreaterThanOrEqual(2000);
     draw("thinking");
@@ -85,7 +85,7 @@ describe("the working mascot's face", () => {
     reduce(false);
     draw();
     expect(mascot().dataset.face).toBeUndefined();
-    expect(eyes()).toBe(stillSvgPaths("kit", { scale: 1 }).eyes);
+    expect(eyes()).toBe(stillSvgPaths("quack", { scale: 1 }).eyes);
   });
 
   it("moves the picked working line's mascot in the chat line, and keeps the plain loops where it has no mood", () => {
@@ -134,7 +134,7 @@ describe("the working mascot's face", () => {
     const left = eyes();
     expect(left).not.toBe(right);
     const xs = (d: string | null) => [...(d ?? "").matchAll(/M(-?\d+) /g)].map((m) => Number(m[1]));
-    const rest = xs(stillSvgPaths("kit", { scale: 1 }).eyes);
+    const rest = xs(stillSvgPaths("quack", { scale: 1 }).eyes);
     expect(Math.sign(Math.min(...xs(right)) - Math.min(...rest)), "it looks one way").toBe(-Math.sign(Math.min(...xs(left)) - Math.min(...rest)));
   });
 });

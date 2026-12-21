@@ -258,7 +258,7 @@ describe("Research (treg) card", () => {
 
   it("is on by default with a Cloud plan, and turns off for one bot with one patch", () => {
     fixture.config = { xResearch: { included: true } } as Partial<ConfigStatus>;
-    expect(render(makeBot())).toContain("Included with your dusk cloud plan");
+    expect(render(makeBot())).toContain("Included with your Duck Cloud plan");
     const { card, derived } = capture(makeBot());
     const toggle = card.find((node) => node.props["aria-label"] === "Let this bot use research")!;
     (toggle.props.onClick as () => void)();
@@ -314,7 +314,7 @@ describe("a bot's own server where it works", () => {
     expect(await renderField(makeBot({ computer: "local", vpsAlias: "nas-vm" }))).toContain('value="nas-vm"');
   });
 
-  it("is not offered to a viewer, on dusk cloud, when the managed policy turns VPS off, or in a draft", async () => {
+  it("is not offered to a viewer, on Duck Cloud, when the managed policy turns VPS off, or in a draft", async () => {
     expect(await renderField(makeBot({ yourAccess: "view" }))).toBe("");
     expect(await renderField(makeBot(), true)).toBe("");
     fixture.config = { cloudHome: true } as Partial<ConfigStatus>;

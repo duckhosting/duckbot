@@ -448,7 +448,7 @@ describe("workspace reconnect", () => {
     await expect(connectToWorkspace(record, token, platform, new AbortController().signal)).rejects.toMatchObject({ code: "unreachable" });
   });
 
-  it("opens a dusk cloud whose edge says it sleeps instead of calling it unreachable: no read could ever wake it", async () => {
+  it("opens a Duck Cloud whose edge says it sleeps instead of calling it unreachable: no read could ever wake it", async () => {
     const { record, token, platform } = await saved();
     record.via = [{ kind: "https", url: "https://workspace.test" }];
     const asleep = () => new Response("asleep", { status: 503, headers: { "x-dusk-cloud-power": "asleep", "retry-after": "5" } });
@@ -459,7 +459,7 @@ describe("workspace reconnect", () => {
     await expect(connectToWorkspace(record, token, platform, new AbortController().signal)).rejects.toMatchObject({ code: "unreachable" });
   });
 
-  it("says a dusk cloud whose edge answers gone was deleted, never unreachable or unpaired", async () => {
+  it("says a Duck Cloud whose edge answers gone was deleted, never unreachable or unpaired", async () => {
     const { record, token, platform } = await saved();
     record.via = [{ kind: "https", url: "https://workspace.test" }];
     const gone = () => new Response("This DuckBot was deleted.", { status: 410, headers: { "x-dusk-cloud-power": "gone" } });
@@ -537,7 +537,7 @@ describe("workspace reconnect", () => {
     expect(deleted).toEqual([`dusk-transcripts.${record.id}`]);
   });
 
-  it("replaces a dusk cloud linked again at its new address, and keeps two places that only share an address fallback", async () => {
+  it("replaces a Duck Cloud linked again at its new address, and keeps two places that only share an address fallback", async () => {
     const { record, token, platform, preferences } = await saved();
     deletedShelves();
     const store = createConnectionStore(platform);
@@ -643,13 +643,13 @@ describe("the app's own scanner reads every qr the desktop, the site or an older
     expect(readScanned(`https://dusk.bot/m/pair#address=https%3A%2F%2Fworkspace.test&token=${credential}`)).toMatchObject({ kind: "pair" });
   });
 
-  it("opens the dusk cloud log in from a cloud's qr, with its email, the https link and duskbot:// alike", () => {
+  it("opens the Duck Cloud log in from a cloud's qr, with its email, the https link and duskbot:// alike", () => {
     expect(readScanned(universalSignInLink("owner@example.test"))).toEqual({ kind: "signin", email: "owner@example.test" });
     expect(readScanned("duskbot://signin?email=owner%40example.test")).toEqual({ kind: "signin", email: "owner@example.test" });
     expect(readScanned(universalSignInLink(null))).toEqual({ kind: "signin", email: "" });
   });
 
-  it("a cloud qr with a code, or 8 typed letters, is a dusk cloud log in by code; 12 is still a computer's", () => {
+  it("a cloud qr with a code, or 8 typed letters, is a Duck Cloud log in by code; 12 is still a computer's", () => {
     expect(readScanned(universalSignInLink("owner@example.test", "ABCD-EFGH"))).toEqual({ kind: "signin", email: "owner@example.test", code: "ABCDEFGH" });
     expect(readScanned("abcd-efgh")).toEqual({ kind: "account", code: "ABCDEFGH" });
     expect(readScanned(" ABCD EFGH ")).toEqual({ kind: "account", code: "ABCDEFGH" });

@@ -22,7 +22,7 @@ const path = option("--path", "mac");
 if (!["mac", "cloud", "server"].includes(path)) throw new Error("--path is mac, cloud or server");
 // signed out, as the installed app starts now; --gate starts at the sign-in an install can still require (DUSK_REQUIRE_ACCOUNT)
 const gate = flag("--gate");
-const flow = createFlow({ name: `onboarding-${path}`, title: `onboarding (${path === "mac" ? "this Mac" : path === "cloud" ? "dusk cloud" : "own server"}, ${gate ? "signed in at the gate" : "signed out"})`,
+const flow = createFlow({ name: `onboarding-${path}`, title: `onboarding (${path === "mac" ? "this Mac" : path === "cloud" ? "Duck Cloud" : "own server"}, ${gate ? "signed in at the gate" : "signed out"})`,
   root, out, profile, email, env: gate ? { DUSK_REQUIRE_ACCOUNT: "1" } : {} });
 
 /** the app's main window sizes (electron/window-state.cjs): the default and the smallest it can be */
@@ -190,7 +190,7 @@ await runFlow(flow, async () => {
   }
 
   if (path === "cloud") {
-    await flow.step("try-cloud", "the chat's Try cloud chip opens dusk cloud", async () => {
+    await flow.step("try-cloud", "the chat's Try cloud chip opens Duck Cloud", async () => {
       await flow.clickSelector("[data-helper-step=cloud]");
       await sleep(2500);
       await shots("try-cloud");

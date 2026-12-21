@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // The first run as a funnel: the hello, then signing in (skipped when already signed in; Continue without an account
 // where the install works without one), then one AI choice (the AI already signed in here, free models, or a plan), then
-// Dusk's chat; a run on its way to dusk cloud keeps its checkout and the Cloud being made. What each step shows, where it goes, and what it saves.
+// Dusk's chat; a run on its way to Duck Cloud keeps its checkout and the Cloud being made. What each step shows, where it goes, and what it saves.
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -352,7 +352,7 @@ describe("on the desktop app", () => {
     return bridge;
   };
 
-  it("an account that already has dusk cloud: straight to its cloud, never this computer's AI grid", async () => {
+  it("an account that already has Duck Cloud: straight to its cloud, never this computer's AI grid", async () => {
     const bridge = cloudBridge({ status: "connected", account: { email: "sam@qa.dusk.test" }, clouds: [{ id: "c1", primary: true, runsOn: "cloud", status: "ready", origin: "https://c1.dusk.test" }] });
     f.state = { ...f.state, instances: [freeOpenCode, ...nothingSignedIn()] };
     desktop({ cloudAccount: bridge });
@@ -403,7 +403,7 @@ describe("on the desktop app", () => {
     onChange: (cb: () => void) => { gate.changed = cb; return () => {}; },
   });
 
-  it("signing in on a required account step to an account with dusk cloud goes on to its cloud", async () => {
+  it("signing in on a required account step to an account with Duck Cloud goes on to its cloud", async () => {
     const bridge = cloudBridge({ status: "signed-out" });
     const gate = { now: { required: true, blocked: true, status: "signed-out" }, changed: () => {} };
     desktop({ cloudAccount: bridge, accountGate: requiredGate(gate) });
@@ -469,7 +469,7 @@ describe("on the desktop app", () => {
     expect(bridge.continueInBrowser).not.toHaveBeenCalled();
   });
 
-  it("a run resumed on dusk cloud's checkout waits there, and this Mac is one press away", async () => {
+  it("a run resumed on Duck Cloud's checkout waits there, and this Mac is one press away", async () => {
     const bridge = cloudBridge({ status: "connected", account: { email: "sam@qa.dusk.test" }, clouds: [] });
     desktop({ cloudAccount: bridge });
     localStorage.setItem("dusk.onboarding.welcomeDraft", JSON.stringify({ version: WELCOME_VERSION, beat: "checkout", cloud: true }));
@@ -481,7 +481,7 @@ describe("on the desktop app", () => {
     expect(step(), "this Mac's AI choice, with no dead end").toBe("ai");
   });
 
-  it("on dusk cloud: paid in the browser, the Cloud being made, its sign-ins held, and its chat once ready", async () => {
+  it("on Duck Cloud: paid in the browser, the Cloud being made, its sign-ins held, and its chat once ready", async () => {
     const own = (status: string, extra: Record<string, unknown> = {}) => ({ status: "connected", clouds: [{ id: "c1", primary: true, runsOn: "cloud", status, origin: status === "ready" ? "https://c1.dusk.test" : null, ...extra }] });
     const bridge = cloudBridge({ status: "connected", clouds: [] });
     f.state = { ...f.state, instances: [freeOpenCode, ...nothingSignedIn()] };
@@ -530,7 +530,7 @@ describe("on the desktop app", () => {
     await press("Get started");
     expect(step()).toBe("account");
     expect(title()).toBe("Sign in to DuckBot");
-    expect(text(), "no phone in the pitch while its app is hidden").toContain("One account for your bots and dusk cloud.");
+    expect(text(), "no phone in the pitch while its app is hidden").toContain("One account for your bots and Duck Cloud.");
     expect(document.body.querySelector("[data-sign-in-legal]"), "signing in is where the terms line lives").not.toBeNull();
     expect(text(), "no price claim in the pitch").not.toContain("Free.");
     expect(button("Continue with Google")).toBeDefined();

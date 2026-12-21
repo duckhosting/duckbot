@@ -144,7 +144,7 @@ export function ComputerPanel({
   bot: Bot;
   inline?: boolean;
   visible?: boolean;
-  /** Inline, with no computer to show: offer to add one (dusk cloud). Off, it draws nothing and reports `noComputer`. */
+  /** Inline, with no computer to show: offer to add one (Duck Cloud). Off, it draws nothing and reports `noComputer`. */
   addComputer?: boolean;
   /** Inline: the screen's stage and the server's own words for a problem, for the tab's status and its Advanced. */
   onReport?: (report: InlineReport) => void;

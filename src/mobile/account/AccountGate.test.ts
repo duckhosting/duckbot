@@ -222,7 +222,7 @@ it("the sign-in screen links the terms and the privacy policy", async () => {
   await mount();
   expect(buttons()).toEqual(expect.arrayContaining(["Terms of use", "Privacy policy"]));
   await act(async () => { [...host.querySelectorAll("button")].find(button => button.textContent === "Privacy policy")!.click(); });
-  expect(platform.openExternal).toHaveBeenCalledWith("https://dusk.bot/privacy");
+  expect(platform.openExternal).toHaveBeenCalledWith("https://duckhost.top/privacy");
 });
 it("an account signed out or deleted elsewhere is dropped when the app comes back", async () => {
   save(); fetcher.mockResolvedValue(response({}));

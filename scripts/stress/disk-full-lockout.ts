@@ -1,4 +1,4 @@
-// The lockout a dusk cloud hit with its disk at 100%: a big package cache, an old temporary leftover and the person's own
+// The lockout a Duck Cloud hit with its disk at 100%: a big package cache, an old temporary leftover and the person's own
 // files filled it. Under a fake-engine fixture on a small volume (a RAM disk), every everyday action is tried at 100%:
 // send, the bot's reply, a routine run, a settings change, a sign-in, a restart (a wake), then the storage report and
 // its clean. Prints one JSON summary.
