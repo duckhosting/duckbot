@@ -6,7 +6,8 @@ import { problemLine } from "@/components/cloud-buy/SignInScreen";
 import type { CloudSignInProblem } from "@/lib/cloud-plan";
 import { t } from "@/lib/i18n";
 import type { CloudSignInStart } from "../../../electron/cloud-account.mjs";
-import { OAUTH_PROVIDERS, type OAuthProvider } from "../../../shared/account-api";
+import { OFFERED_PROVIDERS, offeredOnly } from "@/lib/offered-providers";
+import type { OAuthProvider } from "../../../shared/account-api";
 import type { SignInVerify } from "./bridge";
 
 const PILL = "flex min-h-11 w-full items-center justify-center rounded-full border border-transparent px-5 text-[14px] font-medium outline-none focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50";
@@ -45,11 +46,11 @@ export function SignIn({ emailStart, emailVerify, browser, cancelEmail, onSigned
   const [recover, setRecover] = useState(false);
   // asked once: a provider shows only once the service says it signs in, and none when it can't be asked
   const ask = useRef(options);
-  const [providers, setProviders] = useState<readonly OAuthProvider[] | null>(options ? null : OAUTH_PROVIDERS);
+  const [providers, setProviders] = useState<readonly OAuthProvider[] | null>(options ? null : OFFERED_PROVIDERS);
   useEffect(() => {
     if (!ask.current) return;
     let alive = true;
-    void ask.current().then(answer => { if (alive) setProviders(answer.providers.filter(provider => OAUTH_PROVIDERS.includes(provider))); }, () => { if (alive) setProviders([]); });
+    void ask.current().then(answer => { if (alive) setProviders(offeredOnly(answer.providers)); }, () => { if (alive) setProviders([]); });
     return () => { alive = false; };
   }, []);
   useEffect(() => { host.current?.querySelector<HTMLInputElement>("[data-autofocus]")?.focus(); }, [sent]);
@@ -88,7 +89,7 @@ export function SignIn({ emailStart, emailVerify, browser, cancelEmail, onSigned
       <div className="flex justify-center" aria-hidden="true"><MausAvatar color="green" size={80} state="idle" animated={false} personality={false} /></div>
       <div className="text-center"><h1 className="text-[24px] font-semibold tracking-tight">{t(recover ? "accountGate.cantSignIn" : "accountGate.title")}</h1><p className="mt-2 text-[14px] leading-5 text-ink-secondary">{t(recover ? "accountGate.recoverSub" : "accountGate.sub")}</p></div>
       {notice && !recover && <p role="status" className="text-[13px] text-ink-secondary">{notice}</p>}
-      {!recover && providers && providers.length > 0 && <><div className="flex flex-col gap-2">{providers.map(provider => <button key={provider} type="button" className={`${PILL} gap-2 ${marks?.[provider]?.className ?? "hover:bg-ink/[0.05]"}`} disabled={busy} onClick={() => void run(async () => { await browser(provider); })}>{marks?.[provider]?.icon}{t(provider === "google" ? "accountGate.google" : "accountGate.apple")}</button>)}</div>
+      {!recover && providers && providers.length > 0 && <><div className="flex flex-col gap-2">{providers.map(provider => <button key={provider} type="button" className={`${PILL} gap-2 ${marks?.[provider]?.className ?? "hover:bg-ink/[0.05]"}`} disabled={busy} onClick={() => void run(async () => { await browser(provider); })}>{marks?.[provider]?.icon}{t("accountGate.google")}</button>)}</div>
       <div className="flex items-center gap-3 text-[13px] text-ink-tertiary"><span className="h-px flex-1 bg-ink/10" />{t("accountGate.or")}<span className="h-px flex-1 bg-ink/10" /></div></>}
       <form onSubmit={submit} className="flex flex-col gap-3" noValidate>
         {!sent ? <><label htmlFor={`${id}-email`} className="text-[14px] text-ink-secondary">{t("cloudBuy.signIn.email")}</label>

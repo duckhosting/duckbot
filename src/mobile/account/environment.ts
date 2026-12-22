@@ -1,11 +1,11 @@
-export const PRODUCTION_ORIGIN = "https://dusk.bot";
+export const PRODUCTION_ORIGIN = "https://bot.duckhost.top";
 export const PREVIEW_ORIGIN = "https://preview.dusk.bot";
 const KEY = "dusk.mobile.environment";
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const storage = (): Store | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
 
-/** The account service a store build signs in to: dusk.bot, or the preview stack when someone testing chose it. */
+/** The account service a store build signs in to: bot.duckhost.top (DuckHost), or the preview stack when someone testing chose it. */
 export function chosenAccountOrigin(store: Store | null = storage()): string {
   return store?.getItem(KEY) === "preview" ? PREVIEW_ORIGIN : PRODUCTION_ORIGIN;
 }
@@ -15,7 +15,7 @@ export function chooseAccountOrigin(origin: string, store: Store | null = storag
   else store?.removeItem(KEY);
 }
 
-/** A short name for any account service but dusk.bot itself, so a phone on another stack always says so. */
+/** A short name for any account service but DuckHost's own, so a phone on another stack always says so. */
 export function environmentName(origin: string): string | null {
   if (origin === PRODUCTION_ORIGIN) return null;
   if (origin === PREVIEW_ORIGIN) return "Preview";

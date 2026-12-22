@@ -47,7 +47,8 @@ it("renders the title, providers and email step, and focuses the email field", a
   const html = renderToStaticMarkup(createElement(AccountGate, { bridge }));
   expect(html).toContain("Sign in to DuckBot");
   expect(html).toContain(`One account for your bots, your ${deviceWord()} and your cloud desktop.`);
-  for (const name of ["Google", "Apple"]) expect(html).toContain(`Continue with ${name}`);
+  expect(html).toContain("Continue with Google");
+  expect(html).not.toContain("Continue with Apple");
   expect(html).not.toContain("Continue with X");
   expect(html).toContain('type="email"'); expect(html).toContain("Send code");
   await mount();
@@ -55,7 +56,7 @@ it("renders the title, providers and email step, and focuses the email field", a
   expect(document.activeElement).toBe(email());
 });
 
-it.each([["Google", "google"], ["Apple", "apple"]] as const)("starts %s browser sign-in", async (name, provider) => {
+it.each([["Google", "google"]] as const)("starts %s browser sign-in", async (name, provider) => {
   await mount();
   await act(async () => button(`Continue with ${name}`).click());
   expect(bridge.browser).toHaveBeenCalledExactlyOnceWith(provider);
@@ -134,7 +135,7 @@ it("reloads when the gate stops blocking and removes its listener on unmount", a
 it("shows only the providers the account service says sign in, and none when it can't be asked", async () => {
   bridge.options = vi.fn(async () => ({ providers: ["google" as const, "apple" as const], recovery: true }));
   await mount();
-  expect(button("Continue with Google")).toBeTruthy(); expect(button("Continue with Apple")).toBeTruthy();
+  expect(button("Continue with Google")).toBeTruthy(); expect(button("Continue with Apple")).toBeUndefined();
   expect(button("Continue with X")).toBeUndefined();
   await act(async () => root?.unmount()); root = null; host.innerHTML = "";
   bridge.options = vi.fn(async () => { throw new Error("offline"); });
@@ -159,7 +160,7 @@ it("Can't sign in? sends a recovery code, says what comes, and gives plain help 
 });
 
 it("back to sign in returns to the providers and a plain code", async () => {
-  bridge.options = vi.fn(async () => ({ providers: ["apple" as const], recovery: true }));
+  bridge.options = vi.fn(async () => ({ providers: ["google" as const], recovery: true }));
   await mount();
   await act(async () => button("Can't sign in?").click());
   await act(async () => button("Back to sign in").click());

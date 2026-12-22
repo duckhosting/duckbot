@@ -7,9 +7,10 @@ import type { CloudSignInStart } from "../../../electron/cloud-account.mjs";
 import type { OAuthProvider } from "../../../shared/account-api";
 import type { UserAvatarChoice } from "../../../shared/user-avatar";
 import { SecretsLocked, usePlatform, waitForFront, type MobilePlatform } from "../platform";
-import { createMobileAccount, isAccountAuthUrl, type AppleProblem, type AccountPlaces, type AuthResult, type CloudPairResult, type ComputerActionResult, type ComputerPairResult, type MobileAccount, type MobileComputer, type MobileCloud, type MobileTeamCloud, type PhoneCodeResult } from "./account-client";
+import { createMobileAccount, isAccountAuthUrl, type AccountPlaces, type AuthResult, type CloudPairResult, type ComputerActionResult, type ComputerPairResult, type MobileAccount, type MobileComputer, type MobileCloud, type MobileTeamCloud, type PhoneCodeResult } from "./account-client";
 import { setTurnSource } from "../transport/direct-rtc";
 import { chooseAccountOrigin, chosenAccountOrigin, PREVIEW_ORIGIN, PRODUCTION_ORIGIN } from "./environment";
+import { offeredOnly } from "@/lib/offered-providers";
 import { claimFreshInstall } from "./install";
 import { signOutPhone } from "./sign-out";
 import { keepProviders, knownProviders } from "./sign-in-providers";
@@ -66,23 +67,10 @@ export function mobileAccountOrigin(native: boolean, params: URLSearchParams): s
   return chosenAccountOrigin();
 }
 
-/** The sign-in buttons a phone shows, of those the account service says work. App Store guideline 4.8: an iPhone app
- * that offers another company's sign-in offers Sign in with Apple too, so without Apple the iPhone app offers none of
- * them (the email code stays). Apple leads where it is offered. */
-export function providersFor(kind: MobilePlatform["kind"], enabled: readonly OAuthProvider[]): OAuthProvider[] {
-  if (kind !== "ios") return [...enabled];
-  return enabled.includes("apple") ? ["apple", ...enabled.filter((provider) => provider !== "apple")] : [];
-}
-
-export function appleProblemLine(problem: AppleProblem): string {
-  switch (problem) {
-    case "unavailable": return t("mobile.apple.unavailable");
-    case "signup-closed": return t("mobile.apple.signupClosed");
-    case "taken": return t("mobile.apple.taken");
-    case "rate-limited": return t("mobile.apple.rateLimited");
-    case "offline": return t("mobile.apple.offline");
-    case "failed": return t("mobile.apple.failed");
-  }
+/** The sign-in buttons a phone shows: Google only (Continue with Apple was removed), and only while the account service
+ * says it works. */
+export function providersFor(_kind: MobilePlatform["kind"], enabled: readonly OAuthProvider[]): OAuthProvider[] {
+  return offeredOnly(enabled);
 }
 
 function authProblem(result: AuthResult): string | undefined {
@@ -234,11 +222,7 @@ export function AccountGate({ children }: { children: ReactNode }) {
         },
         browser: async provider => {
           setProblem(undefined);
-          // on the iPhone, Apple signs in in the system's own sheet, not a web page
-          if (provider !== "apple" || !platform.appleSignIn) return client.oauthStart(provider);
-          const result = await client.appleNative();
-          if (result.outcome === "signed-in") signedIn();
-          else if (result.outcome !== "canceled") setProblem(appleProblemLine(result.outcome));
+          return client.oauthStart(provider);
         },
         problem, signedIn: () => { signedIn(); setProblem(undefined); },
       },

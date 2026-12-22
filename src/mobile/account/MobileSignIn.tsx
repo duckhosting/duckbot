@@ -14,7 +14,7 @@ import { ErrorLine, FIELD, HEADLINE, LINE, PRIMARY, QUIET, TONAL } from "../onbo
 import { useMobileAccount } from "./AccountGate";
 import { MARKS } from "./marks";
 
-const PROVIDER_LABEL = { apple: "accountGate.apple", google: "accountGate.google" } as const;
+const PROVIDER_LABEL: Partial<Record<OAuthProvider, Parameters<typeof t>[0]>> = { google: "accountGate.google" };
 const CODE_LENGTH = 8;
 
 const sameProviders = (a: readonly OAuthProvider[], b: readonly OAuthProvider[]) => a.length === b.length && a.every((provider, index) => provider === b[index]);
@@ -100,7 +100,7 @@ export function MobileSignIn({ onSignedIn, initialEmail = "" }: { onSignedIn: ()
           {providers.map((provider) => (
             <button key={provider} type="button" disabled={busy} className={TONAL}
               onClick={() => void continueWith(provider)}>
-              {MARKS[provider]}{t(PROVIDER_LABEL[provider])}
+              {MARKS[provider]}{t(PROVIDER_LABEL[provider] ?? "accountGate.google")}
             </button>
           ))}
           <div aria-hidden className="my-1.5 flex items-center gap-3 text-[14px] text-ink-tertiary"><span className="h-px flex-1 bg-ink/[0.08]" />{t("accountGate.or")}<span className="h-px flex-1 bg-ink/[0.08]" /></div>

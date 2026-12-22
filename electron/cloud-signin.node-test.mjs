@@ -255,7 +255,7 @@ test("the app's sign-in link: PKCE start address, strict link reading, the servi
   assert.deepEqual(["oauth_denied", "oauth_expired", "signup_closed", "identity_taken", "oauth_failed", "anything"].map(linkFailure),
     ["signin-cancelled", "enrollment-expired", "signup-closed", "identity-taken", "signin-failed", "signin-failed"]);
   assert.deepEqual(parseProviders({ v: 1, recovery: true, providers: [{ id: "apple", enabled: true }, { id: "google", enabled: true }, { id: "x", enabled: false, comingSoon: true }, { id: "other", enabled: true }] }),
-    { providers: ["google", "apple"], recovery: true });
+    { providers: ["google"], recovery: true }, "Apple is never offered, even when the service says it is on");
   for (const bad of [null, {}, { v: 2, providers: [] }, { v: 1 }]) assert.deepEqual(parseProviders(bad), { providers: [], recovery: false });
 });
 
@@ -283,11 +283,11 @@ test("one tap: the browser comes back through the link and this computer is sign
 test("one tap: a link after ten minutes or a refused code ends the sign-in plainly; a service without providers leaves only the code", async t => {
   const f = await fixture(t, { appLinks: true });
   assert.deepEqual(await f.client.signInOptions(), { providers: [], recovery: false });
-  await f.client.begin(null, { provider: "apple" });
+  await f.client.begin(null, { provider: "google" });
   let state = new URL(f.browsers.at(-1)).searchParams.get("state");
   f.now += 600_001;
   assert.deepEqual((await f.client.finishLink(`duskbot://auth?code=${"C".repeat(43)}&state=${state}`)).state, { status: "signed-out", message: "enrollment-expired" });
-  await f.client.begin(null, { provider: "apple" });
+  await f.client.begin(null, { provider: "google" });
   state = new URL(f.browsers.at(-1)).searchParams.get("state");
   f.challenge = "not-this-one";
   const refused = await f.client.finishLink(`duskbot://auth?code=${"C".repeat(43)}&state=${state}`);

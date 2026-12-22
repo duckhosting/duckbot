@@ -1,5 +1,5 @@
-// Signing in to a DuckBot account, as one step of the first run: Google (and any other provider the account service
-// offers) in the browser, or an emailed one-time code. The attempt and the token stay in main (funnel-account.ts).
+// Signing in to a DuckBot account, as one step of the first run: Continue with Google in the browser (the only
+// provider DuckBot offers), or an emailed one-time code. The attempt and the token stay in main (funnel-account.ts).
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactElement } from "react";
 import { phoneAppEnabled } from "@/lib/feature-flags";
 import { Check, LoaderCircle } from "../../icons";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { useDesktopCapabilities } from "@/components/DesktopCapabilities";
 import { t } from "@/lib/i18n";
 import { accountSignIn, type AccountSignInMethod, type AccountSignInVia } from "@/lib/product-events";
+import { offeredOnly } from "@/lib/offered-providers";
 import type { OAuthProvider } from "../../../shared/account-api";
 import type { CloudSignInStart } from "../../../electron/cloud-account.mjs";
 import type { FunnelAccount, FunnelAccountState } from "./funnel-account";
@@ -27,19 +28,10 @@ function GoogleMark() {
   );
 }
 
-// the official marks, in the text colour: black on light, white on dark, as Apple's and X's guidelines ask
-function AppleMark() {
-  return (
-    <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-      <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
-    </svg>
-  );
-}
+const PROVIDER_MARK: Partial<Record<OAuthProvider, () => ReactElement>> = { google: GoogleMark };
 
-const PROVIDER_MARK: Record<OAuthProvider, () => ReactElement> = { google: GoogleMark, apple: AppleMark };
-
-const PROVIDER_LABEL: Record<OAuthProvider, Parameters<typeof t>[0]> = {
-  google: "funnel.account.google", apple: "funnel.account.apple",
+const PROVIDER_LABEL: Partial<Record<OAuthProvider, Parameters<typeof t>[0]>> = {
+  google: "funnel.account.google",
 };
 
 /** how often the account is read again while the website's first steps are open, beside main's own watch */
@@ -63,7 +55,7 @@ export function AccountStep({ account, known, onDone, onSkip }: {
   const id = useId();
   const host = useRef<HTMLDivElement>(null);
   // every sign-in shows from the first frame; the service's own list only takes away one it doesn't offer
-  const [providers, setProviders] = useState<readonly OAuthProvider[]>(account.initialProviders);
+  const [providers, setProviders] = useState<readonly OAuthProvider[]>(() => offeredOnly(account.initialProviders));
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState<Extract<CloudSignInStart, { outcome: "sent" }> | null>(null);
   const [code, setCode] = useState("");
@@ -98,7 +90,7 @@ export function AccountStep({ account, known, onDone, onSkip }: {
     let alive = true;
     void account.providers().then((list) => {
       if (!alive) return;
-      setProviders((shown) => (refineProviders(shown, list)));
+      setProviders((shown) => (refineProviders(shown, offeredOnly(list))));
     }, () => {});
     return () => { alive = false; };
   }, [account]);
@@ -241,8 +233,8 @@ export function AccountStep({ account, known, onDone, onSkip }: {
                     accountSignIn("handoff", { method: provider, via: "browser" });
                   })}
                   className={cn(TILE, "flex min-h-11 w-full items-center justify-center gap-2.5 px-5 text-[14px] text-ink disabled:opacity-50")}>
-                  {(() => { const Mark = PROVIDER_MARK[provider]; return <Mark />; })()}
-                  {t(PROVIDER_LABEL[provider])}
+                  {(() => { const Mark = PROVIDER_MARK[provider]; return Mark ? <Mark /> : null; })()}
+                  {t(PROVIDER_LABEL[provider] ?? "funnel.account.google")}
                 </button>
               ))}
               <p className="py-1 text-center text-[12px] leading-4 text-ink-tertiary">{t("funnel.account.or")}</p>

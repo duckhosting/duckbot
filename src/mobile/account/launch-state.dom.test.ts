@@ -19,7 +19,7 @@ import { PREVIEW_ORIGIN } from "./environment";
 vi.mock("@/components/Avatar", () => ({ MausAvatar: () => createElement("span") }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const ACCOUNT = "https://dusk.bot";
+const ACCOUNT = "https://bot.duckhost.top";
 const CLOUD = "https://d0123456789abcdef0123.dusk.bot";
 const person = { id: "person", email: "person@example.com" };
 const accountToken = `omc_${"t".repeat(43)}`;

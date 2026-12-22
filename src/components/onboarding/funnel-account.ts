@@ -1,7 +1,8 @@
 // The funnel's DuckBot account sign-in, over whichever bridge this window has: the account gate's (which knows the
 // providers the account service offers) or the cloud account's. Both keep the attempt and the token in main.
 import type { CloudSignInStart } from "../../../electron/cloud-account.mjs";
-import { OAUTH_PROVIDERS, type OAuthProvider } from "../../../shared/account-api";
+import type { OAuthProvider } from "../../../shared/account-api";
+import { OFFERED_PROVIDERS, offeredOnly } from "@/lib/offered-providers";
 import type { SignInVerify } from "../account-gate/bridge";
 
 export interface FunnelAccountState {
@@ -64,11 +65,11 @@ export function funnelAccount(desktop: Window["duskDesktop"] = window.duskDeskto
           browser: view.status === "connecting" && Boolean(view.browser || view.enrollment), ...(view.status === "connecting" && view.magic ? { magic: view.magic } : {}),
           ...(website ? { website } : {}) };
       },
-      initialProviders: OAUTH_PROVIDERS,
+      initialProviders: OFFERED_PROVIDERS,
       providers: async () => {
-        if (!gate.options) return [...OAUTH_PROVIDERS];
+        if (!gate.options) return [...OFFERED_PROVIDERS];
         const answer = await gate.options();
-        return answer.providers.filter((provider) => OAUTH_PROVIDERS.includes(provider));
+        return offeredOnly(answer.providers);
       },
       emailStart: (email) => gate.signInStart(email),
       emailVerify: (code) => gate.signInVerify(code),

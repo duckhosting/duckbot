@@ -26,7 +26,7 @@ vi.mock("../connection/pair", async (original) => ({
 }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const origin = "https://dusk.bot";
+const origin = "https://bot.duckhost.top";
 const account = { id: "person", email: "person@example.com" };
 const token = `omc_${"t".repeat(43)}`;
 const response = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });

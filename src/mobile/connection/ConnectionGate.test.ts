@@ -227,7 +227,7 @@ it("a Duck Cloud asleep at launch opens on its chats and is woken, never the can
 describe("two accounts, each with its own Duck Cloud", () => {
   const cloudOrigin = "https://d2222222222222222222b.dusk.bot";
   const tokenOf = (who: string) => `omc_${who[0]!.repeat(43)}`;
-  const kept = (id: string) => ({ origin: "https://dusk.bot", token: tokenOf(id), expiresAt: Date.now() + 86_400_000, deviceId: "phone", account: { id, email: `${id}@example.com` } });
+  const kept = (id: string) => ({ origin: "https://bot.duckhost.top", token: tokenOf(id), expiresAt: Date.now() + 86_400_000, deviceId: "phone", account: { id, email: `${id}@example.com` } });
   const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
   let secrets: Map<string, string>;
   const asked = (path: string) => fetcher.mock.calls.filter(([input]) => String(input).endsWith(path));
@@ -329,7 +329,7 @@ it("switching or opening another place works while a retry is still in flight", 
 
 it("when signed in, opening another place from the unreachable screen shows the account's places", async () => {
   vi.stubEnv("VITE_DUSK_ALLOW_SIGNED_OUT", ""); vi.stubEnv("VITE_DUSK_ACCOUNT_ORIGIN", "");
-  const kept = { origin: "https://dusk.bot", token: `omc_${"a".repeat(43)}`, expiresAt: Date.now() + 86_400_000, deviceId: "phone", account: { id: "alice", email: "alice@example.com" } };
+  const kept = { origin: "https://bot.duckhost.top", token: `omc_${"a".repeat(43)}`, expiresAt: Date.now() + 86_400_000, deviceId: "phone", account: { id: "alice", email: "alice@example.com" } };
   const secrets = new Map([["token.mac", "mac-token"], ["dusk.account", JSON.stringify(kept)]]);
   prefs = new Map([["dusk.mobile.connections.v1", JSON.stringify([record("mac", "Studio Mac")])], ["dusk.mobile.active.v1", "mac"], ["dusk.mobile.installed", "1"]]);
   platform = { ...platform, native: true, kind: "android",
@@ -371,8 +371,8 @@ it("restores a held universal pairing QR after a service-switch reload", async (
     grant: { id: "g-pc", secret: "s3cret", expiresAt: Date.now() + 600_000 },
     via: [{ kind: "https", url: "https://pc.example.test" }],
   };
-  const qr = universalPairLink(mobileLinkUrl(linkPayload), "ABCD-EFGH-JKLM", { code: "WXYZQRST", email: "owner@example.test", serviceOrigin: "https://dusk.bot" });
-  holdSignInForService("https://dusk.bot", qr);
+  const qr = universalPairLink(mobileLinkUrl(linkPayload), "ABCD-EFGH-JKLM", { code: "WXYZQRST", email: "owner@example.test", serviceOrigin: "https://bot.duckhost.top" });
+  holdSignInForService("https://bot.duckhost.top", qr);
   prefs = new Map();
   platform = { ...platform, native: true, onAppUrl: () => () => {} };
   await mount(); await settle();

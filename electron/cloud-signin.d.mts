@@ -13,7 +13,7 @@ export declare const APP_START: string;
 export declare const APP_TOKEN: string;
 export declare const APP_PROVIDERS: string;
 export declare const APP_LINK: string;
-export type CloudLinkProvider = "google" | "apple" | "x";
+export type CloudLinkProvider = "google";
 export declare const LINK_PROVIDERS: readonly CloudLinkProvider[];
 export declare const LINK_MS: number;
 export declare function isAppLink(value: unknown): boolean;

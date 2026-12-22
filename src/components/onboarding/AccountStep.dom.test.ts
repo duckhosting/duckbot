@@ -43,7 +43,7 @@ it("signed in, Use a different account signs out and shows the sign-in choices a
   await act(async () => change.click());
   expect(account.signOut).toHaveBeenCalledOnce();
   expect(host.querySelector("[data-funnel-provider=google]")).not.toBeNull();
-  expect(host.querySelector("[data-funnel-provider=apple]")).not.toBeNull();
+  expect(host.querySelector("[data-funnel-provider=apple]")).toBeNull();
   expect(host.querySelector("input[type=email]")).not.toBeNull();
   expect(host.textContent).not.toContain("ada@example.com");
   await act(async () => root.unmount());

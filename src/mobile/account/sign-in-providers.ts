@@ -1,14 +1,15 @@
-import { OAUTH_PROVIDERS, type OAuthProvider } from "../../../shared/account-api";
+import type { OAuthProvider } from "../../../shared/account-api";
+import { OFFERED_PROVIDERS, offeredOnly } from "@/lib/offered-providers";
 
 const KEY = "dusk.mobile.signInProviders";
 
-/** The providers the account service last said were on; every one before it has ever answered on this phone. */
+/** The offered providers the account service last said were on; Google before it has ever answered on this phone. */
 export function knownProviders(): readonly OAuthProvider[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    if (Array.isArray(value)) return OAUTH_PROVIDERS.filter((provider) => value.includes(provider));
+    if (Array.isArray(value)) return offeredOnly(OFFERED_PROVIDERS.filter((provider) => value.includes(provider)));
   } catch { /* storage off or unreadable */ }
-  return OAUTH_PROVIDERS;
+  return [...OFFERED_PROVIDERS];
 }
 
 export function keepProviders(enabled: readonly OAuthProvider[]): void {

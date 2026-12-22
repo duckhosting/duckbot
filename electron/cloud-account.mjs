@@ -12,7 +12,7 @@ import { APP_PROVIDERS, APP_TOKEN, cleanCode, cleanEmail, LINK_MS, LINK_PROVIDER
 import { TRAIL_HEADER, newTrailId, trail, trailError } from "./trail.mjs";
 import { artifactsServerGrant, artifactsToken } from "./artifacts-account.mjs";
 
-export const CLOUD_ORIGIN = "https://dusk.bot";
+export const CLOUD_ORIGIN = "https://bot.duckhost.top";
 /** The staging Admin (Dodo test mode, real test Clouds): a fixed address, on only with DUSK_CLOUD_STAGING=1. */
 export const STAGING_CLOUD_ORIGIN = "https://preview.dusk.bot";
 /** Which Admin this app signs in to, and the files that depend on it (the sign-in, saved servers with the Cloud's
@@ -500,7 +500,7 @@ export function createCloudAccountClient({ store, openBrowser, platform, deviceN
         !desktopApprovalLink(result.verificationUriComplete, origin, result.userCode) || !Number.isSafeInteger(result.expiresIn) || result.expiresIn < 1 || result.expiresIn > MAX_ENROLL_SECONDS ||
         !Number.isSafeInteger(result.interval) || result.interval < 5 || result.interval > 60) throw new Error("Invalid Cloud authorization.");
       const next = "";
-      pending = { deviceCode: result.deviceCode, userCode: result.userCode, approval: result.verificationUriComplete, verificationUri: ["google", "apple"].includes(provider) ? `${origin}/v1/auth/oauth/${provider}/start?next=${encodeURIComponent(`/cloud/desktop?code=${result.userCode}`)}` : `${result.verificationUriComplete}${next}`, expiresAt: now() + result.expiresIn * 1000, interval: result.interval * 1000 };
+      pending = { deviceCode: result.deviceCode, userCode: result.userCode, approval: result.verificationUriComplete, verificationUri: LINK_PROVIDERS.includes(provider) ? `${origin}/v1/auth/oauth/${provider}/start?next=${encodeURIComponent(`/cloud/desktop?code=${result.userCode}`)}` : `${result.verificationUriComplete}${next}`, expiresAt: now() + result.expiresIn * 1000, interval: result.interval * 1000 };
       publish({ status: "connecting", enrollment: { userCode: result.userCode, expiresAt: pending.expiresAt }, ...(magic ? { magic } : {}) });
       // a magic link: the person opens it from their mail, so no page opens here
       if (!magic) await openBrowser(pending.verificationUri);

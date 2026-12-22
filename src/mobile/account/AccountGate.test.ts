@@ -13,7 +13,7 @@ vi.mock("@/components/Avatar", () => ({ MausAvatar: () => createElement("span") 
 let host: HTMLDivElement, root: Root | null;
 let platform: MobilePlatform, secrets: Map<string, string>, prefs: Map<string, string>, listener: ((url: string) => boolean) | undefined, resume: (() => void) | undefined;
 let fetcher: ReturnType<typeof vi.fn<typeof fetch>>;
-const origin = "https://dusk.bot";
+const origin = "https://bot.duckhost.top";
 const account = { id: "person", email: "person@example.com" };
 const token = `omc_${"t".repeat(43)}`;
 const response = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
@@ -155,9 +155,9 @@ it("says a wrong code next to the code field, in the danger colour", async () =>
 const providers = (...enabled: string[]) => response({ v: 1, signupOpen: true, providers: ["google", "apple", "x"].map(id => ({ id, enabled: enabled.includes(id), comingSoon: false })) });
 const buttons = () => [...host.querySelectorAll("button")].map(button => button.textContent ?? "");
 
-it("an iPhone offers another company's sign-in only beside Sign in with Apple, and Apple leads", () => {
-  expect(providersFor("ios", ["google", "apple"])).toEqual(["apple", "google"]);
-  expect(providersFor("ios", ["google"])).toEqual([]);
+it("offers only Continue with Google on every phone, and nothing the service has not switched on", () => {
+  expect(providersFor("ios", ["google", "apple"])).toEqual(["google"]);
+  expect(providersFor("ios", ["apple"])).toEqual([]);
   expect(providersFor("ios", [])).toEqual([]);
   expect(providersFor("android", ["google"])).toEqual(["google"]);
 });
@@ -165,7 +165,7 @@ it("shows only the sign-in buttons the service has switched on, all with the sam
   fetcher.mockResolvedValue(providers("google", "apple"));
   await mount();
   const shown = [...host.querySelectorAll("button")].filter(button => button.textContent?.startsWith("Continue with"));
-  expect(shown.map(button => button.textContent)).toEqual(["Continue with Apple", "Continue with Google"]);
+  expect(shown.map(button => button.textContent)).toEqual(["Continue with Google"]);
   expect(new Set(shown.map(button => button.className)).size).toBe(1);
 });
 const continueButtons = () => buttons().filter(text => text.startsWith("Continue with"));
@@ -175,19 +175,19 @@ const later = () => { let answer!: (value: Response) => void; fetcher.mockReturn
 it("shows the sign-in buttons on the first frame, before the service has answered", async () => {
   later();
   await mount(); heading();
-  expect(continueButtons()).toEqual(["Continue with Apple", "Continue with Google"]);
+  expect(continueButtons()).toEqual(["Continue with Google"]);
   platform.kind = "android";
   await act(async () => root?.unmount()); await mount();
-  expect(continueButtons()).toEqual(["Continue with Google", "Continue with Apple"]);
+  expect(continueButtons()).toEqual(["Continue with Google"]);
 });
 it("hides a button only once the service says it is off, and starts from that answer next time", async () => {
   const answer = later();
   await mount();
   await answer(providers("apple"));
-  expect(continueButtons()).toEqual(["Continue with Apple"]);
+  expect(continueButtons()).toEqual([]);
   await act(async () => root?.unmount());
   later(); await mount();
-  expect(continueButtons()).toEqual(["Continue with Apple"]);
+  expect(continueButtons()).toEqual([]);
 });
 it("a tap before the service answers waits for it, and goes on only to a sign-in that is on", async () => {
   platform.kind = "android";
@@ -203,15 +203,15 @@ it("a tap on a sign-in the service turned off opens nothing and the button goes"
   platform.kind = "android";
   const answer = later();
   await mount();
-  await press("Continue with Apple");
-  await answer(providers("google"));
+  await press("Continue with Google");
+  await answer(providers("apple"));
   expect(platform.openExternal).not.toHaveBeenCalled();
-  expect(continueButtons()).toEqual(["Continue with Google"]);
+  expect(continueButtons()).toEqual([]);
 });
 it("keeps the buttons while the service cannot be reached, and a tap says so instead of opening a dead page", async () => {
   fetcher.mockRejectedValue(new TypeError("offline"));
   await mount(); heading();
-  expect(continueButtons()).toEqual(["Continue with Apple", "Continue with Google"]);
+  expect(continueButtons()).toEqual(["Continue with Google"]);
   await press("Continue with Google");
   expect(platform.openExternal).not.toHaveBeenCalled();
   expect(host.querySelector("[role=alert]")).not.toBeNull();
@@ -254,12 +254,4 @@ it("finishes a cold-launch auth link through StrictMode effect replay", async ()
   fetcher.mockResolvedValue(response({ cloudContractVersion: 1, accessToken: token, expiresAt: Date.now() + 60_000, device: { id: "phone" }, account }));
   await mount(createElement(function Child() { return createElement("p", null, useMobileAccount()?.account?.email ?? "none"); }), true);
   expect(host.textContent).toBe(account.email); expect(fetcher).toHaveBeenCalledOnce(); expect(closeBrowser).toHaveBeenCalled();
-});
-
-it("says every Sign in with Apple problem in its own words", async () => {
-  const { appleProblemLine } = await import("./AccountGate");
-  const lines = (["failed", "unavailable", "signup-closed", "taken", "rate-limited", "offline"] as const).map(appleProblemLine);
-  expect(new Set(lines).size).toBe(lines.length);
-  // full sentences on the phone read in sentence case (src/locales/sentence-case.test.ts)
-  for (const line of lines) expect(line).toMatch(/^[A-Z]/);
 });
