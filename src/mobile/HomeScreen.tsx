@@ -77,7 +77,7 @@ export function lastAt(owner: Bot | Group): number {
   return lastPreviewable(sidebarPreviewMessages(owner))?.at ?? owner.tasks?.reduce((max, task) => Math.max(max, task.createdAt ?? 0), 0) ?? 0;
 }
 
-/** Grok's home: a few round buttons floating over the top, the pinned bots big, then every chat as a plain row. */
+/** The home list: the Chief of Staff first under Main chat, then every other chat as a plain row under Other chats. */
 export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpenChat: (id: string) => void; onOpenSheet: OpenSheet; activeId?: string | null }) {
   const { state, dispatch } = useStore();
   const connection = useContext(ActiveConnection);
@@ -129,13 +129,13 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
   const scrollRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState<{ entry: Entry; rect: DOMRect; pinnedTile: boolean; source: HTMLElement | null } | null>(null);
+  const [menu, setMenu] = useState<{ entry: Entry; rect: DOMRect; source: HTMLElement | null } | null>(null);
   const [reordering, setReordering] = useState(false);
   const [moving, setMoving] = useState<Bot | null>(null);
   const mayMove = useMayMoveBots();
 
   const kept = useRef(new Map<string, Entry>());
-  const { pinned, pinnedEntries, entries, alwaysFirstTileId } = useMemo(() => {
+  const { mainChat, entries, alwaysFirstTileId } = useMemo(() => {
     const previous = kept.current;
     const next = new Map<string, Entry>();
     const keep = <T extends Entry>(entry: T): T => {
@@ -147,11 +147,11 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
     };
     const parts = partitionSidebarBots(state.bots);
     const { primary } = withPrimaryTile(parts, state.bots.find((bot) => bot.defaultBot && !bot.hidden)?.id);
-    const top = [...(primary ? [primary] : []), ...parts.pinnedBots.filter((bot) => bot.id !== primary?.id)];
-    const topIds = new Set(top.map((bot) => bot.id));
-    const visible = state.bots.filter((bot) => !bot.hidden && !topIds.has(bot.id) && (parts.unsectionedBots.includes(bot) || parts.sectionedBots.includes(bot) || parts.sectionChiefs.includes(bot)));
+    // The main chat leads the list in its own Main chat group; every other bot and group chat sits under Other chats.
+    const others = [...parts.pinnedBots, ...parts.sectionChiefs, ...parts.sectionedBots, ...parts.unsectionedBots]
+      .filter((bot) => bot.id !== primary?.id);
     const rows: Entry[] = [
-      ...visible.map((bot): Entry => ({ kind: "bot", id: bot.id, bot, at: lastAt(bot), preview: botPreview(bot, sidebarPreviewMessages(bot), state.instances), unread: botShowsUnread(bot) })),
+      ...others.map((bot): Entry => ({ kind: "bot", id: bot.id, bot, at: lastAt(bot), preview: botPreview(bot, sidebarPreviewMessages(bot), state.instances), unread: botShowsUnread(bot) })),
       ...state.groups.map((group): Entry => {
         const members = state.bots.filter((bot) => group.memberIds.includes(bot.id));
         return { kind: "group", id: group.id, group, members, at: lastAt(group), preview: groupPreview(group, state.bots, state.instances), unread: Boolean(group.unread) };
@@ -159,10 +159,10 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
     ];
     // bots keep the saved order the desktop's sidebar uses; group chats, which have none, follow by their newest message
     rows.sort((a, b) => (a.kind === "group" ? 1 : 0) - (b.kind === "group" ? 1 : 0) || (a.kind === "group" && b.kind === "group" ? b.at - a.at : 0));
-    const tiles = top.map((bot) => keep(botEntry(bot, state.instances)));
+    const main = primary ? keep(botEntry(primary, state.instances)) : null;
     const listed = rows.map(keep);
     kept.current = next;
-    return { pinned: top, pinnedEntries: tiles, entries: listed, alwaysFirstTileId: primary?.id ?? null };
+    return { mainChat: main, entries: listed, alwaysFirstTileId: primary?.id ?? null };
   }, [state.bots, state.groups, state.instances]);
 
   const folderOrder = useFolderOrder();
@@ -182,7 +182,7 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
     const { botDrag: drag, botDragging } = drops.row(entry.id);
     return drag ? { "data-bot-reorder-row": entry.id, ...drag.row(entry.id), className: botRowDropClass(botDragging) } : {};
   };
-  useListFlip(listRef, `${pinned.length}|${folders.map((folder) => `${folder.name}:${folding.collapsed(folder.name) ? "-" : folder.entries.map((entry) => entry.id).join(",")}`).join("|")}|${loose.map((entry) => entry.id).join(",")}`);
+  useListFlip(listRef, `${mainChat?.id ?? ""}|${folders.map((folder) => `${folder.name}:${folding.collapsed(folder.name) ? "-" : folder.entries.map((entry) => entry.id).join(",")}`).join("|")}|${loose.map((entry) => entry.id).join(",")}`);
   // the loader hops away as the chats arrive under it; it never comes back once gone
   const shown = dataShown(state);
   const waking = useSavedListWaking(state.source === "saved");
@@ -194,7 +194,7 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
     if (el && sawLoader.current) { sawLoader.current = false; revealOnce(el); }
   }, []);
 
-  const primary = pinned[0];
+  const primary = mainChat?.kind === "bot" ? mainChat.bot : undefined;
 
   const actionsFor = useCallback((entry: Entry): ContextAction[] => {
     // the desktop app already opens these links (electron/chat-link.mjs), so the phone hands it the same ones
@@ -224,7 +224,7 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
     cancel: () => hold.cancel(),
   })), [hold]);
 
-  const openMenu = useCallback((entry: Entry, rect: DOMRect, source: HTMLElement | null, pinnedTile = false) => setMenu({ entry, rect, pinnedTile, source }), []);
+  const openMenu = useCallback((entry: Entry, rect: DOMRect, source: HTMLElement | null) => setMenu({ entry, rect, source }), []);
 
   const systemBar = useNativeBar(BAR_RANK.home, platform.chrome ? {
     status: liveNotice ? connectionNoticeLabel(liveNotice, live.trying) : undefined,
@@ -265,76 +265,74 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
               action={failedCard.action === "update" ? { label: t("mobile.update.button"), onClick: () => void platform.openExternal(storeUrl(platform.kind)) }
                 : { label: t("mobile.home.retry"), icon: <RotateCcw size={17} aria-hidden />, onClick: retryLoad }}
               secondary={failedCard.action === "update" ? { label: t("mobile.home.retry"), onClick: retryLoad } : undefined} />}
-            {!shown || !listIn ? null : pinned.length + entries.length === 0 ? (
+            {!shown || !listIn ? null : !mainChat && entries.length === 0 ? (
               <EmptyState mascot="blue" className="pt-20" title={t("mobile.home.emptyTitle")} body={t("mobile.home.emptyBody")}
                 action={{ label: t("mobile.home.emptyAction"), icon: <Plus size={18} aria-hidden />, onClick: () => onOpenSheet({ kind: "create" }) }} />
             ) : (
               <div ref={reveal}>
-                {pinned.length > 0 && (
-                  <section aria-labelledby="home-pinned">
-                  <h2 id="home-pinned" className="px-5 pb-1 text-[15px] text-ink-secondary">{t("sidebar.section.pinned")}</h2>
-                  <div className="flex flex-wrap justify-center gap-y-2 px-3 pb-2 pt-1">
-                    {pinnedEntries.map((entry) => (
-                      <div key={entry.id} className="flex w-1/3 justify-center">
-                        <PinnedTile entry={entry} onOpen={onOpenChat} onMenu={openMenu} native={native} />
-                      </div>
-                    ))}
-                  </div>
+                {mainChat && (
+                  <section data-home-main-chat="" aria-labelledby="home-main-chat">
+                    <h2 id="home-main-chat" className="px-5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">{t("sidebar.section.mainChat")}</h2>
+                    <ul role="list" aria-label={t("sidebar.section.mainChat")} className="px-2">
+                      <li data-flip-key={mainChat.id}>
+                        <HomeRow entry={mainChat} onOpen={onOpenChat} onMenu={openMenu} native={native} active={mainChat.id === activeId} />
+                      </li>
+                    </ul>
                   </section>
                 )}
-                {entries.length > 0 ? (
-                  <>
-                  {folders.map((folder) => {
-                    const open = reordering || !folding.collapsed(folder.name);
-                    return (
-                      <section key={`folder:${folder.name}`} data-home-folder={folder.name} {...dropZone(userSectionId(folder.name))}
-                        className={cn(folderDrag.lifted === folder.name && "relative z-20 rounded-[18px] bg-composer shadow-(--shadow-popover)")}>
-                        {reordering ? (
-                          <h2 data-home-folder-handle={folder.name} data-no-swipe="" {...folderDrag.heading(folder.name)}
-                            className="flex min-h-11 w-full select-none items-center gap-1.5 ps-5 pe-2 pt-2 text-left text-[15px] font-normal text-ink-secondary [touch-action:pan-y]">
-                            <span className="min-w-0 flex-1 truncate">{folder.name}</span>
-                            <span aria-hidden className="flex size-11 shrink-0 items-center justify-center text-ink-tertiary"><GripVertical size={20} /></span>
-                          </h2>
-                        ) : (
-                        <button type="button" aria-expanded={open} onClick={() => folding.toggle(folder.name)}
-                          className="flex min-h-11 w-full items-center gap-1.5 px-5 pt-2 text-left text-[15px] text-ink-secondary">
-                          <span className="min-w-0 truncate">{folder.name}</span>
-                          <ChevronDown aria-hidden size={14} className={cn("shrink-0 transition-transform duration-150 ease-[ease] motion-reduce:transition-none", !open && "-rotate-90")} />
-                          {!open && folder.unread > 0 && <span className="ms-auto rounded-full bg-ink px-2 text-[12px] leading-5 text-app">{t("mobile.home.folderUnread", { count: folder.unread })}</span>}
-                        </button>
-                        )}
-                        {open && (
-                          <ul role="list" aria-label={folder.name} className="px-2">
-                            {folder.entries.map((entry) => (
+                {mainChat && <div role="separator" data-home-main-divider="" className="mx-5 my-2 h-px bg-hairline" />}
+                <section data-home-other-chats="" aria-labelledby="home-other-chats">
+                  <h2 id="home-other-chats" className="px-5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">{t("sidebar.section.otherChats")}</h2>
+                  {entries.length === 0 ? (
+                    <p className="px-5 pb-2 text-[13px] leading-[18px] text-ink-secondary">{t("sidebar.section.otherChatsEmpty")}</p>
+                  ) : (
+                    <>
+                      {folders.map((folder) => {
+                        const open = reordering || !folding.collapsed(folder.name);
+                        return (
+                          <section key={`folder:${folder.name}`} data-home-folder={folder.name} {...dropZone(userSectionId(folder.name))}
+                            className={cn(folderDrag.lifted === folder.name && "relative z-20 rounded-[18px] bg-composer shadow-(--shadow-popover)")}>
+                            {reordering ? (
+                              <h2 data-home-folder-handle={folder.name} data-no-swipe="" {...folderDrag.heading(folder.name)}
+                                className="flex min-h-11 w-full select-none items-center gap-1.5 ps-5 pe-2 pt-2 text-left text-[15px] font-normal text-ink-secondary [touch-action:pan-y]">
+                                <span className="min-w-0 flex-1 truncate">{folder.name}</span>
+                                <span aria-hidden className="flex size-11 shrink-0 items-center justify-center text-ink-tertiary"><GripVertical size={20} /></span>
+                              </h2>
+                            ) : (
+                            <button type="button" aria-expanded={open} onClick={() => folding.toggle(folder.name)}
+                              className="flex min-h-11 w-full items-center gap-1.5 px-5 pt-2 text-left text-[15px] text-ink-secondary">
+                              <span className="min-w-0 truncate">{folder.name}</span>
+                              <ChevronDown aria-hidden size={14} className={cn("shrink-0 transition-transform duration-150 ease-[ease] motion-reduce:transition-none", !open && "-rotate-90")} />
+                              {!open && folder.unread > 0 && <span className="ms-auto rounded-full bg-ink px-2 text-[12px] leading-5 text-app">{t("mobile.home.folderUnread", { count: folder.unread })}</span>}
+                            </button>
+                            )}
+                            {open && (
+                              <ul role="list" aria-label={folder.name} className="px-2">
+                                {folder.entries.map((entry) => (
+                                  <li key={entry.id} data-flip-key={entry.id} {...dragRow(entry)}>
+                                    <HomeRow entry={entry} onOpen={onOpenChat} onMenu={openMenu} native={native} reordering={reordering} active={entry.id === activeId} />
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </section>
+                        );
+                      })}
+                      {loose.length > 0 && folders.length > 0 && <h2 className="px-5 pb-1 pt-3 text-[15px] text-ink-secondary">{t("mobile.home.chats")}</h2>}
+                      {loose.length > 0 && (
+                        <section {...dropZone(BOTS_SECTION_ID)}>
+                          <ul role="list" aria-label={t("sidebar.section.otherChats")} className="px-2">
+                            {loose.map((entry) => (
                               <li key={entry.id} data-flip-key={entry.id} {...dragRow(entry)}>
                                 <HomeRow entry={entry} onOpen={onOpenChat} onMenu={openMenu} native={native} reordering={reordering} active={entry.id === activeId} />
                               </li>
                             ))}
                           </ul>
-                        )}
-                      </section>
-                    );
-                  })}
-                  {loose.length > 0 && (pinned.length > 0 || folders.length > 0) && <h2 className="px-5 pb-1 pt-3 text-[15px] text-ink-secondary">{t("mobile.home.chats")}</h2>}
-                  {loose.length > 0 && (
-                    <section {...dropZone(BOTS_SECTION_ID)}>
-                      <ul role="list" aria-label={t("mobile.home.chats")} className="px-2">
-                        {loose.map((entry) => (
-                          <li key={entry.id} data-flip-key={entry.id} {...dragRow(entry)}>
-                            <HomeRow entry={entry} onOpen={onOpenChat} onMenu={openMenu} native={native} reordering={reordering} active={entry.id === activeId} />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
+                        </section>
+                      )}
+                    </>
                   )}
-                  </>
-                ) : (
-                  <div className="mx-4 mt-4 flex flex-col items-start gap-3 rounded-[20px] bg-ink/[0.04] px-5 py-5">
-                    <p className="text-[16px] font-semibold text-ink">{t("mobile.home.onlyPinnedTitle")}</p>
-                    <p className="text-[15px] leading-[22px] text-ink-secondary">{t("mobile.home.onlyPinnedBody")}</p>
-                    <button type="button" onClick={() => onOpenSheet({ kind: "create" })} className="mobile-press mt-1 flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-app"><Plus size={18} />{t("mobile.home.emptyAction")}</button>
-                  </div>
-                )}
+                </section>
               </div>
             )}
           </div>
@@ -371,7 +369,7 @@ export function HomeScreen({ onOpenChat, onOpenSheet, activeId = null }: { onOpe
         open={Boolean(menu)}
         anchor={menu?.rect ?? null}
         label={menu ? t("sidebar.bot.actions", { name: menu.entry.kind === "bot" ? menu.entry.bot.name : menu.entry.group.name }) : ""}
-        preview={menu ? (menu.pinnedTile && menu.entry.kind === "bot" ? <PinnedTileFace bot={menu.entry.bot} /> : <RowFace entry={menu.entry} />) : null}
+        preview={menu ? <RowFace entry={menu.entry} /> : null}
         actions={menu ? actionsFor(menu.entry) : []}
         source={menu?.source}
         onClose={() => setMenu(null)}
@@ -406,35 +404,6 @@ function RefreshMark({ bot, progress, refreshing }: { bot?: Bot; progress: Motio
         ? <BotAvatar bot={bot} size={30} state={refreshing ? "working" : "idle"} animated={refreshing} label={t("mobile.home.refreshing")} />
         : <MausAvatar color="blue" size={30} state={refreshing ? "working" : "idle"} label={t("mobile.home.refreshing")} />}
     </motion.div>
-  );
-}
-
-const PinnedTile = memo(function PinnedTile({ entry, onOpen, onMenu, native }: { entry: BotEntry; onOpen: (id: string) => void; onMenu: (entry: Entry, rect: DOMRect, source: HTMLElement | null, pinnedTile: boolean) => void; native?: (entry: Entry) => NativePress }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const bot = entry.bot;
-  useLongPress(ref, (rect) => onMenu(entry, rect, ref.current, true), true, native?.(entry));
-  return (
-    <button ref={ref} type="button" onClick={(event) => { holdPressed(event.currentTarget); onOpen(bot.id); }} className="mobile-press flex w-[84px] shrink-0 flex-col items-center gap-1.5 rounded-[20px] py-1" aria-label={botShowsUnread(bot) ? t("mobile.home.unreadChat", { name: bot.name }) : bot.name}>
-      <PinnedTileFace bot={bot} />
-    </button>
-  );
-});
-
-function PinnedTileFace({ bot }: { bot: Bot }) {
-  const unread = botShowsUnread(bot);
-  return (
-    <span className="flex w-[84px] flex-col items-center gap-1.5 py-1">
-      <span className="relative">
-        <BotAvatar bot={bot} size={76} state={bot.busy ? "working" : "idle"} animated={bot.busy} label="" />
-        {bot.chiefOfStaff && (
-          <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex size-6 items-center justify-center rounded-full bg-[var(--identity-orange)] text-white ring-[3px] ring-app">
-            <Star size={12} fill="currentColor" strokeWidth={0} />
-          </span>
-        )}
-        {unread && <span aria-hidden className="absolute right-0.5 top-0.5 size-3 rounded-full bg-ink ring-[3px] ring-app" />}
-      </span>
-      <span className={cn("line-clamp-2 w-full break-words text-center text-[13px] leading-4", unread ? "font-semibold text-ink" : "font-medium text-ink-secondary")}>{bot.name}</span>
-    </span>
   );
 }
 
@@ -478,7 +447,14 @@ function RowFace({ entry }: { entry: Entry }) {
     : <GroupAvatar members={entry.members} size={48} />;
   return (
     <span className="flex min-h-[80px] items-center gap-3.5 px-3 py-3">
-      <span className="shrink-0">{avatar}</span>
+      <span className="relative shrink-0">
+        {avatar}
+        {entry.kind === "bot" && entry.bot.chiefOfStaff && (
+          <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-[var(--identity-orange)] text-white ring-2 ring-app">
+            <Star size={10} fill="currentColor" strokeWidth={0} />
+          </span>
+        )}
+      </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className={cn("min-w-0 flex-1 truncate text-[17px] leading-[22px] text-ink", entry.unread ? "font-semibold" : "font-normal")}>{name}</span>

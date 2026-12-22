@@ -46,7 +46,6 @@ import { sidebarSectionAttention } from "@/lib/sidebar-attention";
 import { botListItemPointerIntent } from "@/lib/sidebar-selection";
 import { SidebarFooter } from "./SidebarFooter";
 import { SidebarPhoneBar } from "./SidebarPhoneBar";
-import { PhoneHero } from "./SidebarPhoneHero";
 import { SidebarProfileMenu } from "./SidebarProfileMenu";
 import { PHONE_LAYOUT, useMediaQuery } from "@/lib/use-media-query";
 import { GlassBar, GlassScrollFrame, GlassScroller } from "./GlassScrollFrame";
@@ -77,7 +76,7 @@ import { ShortcutBadge, useShortcutSlot } from "./SidebarShortcutHold";
 import { useLiveMedia } from "@/lib/live-call-media";
 import { LiveCallPill, liveBadgeFor } from "./LiveCallPill";
 import { usePopoverDismiss } from "@/hooks/use-popover-dismiss";
-import { myDefaultBot, useViewerEmail, useWelcomingBot } from "@/lib/default-bot";
+import { hiddenFromSidebar, myDefaultBot, useViewerEmail, useWelcomingBot } from "@/lib/default-bot";
 import { PinnedBotRoster, PinnedCircleThreadSection } from "./PinnedCircleThreads";
 import { archiveBotWithNotice, onArchiveNotice } from "./bot-archive";
 import { SidebarEmpty } from "./SidebarEmpty";
@@ -930,12 +929,13 @@ export function Sidebar({ open, onClose, collapseToIcons = false }: {
     );
   const visibleGroups = state.groups.filter((g) => !q || g.name.toLowerCase().includes(q) || g.tasks?.some((task) => task.title.toLowerCase().includes(q)));
   const viewerEmail = useViewerEmail();
-  const parts = partitionSidebarBots(botDrag.preview(matchingBots), { viewerEmail, welcoming: useWelcomingBot() });
-  const mainBotId = myDefaultBot(state.bots, viewerEmail)?.id ?? parts.unsectionedChief?.id ?? parts.sectionChiefs[0]?.id;
-  // grok keeps its main bot a row like any other, in its own section, marked with a star
-  const placed = simpleDesk
-    ? { ...parts, primary: null, unsectionedChief: null, unsectionedBots: parts.unsectionedChief ? [parts.unsectionedChief, ...parts.unsectionedBots] : parts.unsectionedBots }
-    : { ...parts, primary: null };
+  const welcoming = useWelcomingBot();
+  const visibleBots = botDrag.preview(matchingBots);
+  // The Chief of Staff leads the list in its own Main chat group, kept out of every other group.
+  const mainChat = visibleBots.find((bot) => bot.chiefOfStaff && !hiddenFromSidebar(bot, viewerEmail) && bot.id !== welcoming) ?? null;
+  const parts = partitionSidebarBots(mainChat ? visibleBots.filter((bot) => bot.id !== mainChat.id) : visibleBots, { viewerEmail, welcoming });
+  const mainBotId = mainChat?.id ?? myDefaultBot(state.bots, viewerEmail)?.id ?? parts.unsectionedChief?.id ?? parts.sectionChiefs[0]?.id;
+  const placed = { ...parts, primary: null };
   // By recent activity, a bot with something new comes first in its list, pinned ones still above the rest. In the
   // person's own order, the lists a bot is dragged in show it as Discord's channels do: a bot stays where it was put,
   // busy or not, and pins, which are not dragged, still put working bots first.
@@ -980,8 +980,8 @@ export function Sidebar({ open, onClose, collapseToIcons = false }: {
   const { interactive: layoutInteractive, collapsed: sectionCollapsed, toggle: toggleSection } = sections;
   // grok's header menu: Rename, Move up, Move down and Delete for a section; Unassigned only moves
   const sectionMenuFor = (id: string): boolean => layoutInteractive && !remoteClient && (userSectionName(id) !== null || (id === BOTS_SECTION_ID && sectionIds.length > 1));
-  const nothingListed = state.hydrated === true && !q && !rail && !primary && !unsectionedChief
-    && pinnedBots.length + sectionChiefs.length + sectionedBots.length + unsectionedBots.length + visibleGroups.length === 0;
+  const otherChatsEmpty = pinnedBots.length + sectionChiefs.length + sectionedBots.length + unsectionedBots.length + visibleGroups.length === 0;
+  const nothingListed = state.hydrated === true && !q && !rail && !primary && !unsectionedChief && !mainChat && otherChatsEmpty;
   const archivedBots = state.bots.filter((bot) => bot.hidden && !bot.movedTo);
   const archivedEntry = remoteClient ? undefined : { count: archivedBots.length, open: () => setArchivedBotsOpen(true) };
   const pendingBotUndo = teamFeedback?.restoreBot;
@@ -1075,7 +1075,7 @@ export function Sidebar({ open, onClose, collapseToIcons = false }: {
       data-sidebar
       onClick={(event) => {
         // The phone's list covers the whole screen: choosing the bot that is already open has to dismiss it too.
-        if (phone && open && event.target instanceof Element && !(event.target instanceof HTMLInputElement) && event.target.closest("[data-sidebar-bot-row], [data-sidebar-hero]")) onClose();
+        if (phone && open && event.target instanceof Element && !(event.target instanceof HTMLInputElement) && event.target.closest("[data-sidebar-bot-row]")) onClose();
       }}
       style={{ ...drawer.props?.style, ["--sidebar-width" as string]: `${sizing.width}px` } as MotionStyle}
       className={cn(
@@ -1162,13 +1162,19 @@ export function Sidebar({ open, onClose, collapseToIcons = false }: {
           {simpleDesk && <SidebarMoreUnreads edge="top" />}
           {!q && <NeedsYouButton compact={rail} />}{!q && <SidebarPeople compact={rail} />}
           {primary && !primaryHeadless && <BotListItem {...botRow(primary)} />}
-          {unsectionedChief && (phone ? (
-            <PhoneHero bot={unsectionedChief} selected={botRow(unsectionedChief).selected} onOpen={() => openBotRow(dispatch, unsectionedChief, botRow(unsectionedChief).selected)} onMenu={setMenu} />
-          ) : (
-            <div className="mb-1.5">
-              <BotListItem {...botRow(unsectionedChief)} />
-            </div>
-          ))}
+          {mainChat && (
+            <section data-sidebar-main-chat="" aria-label={t("sidebar.section.mainChat")} className="flex flex-col">
+              {!rail && <div data-sidebar-group-label="" className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">{t("sidebar.section.mainChat")}</div>}
+              <BotListItem {...botRow(mainChat)} main={simple} />
+            </section>
+          )}
+          {mainChat && !rail && <div role="separator" data-sidebar-main-chat-divider="" className="mx-3 my-1 h-px shrink-0 bg-hairline" />}
+          {!rail && (
+            <section data-sidebar-other-chats="" aria-label={t("sidebar.section.otherChats")} className="flex flex-col">
+              <div data-sidebar-group-label="" className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">{t("sidebar.section.otherChats")}</div>
+              {otherChatsEmpty && !q && <p className="px-3 pb-2 text-[13px] leading-[18px] text-ink-secondary">{t("sidebar.section.otherChatsEmpty")}</p>}
+            </section>
+          )}
           {sectionIds.map((id, index) => {
             const sectionName = userSectionName(id);
             const sectionChiefItems = sectionName

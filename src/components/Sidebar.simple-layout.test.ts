@@ -78,6 +78,7 @@ const sectionOrder = (tree: ReactElement<Props>[]) => tree.map((node) => node.pr
 const headers = (tree: ReactElement<Props>[]) => tree.filter((node) => node.type === SidebarSectionHeader) as ReactElement<Parameters<typeof SidebarSectionHeader>[0]>[];
 const listedBots = (tree: ReactElement<Props>[]) => tree.map((node) => (node.props.bot as Bot | undefined)?.id).filter(Boolean);
 const labelled = (tree: ReactElement<Props>[], label: string) => tree.some((node) => node.props["aria-label"] === label);
+const text = (value: ReactNode): string => Children.toArray(value).map((child) => typeof child === "string" ? child : isValidElement<Props>(child) ? text(child.props.children) : "").join("");
 
 beforeEach(() => {
   fixture.values = [];
@@ -150,12 +151,39 @@ describe("Simple-mode sidebar layout", () => {
     expect(listedBots(render().tree)).toEqual(["atlas", "bea", "cora"]);
   });
 
-  it("leads with the main bot, headless, when it is the only bot outside every department", () => {
+  it("leads with the Chief under Main chat, ahead of every department, and no empty Unassigned section", () => {
     fixture.state = { ...fixture.state, bots: [bot("chief", { chiefOfStaff: true }), bot("dodo", { section: "Work" })] };
     const { tree } = render();
-    expect(sectionOrder(tree)).toEqual([BOTS_SECTION_ID, userSectionId("Work"), CHANNELS_SECTION_ID]);
-    expect(listedBots(tree)[0]).toBe("chief");
+    expect(sectionOrder(tree)).toEqual([userSectionId("Work"), CHANNELS_SECTION_ID]);
+    expect(listedBots(tree)).toEqual(["chief", "dodo"]);
     expect(headers(tree).map((header) => header.props.name)).toEqual(["Work", "Group chats"]);
+    expect(tree.some((node) => node.props["data-sidebar-main-chat"] !== undefined)).toBe(true);
+  });
+
+  it("leads with Main chat, a divider and Other chats, the Chief as an ordinary row, and a hint when no other chat exists", () => {
+    fixture.state = { ...fixture.state, groups: [], sections: [], bots: [bot("chief", { chiefOfStaff: true })] };
+    const { tree } = render();
+    expect(tree.some((node) => node.props["data-sidebar-main-chat"] !== undefined)).toBe(true);
+    expect(tree.some((node) => node.props["data-sidebar-main-chat-divider"] !== undefined)).toBe(true);
+    expect(tree.some((node) => node.props["data-sidebar-other-chats"] !== undefined)).toBe(true);
+    const labels = tree.filter((node) => node.props["data-sidebar-group-label"] !== undefined).map((node) => text(node.props.children));
+    expect(labels).toEqual(["Main chat", "Other chats"]);
+    expect(listedBots(tree)).toEqual(["chief"]);
+    const hint = tree.find((node) => node.type === "p" && node.props["data-sidebar-group-label"] === undefined);
+    expect(text(hint?.props.children)).toBe("Bots and group chats you add show up here.");
+  });
+
+  it("shows the Chief as a normal row under Main chat on a phone too, with Other chats below and no hero", () => {
+    vi.stubGlobal("window", Object.assign(new EventTarget(), {
+      innerWidth: 390, innerHeight: 844, duskDesktop: undefined, setTimeout, clearTimeout,
+      matchMedia: (query: string) => ({ matches: query.includes("max-width"), media: query, addEventListener: () => {}, removeEventListener: () => {} }),
+    }));
+    fixture.state = { ...fixture.state, bots: [bot("chief", { chiefOfStaff: true }), bot("tofu"), bot("hj")], groups: [], sections: [] };
+    const { tree } = render();
+    expect(tree.some((node) => node.props["data-sidebar-hero"] !== undefined)).toBe(false);
+    expect(listedBots(tree)).toEqual(["chief", "tofu", "hj"]);
+    const labels = tree.filter((node) => node.props["data-sidebar-group-label"] !== undefined).map((node) => text(node.props.children));
+    expect(labels).toEqual(["Main chat", "Other chats"]);
   });
 
   it("shows the pinned bots as tiles above the rows and the unpinned Chief as the first row, with no Pinned or Bots heading", () => {
@@ -169,12 +197,12 @@ describe("Simple-mode sidebar layout", () => {
     expect(headers(tree).map((header) => header.props.name)).toEqual(["Work", "Unassigned", "Group chats"]);
   });
 
-  it("lifts a pinned unassigned Chief into the tiles with the other pinned bots", () => {
+  it("keeps the Chief in Main chat even when pinned, leaving the other pinned bots as tiles", () => {
     fixture.state = { ...fixture.state, bots: [bot("chief", { chiefOfStaff: true, pinned: true }), bot("atlas", { pinned: true }), bot("bea")] };
     const { tree } = render();
     const grid = tree.find((node) => node.type === SidebarTileGrid)!.props as Parameters<typeof SidebarTileGrid>[0];
-    expect(grid.pinned.map((candidate) => candidate.id)).toEqual(["chief", "atlas"]);
-    expect(listedBots(tree)).toEqual(["bea"]);
+    expect(grid.pinned.map((candidate) => candidate.id)).toEqual(["atlas"]);
+    expect(listedBots(tree)).toEqual(["chief", "bea"]);
   });
 
   it("fades the list's edges in both modes, with the top buttons and the tiles fixed above it", () => {
