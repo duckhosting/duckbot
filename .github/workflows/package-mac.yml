@@ -3,8 +3,11 @@
 # To activate: copy to .github/workflows/package-mac.yml on main, then
 #   gh workflow run package-mac.yml -R duckhosting/duckbot --ref main
 # Notes:
-# - Requires a macos-15 runner with Xcode 26 (package:mac builds the speech helper with the
-#   macOS 26 SDK and electron-builder compiles build/icon.icon with Xcode 26+ actool).
+# - Runs on the macos-26 arm64 image: it ships Xcode 26 natively, which package:mac needs for
+#   the speech helper (macOS 26 SDK) and for electron-builder's actool build of build/icon.icon.
+#   (macos-15 runners have a known flaky actool crash: Xcode 26's AssetCatalogAgent dies with
+#   "symbol ... missing from root that overrides CoreMedia" against the macOS 15 system frameworks,
+#   and their queue is frequently full.)
 # - Without MAC_CERT_P12_BASE64 / APPLE_* secrets the build is ad-hoc signed and NOT notarized
 #   (same behavior as release.yml); macOS then asks users to allow it once.
 # - package:mac builds both arm64 and x64 (dmg + zip) and takes 30-90 minutes.
@@ -25,7 +28,7 @@ permissions:
 jobs:
   package:
     name: macOS arm64 + x64 (dmg + zip)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       MAC_SIGNED: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
