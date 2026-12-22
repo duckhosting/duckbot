@@ -2,7 +2,7 @@ import { ModalLayer } from "./ui/ModalLayer";
 import { ScrimMotion, SheetMotion, useDialogMotion } from "./ui/SheetMotion";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useId, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { DUCK_BODY_IDS, type DuckBodyId } from "../../shared/duck-bodies";
+import { DUCK_BODY_IDS, DUCK_BODY_NAMES, type DuckBodyId } from "../../shared/duck-bodies";
 import { surpriseBotName } from "../../shared/bot-name-ideas";
 import { botAvatarUrlFromStoredPath } from "../../shared/bot-avatar";
 import { imageAttachmentFromFile } from "@/lib/composer-attachments";
@@ -15,7 +15,6 @@ import { stoppedAtBotLimit } from "@/lib/bot-limit";
 import { CREATE_BOT_EVENT, openCreateBot, takeCreateBotSection } from "@/lib/create-bot-request";
 import { openNewGroup } from "@/lib/new-group-request";
 import { t } from "@/lib/i18n";
-import { upperFirst } from "@/lib/lower-first";
 import { cn } from "@/lib/cn";
 import { MausAvatar, type MausAvatarHandle } from "./Avatar";
 import { focusComposerWhenShown } from "./AskCard";
@@ -27,7 +26,7 @@ import { SIMPLE_BUTTONS, SIMPLE_CARD, SettingsGroup } from "./SettingsPrimitives
 import { compactBackdropStyle, compactSheetStyle } from "./compact-settings-sheet";
 import "../styles/settings.css";
 
-/** DuckBot's clay ducks, in two rows of five. */
+/** DuckBot's clay shapes and mini-bots, in two rows of five. */
 const SHAPES: readonly (readonly DuckBodyId[])[] = rowsOfFive(DUCK_BODY_IDS);
 
 
@@ -58,7 +57,7 @@ function CreateBotForm({ section, onClose }: { section?: string; onClose: () => 
   // the dialog opens on a shape and colour of its own choosing, a new one each time
   const [body, setBody] = useState<DuckBodyId>(() => pick(DUCK_BODY_IDS));
   const [color, setColor] = useState<MausColor>(() => pick(PICKER_COLORS));
-  // an uploaded picture of the person's own, used as the bot's avatar instead of a clay duck
+  // an uploaded picture of the person's own, used as the bot's avatar instead of a clay shape
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -313,7 +312,7 @@ function ShapeTile({ id, color, selected, onPick, onPointerEnter, onFocus }: {
   return (
     <button
       type="button"
-      aria-label={t("botPanel.avatar.shapeNamed", { name: upperFirst(id) })}
+      aria-label={t("botPanel.avatar.shapeNamed", { name: DUCK_BODY_NAMES[id] })}
       aria-pressed={selected}
       onClick={onPick}
       onPointerEnter={onPointerEnter}

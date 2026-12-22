@@ -1,4 +1,4 @@
-import { DUCK_BODY_IDS as DUSK_BODY_IDS } from "../../shared/duck-bodies";
+import { DUCK_BODY_IDS as DUSK_BODY_IDS, DUCK_BODY_NAMES } from "../../shared/duck-bodies";
 import { Children, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -528,18 +528,18 @@ describe("the hero", () => {
 describe("the avatar editor", () => {
   const editor = (bot: Bot) => capture(() => AvatarEditorCard({ bot, activeState: "idle", onPatch: patch, onClose }));
 
-  it("shows DuckBot's ten clay ducks and the electric colours by name", () => {
+  it("shows DuckBot's ten clay shapes and mini-bots and the electric colours by name", () => {
     const bot = makeBot();
     const rendered = editor(bot);
     expect([...rendered.html.matchAll(/aria-label="(\w+) character shape"/g)].map((match) => match[1]))
-      .toEqual(DUSK_BODY_IDS.map((id) => id[0]!.toUpperCase() + id.slice(1)));
+      .toEqual(DUSK_BODY_IDS.map((id) => DUCK_BODY_NAMES[id]));
     expect([...rendered.html.matchAll(/aria-label="(\w+) character color"/g)].map((match) => match[1]))
       .toEqual(["Blue", "Cyan", "Teal", "Green", "Yellow", "Orange", "Coral", "Red", "Pink", "Purple"]);
     expect(rendered.html.toLowerCase()).not.toContain("more looks");
-    expect(find(rendered, "aria-label", "Quack character shape").props["aria-pressed"]).toBe(true);
-    expect(find(editor(makeBot({ mascotBody: "puddle" as Bot["mascotBody"] })), "aria-label", "Puddle character shape").props["aria-pressed"]).toBe(true);
-    click(find(rendered, "aria-label", "Nest character shape"));
-    expect(patch).toHaveBeenLastCalledWith({ mascotBody: "nest" });
+    expect(find(rendered, "aria-label", "Pebble character shape").props["aria-pressed"]).toBe(true);
+    expect(find(editor(makeBot({ mascotBody: "cloud" as Bot["mascotBody"] })), "aria-label", "Cloud character shape").props["aria-pressed"]).toBe(true);
+    click(find(rendered, "aria-label", "Cube character shape"));
+    expect(patch).toHaveBeenLastCalledWith({ mascotBody: "cube" });
     click(find(rendered, "aria-label", "Blue character color"));
     expect(patch).toHaveBeenLastCalledWith({ color: "blue" });
     expect(rendered.html).not.toContain("Silver character color");
@@ -547,8 +547,8 @@ describe("the avatar editor", () => {
 
   it("switches back to the mascot when a body is picked over a picture", () => {
     const bot = makeBot({ avatarUrl: "/api/attachments/cat.webp", avatarCrop: "circle" });
-    click(find(editor(bot), "aria-label", "Duckling character shape"));
-    expect(patch).toHaveBeenLastCalledWith({ mascotBody: "duckling", avatarCrop: "mascot" });
+    click(find(editor(bot), "aria-label", "Cat character shape"));
+    expect(patch).toHaveBeenLastCalledWith({ mascotBody: "cat", avatarCrop: "mascot" });
   });
 
   it("shows only the character shapes and colors: no tabs, generator, upload or reset", () => {

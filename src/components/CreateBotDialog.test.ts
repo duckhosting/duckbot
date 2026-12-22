@@ -37,7 +37,7 @@ function type(value: string) {
   flushSync(() => { setter.call(input, value); input.dispatchEvent(new Event("input", { bubbles: true })); });
 }
 
-it("is Create New Bot: a name, DuckBot's ten clay ducks, the colours, and Create only once named", () => {
+it("is Create New Bot: a name, DuckBot's ten clay shapes and mini-bots, the colours, and Create only once named", () => {
   flushSync(() => openCreateBot("GOATS"));
   expect(dialog()!.querySelector("h2")!.textContent).toBe("Create new bot");
   expect(dialog()!.querySelector("input")!.placeholder).toBe("Name your bot");
@@ -48,10 +48,10 @@ it("is Create New Bot: a name, DuckBot's ten clay ducks, the colours, and Create
   type("   ");
   expect(button("Create").disabled, "a blank name is no name").toBe(true);
   type("Rex");
-  flushSync(() => button("Puddle character shape").click());
+  flushSync(() => button("Cloud character shape").click());
   flushSync(() => button("Blue character color").click());
   flushSync(() => button("Create").click());
-  expect(fixture.dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: "newBot", section: "GOATS", look: { name: "Rex", color: "blue", mascotBody: "puddle" } }));
+  expect(fixture.dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: "newBot", section: "GOATS", look: { name: "Rex", color: "blue", mascotBody: "cloud" } }));
   expect(dialog(), "it stays until the bot exists").not.toBeNull();
   expect(button("Creating…").disabled).toBe(true);
   flushSync(() => fixture.dispatch.mock.calls[0]![0].onCreated({ id: "rex" }));
@@ -61,13 +61,13 @@ it("is Create New Bot: a name, DuckBot's ten clay ducks, the colours, and Create
 it("keeps the name, shape and colour and says why when the bot could not be made", () => {
   flushSync(() => openCreateBot());
   type("Rex");
-  flushSync(() => button("Puddle character shape").click());
+  flushSync(() => button("Cloud character shape").click());
   flushSync(() => button("Create").click());
   flushSync(() => fixture.dispatch.mock.calls[0]![0].onError("couldn't make a new bot: offline"));
   expect(dialog()).not.toBeNull();
   expect(dialog()!.querySelector("[data-create-bot-error]")!.textContent).toBe("couldn't make a new bot: offline");
   expect(dialog()!.querySelector("input")!.value).toBe("Rex");
-  expect(button("Puddle character shape").getAttribute("aria-pressed")).toBe("true");
+  expect(button("Cloud character shape").getAttribute("aria-pressed")).toBe("true");
   expect(button("Create").disabled, "it can be tried again").toBe(false);
 });
 

@@ -6,6 +6,7 @@ import {
   DEFAULT_BOT_BODY, DUSK_BODY_IDS, HALLOWEEN_BODY_IDS, LEGACY_BODY_IDS, duskBody, migrateBodyId, type DuskBodyId, type HalloweenBodyId, type LegacyBodyId,
 } from "./body-migration.ts";
 import type { MausColor } from "./wire.ts";
+import { clayDuckFor } from "./duck-bodies.ts";
 
 export { DEFAULT_BOT_BODY };
 
@@ -37,10 +38,12 @@ export function botBodyId(value: unknown): BotBodyId {
 /** The one of our bodies a stored id draws as; Halloween costumes are drawn on their own. */
 export const bodyShapeFor = duskBody;
 
-/** Whether a bot wearing `current` draws as `id`, so a picker marks an older id as the body it now looks like. */
+/** Whether a bot wearing `current` draws as `id` (same body, or the same clay shape as it), so a picker marks an
+ * older id as the body it now looks like. A Halloween costume on the bot itself is only its own option. */
 export function wearsBody(current: unknown, id: BotBodyId): boolean {
   if (isHalloweenBody(id)) return current === id;
-  return duskBody(current) === duskBody(id);
+  if (isHalloweenBody(current)) return duskBody(current) === duskBody(id);
+  return duskBody(current) === duskBody(id) || clayDuckFor(duskBody(current)) === clayDuckFor(duskBody(id));
 }
 
 /** The costume each bot colour wears (ten costumes, so brown keeps its own body) when "Dress my bots up" is on with the Halloween skin. */
@@ -49,7 +52,7 @@ export const COSTUME_FOR_COLOR: Record<Exclude<MausColor, "silver" | "chrome" | 
   purple: "ghost",
   teal: "witch",
   red: "bat",
-  blue: "cat",
+  blue: "blackcat",
   cyan: "skull",
   green: "monster",
   yellow: "mummy",

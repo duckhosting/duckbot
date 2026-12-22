@@ -15,16 +15,17 @@ export const DUSK_BODY_NAMES: Record<DuskBodyId, string> = {
   hoot: "Hoot", boxo: "Boxo", egg: "Egg", wisp: "Wisp", tofu: "Tofu",
 };
 
-/** The body a new bot wears, and what an unknown or missing id draws as: DuckBot's own clay duck. */
+/** The body a new bot wears, and what an unknown or missing id draws as: DuckBot's own default clay shape. */
 export const DEFAULT_BOT_BODY: DuskBodyId = DEFAULT_DUCK_BODY;
 
-/** The clay duck bodies a picker offers, with their readable names. */
+/** The clay shapes and mini-bots a picker offers, with their readable names. */
 export { DUCK_BODY_IDS, DUCK_BODY_NAMES };
 export type { DuckBodyId };
 
 /**
  * Every body id an older version saved, in stored bots, synced bots, backups, team files and server data, and the body
- * it draws as now. Never remove an entry: a bot saved with it would lose its look.
+ * it draws as now. Never remove an entry: a bot saved with it would lose its look. (The older shape names that now
+ * name a clay shape or mini-bot — cloud, clover, pebble, dome — keep that name and draw as the new shape.)
  */
 export const BODY_MIGRATION = {
   circle: "pip",
@@ -35,7 +36,6 @@ export const BODY_MIGRATION = {
   heart: "hearty",
   drop: "drip",
   moon: "wisp",
-  cloud: "puff",
   pixel: "tofu",
   cursor: "kit",
   blob: "pip",
@@ -48,19 +48,27 @@ export const BODY_MIGRATION = {
   sparkle: "starry",
   wedge: "wisp",
   fruit: "cheep",
-  clover: "puff",
   square: "loaf",
   teardrop: "drip",
-  pebble: "egg",
   bean: "mochi",
   cylinder: "tofu",
   gem: "boxo",
   crystal: "starry",
-  dome: "bruin",
   arch: "boo",
   leaf: "sprout",
   house: "boxo",
   crescent: "wisp",
+  // the ten clay ducks that came before the clay shapes and mini-bots
+  quack: "pebble",
+  puddle: "cloud",
+  duckling: "cat",
+  mallard: "headset",
+  splash: "dome",
+  nest: "cube",
+  rubber: "orb",
+  plop: "pebble",
+  pond: "clover",
+  fluff: "cloudbot",
 } as const satisfies Record<string, DuskBodyId>;
 
 export type LegacyBodyId = keyof typeof BODY_MIGRATION;
@@ -71,13 +79,13 @@ export function isDuskBody(value: unknown): value is DuskBodyId {
   return (DUSK_BODY_IDS as readonly unknown[]).includes(value);
 }
 
-/** The Halloween costumes a bot can still be saved in. Each draws as its nearest pixel body. */
-export const HALLOWEEN_BODY_IDS = ["pumpkin", "ghost", "witch", "bat", "cat", "skull", "monster", "mummy", "vampire", "spider"] as const;
+/** The Halloween costumes a bot can still be saved in. Each draws as its nearest body. */
+export const HALLOWEEN_BODY_IDS = ["pumpkin", "ghost", "witch", "bat", "blackcat", "skull", "monster", "mummy", "vampire", "spider"] as const;
 
 export type HalloweenBodyId = (typeof HALLOWEEN_BODY_IDS)[number];
 
 export const COSTUME_BODY: Record<HalloweenBodyId, DuskBodyId> = {
-  pumpkin: "pip", ghost: "boo", witch: "drip", bat: "wisp", cat: "kit", skull: "egg", monster: "ribbit", mummy: "tofu", vampire: "hoot", spider: "bruin",
+  pumpkin: "pip", ghost: "boo", witch: "drip", bat: "wisp", blackcat: "kit", skull: "egg", monster: "ribbit", mummy: "tofu", vampire: "hoot", spider: "bruin",
 };
 
 /** One of our bodies for an id we draw or used to draw, else null. */

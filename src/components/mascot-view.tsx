@@ -100,7 +100,7 @@ function fitBox(fit: BodyFit, size: number) {
 
 const expressionState = (index: number) => EXPRESSION_STATES[((index % EXPRESSION_STATES.length) + EXPRESSION_STATES.length) % EXPRESSION_STATES.length]!;
 
-/** The soft clay motion a pixel reaction plays on DuckBot's clay ducks. */
+/** The soft clay motion a pixel reaction plays on DuckBot's clay shapes. */
 const CLAY_MOTION: Partial<Record<string, ClayDuckMotion>> = {
   hop: "hop", boing: "hop", wobble: "wiggle", squish: "squish", spin: "spin", nod: "nod", poke: "squish", heart: "pulse", dizzy: "wiggle",
 };
@@ -234,7 +234,7 @@ export function BodyRing({ body, size, className, corners = true }: { body: stri
   const d = useMemo(() => (duck ? null : ringPath(shape, size, corners)), [shape, size, corners, duck]);
   const { drawn, left, top } = fitBox(bodyFit(shape), size);
   if (duck || !d) {
-    // clay ducks have a soft rounded outline: one smooth ring instead of a pixel-cell ring
+    // clay shapes have a soft rounded outline: one smooth ring instead of a pixel-cell ring
     return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" overflow="visible" className={className}>
       <ellipse cx="32" cy="35" rx="29" ry="27" fill="none" stroke="currentColor" strokeWidth="2.4" />
     </svg>;

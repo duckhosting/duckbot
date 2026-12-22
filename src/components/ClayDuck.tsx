@@ -1,9 +1,9 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-import { DUCK_BODY_IDS, type DuckBodyId } from "../../shared/duck-bodies";
+import { DEFAULT_DUCK_BODY, DUCK_BODY_IDS, type DuckBodyId } from "../../shared/duck-bodies";
 import type { MarkGaze } from "./mascot-engine";
 
-/** The soft motions a clay duck plays when poked or answering an app moment. */
+/** The soft motions a clay shape plays when poked or answering an app moment. */
 export type ClayDuckMotion = "hop" | "spin" | "wiggle" | "nod" | "squish" | "pulse";
 
 export interface ClayDuckHandle {
@@ -13,7 +13,7 @@ export interface ClayDuckHandle {
   play: (motion: ClayDuckMotion) => void;
 }
 
-/** Pixel states that change how the clay duck's face reads. */
+/** Pixel states that change how the shape's face reads. */
 type FaceMood = "rest" | "happy" | "sleepy" | "wide" | "sad" | "focus" | "waking" | "puzzled";
 
 function moodOf(state: string | undefined): FaceMood {
@@ -31,237 +31,176 @@ function moodOf(state: string | undefined): FaceMood {
 
 interface FaceSpec { x: number; y: number; gap: number; scale?: number }
 interface ShineSpec { cx: number; cy: number; rx: number; ry: number; rot?: number }
+interface VisorSpec { x: number; y: number; w: number; h: number; r: number }
 
 interface Variant {
-  /** the clay body shapes, filled with the bot's colour (or the shared sheen overlay) */
+  /** "clay": soft matte companion with dark eyes and rosy cheeks; "bot": clay shell with a glossy dark visor. */
+  kind: "clay" | "bot";
+  /** the silhouette, filled with the bot's colour, the shared sheen and the clip */
   body: (fill: string) => ReactNode;
-  /** shapes in front of the body, also filled with the bot's colour / sheen */
-  front?: (fill: string) => ReactNode;
-  /** props under the duck: puddle, nest, lily pad, splash */
-  ground?: (ids: { bill: string; water: string; wood: string; leaf: string }) => ReactNode;
-  /** duck-coloured details that sit on top of the body: head tufts, neck band, fluffy puffs */
-  decor?: (ids: { bill: string; water: string; wood: string; leaf: string }) => ReactNode;
-  /** shared-coloured details: bill, feet, flowers, water drops */
-  extras: (ids: { bill: string; water: string; wood: string; leaf: string }) => ReactNode;
-  face: FaceSpec;
-  /** gloss on the head, clipped to the body silhouette so it never shows outside the duck */
+  /** gloss on the body, clipped to the silhouette so it never shows outside the shape */
   shine: ShineSpec;
-  /** no cheeks for the rubber ducky's sleek look */
+  face: FaceSpec;
   cheeks?: boolean;
+  groundRx?: number;
+  /** the mini-bot's dark screen */
+  visor?: VisorSpec;
+  /** the glowing eyes on the visor: tall pills, round dots, or happy arcs at rest */
+  glow?: "pill" | "dot" | "arc";
+  glowColour?: string;
+  /** a tiny glowing smile on the visor */
+  smile?: boolean;
+  /** parts drawn after the sheen, outside the silhouette: the antenna bulb */
+  extras?: (glow: string) => ReactNode;
+  /** parts painted after the sheen, clipped inside the silhouette: the dome's base shade */
+  inside?: (colour: string) => ReactNode;
 }
 
-const BODY_SHAPES = (fill: string, children: ReactNode) => <g style={{ fill }}>{children}</g>;
+/** Path helpers: every part of a silhouette is written clockwise so one `<path>` unions them with no seam inside. */
+const circlePath = (cx: number, cy: number, r: number) =>
+  `M${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}Z`;
+const ellipsePath = (cx: number, cy: number, rx: number, ry: number) =>
+  `M${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}Z`;
+const roundRectPath = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
 
-/** The shared bright-orange bill, drawn from the point where it meets the head. */
-function Bill({ x, y, scale = 1, bill }: { x: number; y: number; scale?: number; bill: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d="M0-4.2c4.8-2 10.2-1.8 12.4.4 1.8 1.8 1.2 4.8-1.4 6.4-2.8 1.6-6.8 2-10.9 1.2-.6-2.6-.6-5.4-.1-8z" fill={`url(#${bill})`} />
-      <path d="M.4 3.4c3.4.9 6.9.8 9.6-.2-1 2.4-4.4 3.6-9.3 2.4z" fill="#ea580c" opacity=".78" />
-      <circle cx="7.2" cy="-1.5" r=".85" fill="#9a3412" opacity=".45" />
-      <path d="M1.8-3.1c2.6-1 5.8-1.2 8.2-.5" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1" strokeLinecap="round" />
-    </g>
-  );
-}
-
-/** The two little webbed feet under a standing duck. */
-function Feet({ bill, y = 52.8, left = 26.5, right = 36.5, rx = 5, ry = 2 }: { bill: string; y?: number; left?: number; right?: number; rx?: number; ry?: number }) {
-  return (
-    <g fill={`url(#${bill})`}>
-      <ellipse cx={left} cy={y} rx={rx} ry={ry} />
-      <ellipse cx={right} cy={y} rx={rx} ry={ry} />
-      <path d={`M${left - 2.4} ${y - 0.4}h4.8M${right - 2.4} ${y - 0.4}h4.8`} stroke="#9a3412" strokeOpacity=".35" strokeWidth=".7" strokeLinecap="round" />
-    </g>
-  );
-}
+const BOT_GLOW = "#8ff3ff";
+const BOT_WARM_GLOW = "#fff0bf";
 
 const VARIANTS: Record<DuckBodyId, Variant> = {
-  quack: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M14.5 33.5c-4.4-1.2-7.6-4-8-8.2 3.4.8 6.6 2.8 9.2 6z" />
-      <ellipse cx="31" cy="38.5" rx="18.5" ry="14" />
-      <circle cx="36" cy="22.5" r="11.8" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="24.5" cy="40.5" rx="9" ry="6.2" transform="rotate(-18 24.5 40.5)" />),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} />
-      <Bill x={45.6} y={22.8} bill={bill} />
-    </>,
-    face: { x: 34.5, y: 21.2, gap: 8.2 },
-    shine: { cx: 31.5, cy: 17.8, rx: 4.4, ry: 2.8, rot: -28 },
+  // ── 5 soft-clay companions ──────────────────────────────────────────────
+  pebble: {
+    kind: "clay",
+    body: (fill) => <path style={{ fill }} d="M31.2 10.8C42.8 10.4 55.4 19.8 55.4 34.4 55.4 47.6 46 54.8 32.2 54.8 18 54.8 8.6 47 8.8 34.8 9 21.4 19.6 11.2 31.2 10.8Z" />,
+    face: { x: 32, y: 32, gap: 10.6 },
+    shine: { cx: 25.2, cy: 20, rx: 8, ry: 4.2, rot: -28 },
+    cheeks: true,
+    groundRx: 17.5,
   },
-  puddle: {
-    ground: ({ water }) => <>
-      <ellipse cx="32" cy="47.5" rx="25" ry="6.8" fill={`url(#${water})`} />
-      <ellipse cx="32" cy="48" rx="18" ry="3.4" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" />
-      <circle cx="11.5" cy="45.2" r="1.3" fill="#fff" fillOpacity=".45" />
-      <circle cx="53" cy="46.2" r="1.1" fill="#fff" fillOpacity=".4" />
-    </>,
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M17 34c-3.8-.8-6.8-3.2-7.4-7 3 .6 5.8 2.4 8 5.2z" />
-      <ellipse cx="32" cy="34.5" rx="17" ry="13.8" />
-      <circle cx="35" cy="21" r="11.2" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="25.2" cy="36.2" rx="8.2" ry="5.6" transform="rotate(-16 25.2 36.2)" />),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={46.6} left={27} right={37} rx={4.4} ry={1.8} />
-      <Bill x={44.4} y={21.4} scale={0.94} bill={bill} />
-    </>,
-    face: { x: 33.5, y: 19.8, gap: 7.8 },
-    shine: { cx: 30.8, cy: 15.8, rx: 4, ry: 2.6, rot: -28 },
+  cloud: {
+    kind: "clay",
+    body: (fill) => <path style={{ fill }} d={[
+      circlePath(20.5, 26, 10.4), circlePath(32, 20, 12), circlePath(43.5, 26, 10.4),
+      circlePath(15.5, 38, 9.8), circlePath(48.5, 38, 9.8), ellipsePath(32, 39, 21.5, 13.5),
+    ].join("")} />,
+    face: { x: 32, y: 34, gap: 11 },
+    shine: { cx: 24, cy: 22.6, rx: 7, ry: 3.6, rot: -24 },
+    cheeks: true,
+    groundRx: 19,
   },
-  duckling: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M17 39c-3.4-.8-5.8-2.8-6.4-5.8 2.6.4 5 2 6.8 4.4z" />
-      <ellipse cx="31.5" cy="40" rx="15.5" ry="12.6" />
-      <circle cx="35" cy="24.5" r="11.6" />
-      <path d="M33.2 14.2c0-3.2 2.4-5.6 4.9-5-1.9 1.4-2.3 3.2-1.7 5.1z" />
-      <path d="M31 14.9c-1.6-2.4-4.4-3.2-6.2-1.8 1.8.8 3 2.2 3.6 4z" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="24.5" cy="41" rx="7.6" ry="5.4" transform="rotate(-16 24.5 41)" />),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={52.6} left={26.5} right={36.5} rx={4.3} ry={1.8} />
-      <Bill x={43.8} y={25.4} scale={0.82} bill={bill} />
-    </>,
-    face: { x: 34, y: 23.8, gap: 8.2, scale: 0.95 },
-    shine: { cx: 30.8, cy: 19.4, rx: 4.2, ry: 2.7, rot: -28 },
+  cube: {
+    kind: "clay",
+    body: (fill) => <path style={{ fill }} d="M32 11C45.6 11 53 17.4 53 32.2 53 47 45.6 53.4 32 53.4 18.4 53.4 11 47 11 32.2 11 17.4 18.4 11 32 11Z" />,
+    face: { x: 32, y: 31.4, gap: 10.6 },
+    shine: { cx: 24.8, cy: 19.4, rx: 7.4, ry: 3.8, rot: -24 },
+    cheeks: true,
+    groundRx: 18,
   },
-  mallard: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M14 34c-4.6-1.4-7.6-4.4-7.8-8.6 3.4 1 6.4 3 8.8 6.2z" />
-      <ellipse cx="31" cy="38.8" rx="18" ry="14" />
-      <circle cx="36.5" cy="22.5" r="11.4" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <>
-      <ellipse cx="24.5" cy="41" rx="8.8" ry="6" transform="rotate(-18 24.5 41)" />
-      <path d="M24 22.6c4 3.2 11.6 4.2 17.6 1.8-.6 3.6-4.8 5.8-11.6 5.4-4.2-.2-6.8-2-8.2-4z" opacity=".22" />
-    </>),
-    decor: () => <>
-      <path d="M26 32.6c4.4 3.4 14 4 20.6 1l.4 3.6c-7.2 3.2-16.6 2.6-21.8-.8z" fill="#f8fafc" opacity=".95" />
-    </>,
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={53} />
-      <Bill x={46.2} y={22.6} bill={bill} />
-    </>,
-    face: { x: 34.8, y: 21, gap: 8 },
-    shine: { cx: 32, cy: 17.6, rx: 4.2, ry: 2.7, rot: -28 },
+  clover: {
+    kind: "clay",
+    body: (fill) => <path style={{ fill }} d={[
+      circlePath(21.5, 22, 12.2), circlePath(42.5, 22, 12.2),
+      circlePath(21.5, 41.6, 12.6), circlePath(42.5, 41.6, 12.6), circlePath(32, 32, 16.5),
+    ].join("")} />,
+    face: { x: 32, y: 32.4, gap: 10.4 },
+    shine: { cx: 25, cy: 22, rx: 7, ry: 3.8, rot: -28 },
+    cheeks: true,
+    groundRx: 19,
   },
-  splash: {
-    ground: ({ water }) => <>
-      <path d="M5 47c4-4.4 8.4-2.6 11.4-5.6 3.4 3.6 7 2.6 10 5.4 3.4-4 8.6-3.8 11.6-6.6 3 3 6.6 2.8 9.6 5.6 2.6-2.6 5.4-3.6 9-4.6v10.4H5z" fill={`url(#${water})`} opacity=".92" />
-      <ellipse cx="32" cy="49.4" rx="20" ry="3" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1.1" />
-    </>,
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M16.5 33c-3.6-.8-6.2-3-6.8-6.2 2.8.4 5.2 2 7.2 4.6z" />
-      <ellipse cx="32" cy="36.5" rx="16.5" ry="13.5" />
-      <circle cx="35" cy="22.5" r="10.8" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="25" cy="37.5" rx="7.8" ry="5.5" transform="rotate(-16 25 37.5)" />),
-    extras: ({ bill, water }) => <>
-      <path d="M17 13.2c-.4-4 2.6-6.8 5.6-6.2 1 3.4-1.2 6.6-5.6 6.2z" fill={`url(#${water})`} />
-      <path d="M46 9.6c.2-3.4 3.2-5.4 5.8-4.4.4 3-1.8 5.2-5.8 4.4z" fill={`url(#${water})`} />
-      <circle cx="34.5" cy="6.4" r="1.7" fill={`url(#${water})`} />
-      <Feet bill={bill} y={47.4} left={26.5} right={36.5} rx={4.2} ry={1.7} />
-      <Bill x={43.8} y={23.2} scale={0.88} bill={bill} />
-    </>,
-    face: { x: 33.8, y: 21.2, gap: 7.8 },
-    shine: { cx: 30.8, cy: 17, rx: 4, ry: 2.6, rot: -28 },
+  cat: {
+    kind: "clay",
+    body: (fill) => <path style={{ fill }} d={[
+      "M13.6 25.6C11.6 19 12 12.6 15.6 9.8 19.8 10.4 26.6 13.4 30.6 16.8Z",
+      "M50.4 25.6L33.4 16.8C37.4 13.4 44.2 10.4 48.4 9.8 52 12.6 52.4 19 50.4 25.6Z",
+      "M32 12.4C44.4 12.4 55 23 55 36.6 55 47 46.6 53.8 32 53.8 17.4 53.8 9 47 9 36.6 9 23 19.6 12.4 32 12.4Z",
+    ].join("")} />,
+    face: { x: 32, y: 34.6, gap: 11 },
+    shine: { cx: 24.6, cy: 22, rx: 7.5, ry: 3.8, rot: -26 },
+    cheeks: true,
+    groundRx: 18,
   },
-  nest: {
-    ground: ({ wood }) => <>
-      <ellipse cx="32" cy="45.6" rx="24" ry="8.4" fill={`url(#${wood})`} />
-      <ellipse cx="32" cy="44" rx="18" ry="5.6" fill="#3f2411" opacity=".28" />
-      <path d="M10 46c7 3.4 37 3.4 44 0M13 49.4c5.4 2.4 32.6 2.4 38 0" fill="none" stroke="#6b3f1d" strokeOpacity=".5" strokeWidth="1.2" strokeLinecap="round" />
-    </>,
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M17.5 31.5c-3.4-.6-6-2.6-6.6-5.6 2.6.4 5 2 6.8 4.2z" />
-      <ellipse cx="32" cy="33.5" rx="15.5" ry="13.2" />
-      <circle cx="34.5" cy="21.5" r="10.8" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="24.8" cy="35.5" rx="7.4" ry="5.2" transform="rotate(-16 24.8 35.5)" />),
-    extras: ({ bill }) => <>
-      <Bill x={43.4} y={22.2} scale={0.9} bill={bill} />
-      <path d="M16.5 41.6c3 1.2 7.4 1.6 12.4 1.1M38 42.8c3-.2 6-1 8.4-2.2" fill="none" stroke="#6b3f1d" strokeOpacity=".4" strokeWidth="1" strokeLinecap="round" />
-    </>,
-    face: { x: 33.4, y: 20, gap: 7.6 },
-    shine: { cx: 30.6, cy: 16.2, rx: 4, ry: 2.6, rot: -28 },
+
+  // ── 5 sleek mini-bots ───────────────────────────────────────────────────
+  orb: {
+    kind: "bot",
+    body: (fill) => <path style={{ fill }} d={[
+      roundRectPath(5.4, 28.4, 7.4, 13.6, 3.7), roundRectPath(51.2, 28.4, 7.4, 13.6, 3.7),
+      roundRectPath(30.9, 7.2, 2.2, 10, 1.1), circlePath(32, 34, 20.4),
+    ].join("")} />,
+    shine: { cx: 23.4, cy: 20, rx: 7, ry: 3.8, rot: -32 },
+    face: { x: 32, y: 34.3, gap: 11 },
+    visor: { x: 17.4, y: 24.6, w: 29.2, h: 19.4, r: 9.7 },
+    glow: "pill",
+    glowColour: BOT_GLOW,
+    extras: (glow) => <g>
+      <circle cx="32" cy="6" r="4.4" fill={glow} opacity=".26" />
+      <circle cx="32" cy="6" r="2.6" fill={glow} />
+      <circle cx="31.3" cy="5.3" r=".9" fill="#fff" opacity=".85" />
+    </g>,
+    groundRx: 18,
   },
-  rubber: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M12.8 35.5c-3.8-1.2-6.2-3.8-6.4-7.2 2.8.8 5.2 2.6 7.2 5.2z" />
-      <ellipse cx="29.5" cy="38" rx="18.5" ry="13" />
-      <circle cx="38" cy="22.5" r="11.5" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="23.8" cy="40.2" rx="8" ry="5.6" transform="rotate(-12 23.8 40.2)" />),
-    extras: ({ bill }) => <Bill x={48} y={22.8} bill={bill} />,
-    face: { x: 37, y: 20.8, gap: 8.2 },
-    shine: { cx: 33.8, cy: 17.4, rx: 4.4, ry: 2.8, rot: -28 },
-    cheeks: false,
+  cubebot: {
+    kind: "bot",
+    body: (fill) => <path style={{ fill }} d="M32 10.6C46.6 10.6 53.6 17.4 53.6 32 53.6 46.6 46.6 53.4 32 53.4 17.4 53.4 10.4 46.6 10.4 32 10.4 17.4 17.4 10.6 32 10.6Z" />,
+    shine: { cx: 24, cy: 18.8, rx: 7.2, ry: 3.4, rot: -24 },
+    face: { x: 32, y: 32, gap: 12.4 },
+    visor: { x: 15.2, y: 19.6, w: 33.6, h: 25, r: 11.5 },
+    glow: "pill",
+    glowColour: BOT_WARM_GLOW,
+    extras: (glow) => <g fill={glow}>
+      {[[17.6, 18.8], [46.4, 18.8], [17.6, 45.2], [46.4, 45.2]].map(([x, y]) => <g key={`${x}-${y}`}>
+        <circle cx={x} cy={y} r="2.8" fill="#000" opacity=".18" />
+        <circle cx={x} cy={y} r="2.3" opacity=".92" />
+        <circle cx={x! - 0.7} cy={y! - 0.8} r=".8" fill="#fff" opacity=".55" />
+      </g>)}
+    </g>,
+    groundRx: 18,
   },
-  plop: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <ellipse cx="31" cy="39" rx="18" ry="14" />
-      <circle cx="34.5" cy="23" r="11.4" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <>
-      <ellipse cx="16.5" cy="39.4" rx="4.6" ry="7" transform="rotate(14 16.5 39.4)" />
-      <ellipse cx="45" cy="40" rx="4.4" ry="6.4" transform="rotate(-14 45 40)" />
-    </>),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={53.2} left={27} right={37} rx={4.4} ry={1.9} />
-      <Bill x={44.4} y={23.2} scale={0.92} bill={bill} />
-    </>,
-    face: { x: 33.4, y: 21.2, gap: 8.2 },
-    shine: { cx: 30.8, cy: 17.6, rx: 4, ry: 2.6, rot: -28 },
+  headset: {
+    kind: "bot",
+    body: (fill) => <path style={{ fill }} d={[
+      "M8.4 35.6A23.6 23.6 0 0 1 55.6 35.6L49.5 35.6A17.5 17.5 0 0 0 14.5 35.6Z",
+      roundRectPath(4.6, 28.4, 9, 15.4, 4.5), roundRectPath(50.4, 28.4, 9, 15.4, 4.5),
+      "M15.2 26C13.2 19.6 13.8 13.6 17.2 11.2 20.8 11.8 26.2 14.4 29.2 17.2Z",
+      "M48.8 26L34.8 17.2C37.8 14.4 43.2 11.8 46.8 11.2 50.2 13.6 50.8 19.6 48.8 26Z",
+      circlePath(32, 35.6, 18.8),
+    ].join("")} />,
+    shine: { cx: 23.6, cy: 22.6, rx: 6.6, ry: 3.4, rot: -30 },
+    face: { x: 32, y: 34.4, gap: 11.6 },
+    visor: { x: 16.8, y: 25, w: 30.4, h: 20, r: 10 },
+    glow: "arc",
+    glowColour: BOT_GLOW,
+    smile: true,
+    groundRx: 17.5,
   },
-  pond: {
-    ground: ({ leaf }) => <>
-      <ellipse cx="32" cy="47.5" rx="25" ry="6.8" fill={`url(#${leaf})`} />
-      <path d="M40 45.6l8.6 2.4-8.2 2.2z" fill="#16a34a" opacity=".7" />
-      <ellipse cx="32" cy="48.2" rx="17" ry="3" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="1" />
-      <g>
-        <ellipse cx="14.5" cy="44.4" rx="3.2" ry="1.8" fill="#fbcfe8" transform="rotate(-28 14.5 44.4)" />
-        <ellipse cx="14.5" cy="44.4" rx="3.2" ry="1.8" fill="#fbcfe8" transform="rotate(32 14.5 44.4)" />
-        <ellipse cx="14.5" cy="44.4" rx="3.2" ry="1.8" fill="#fbcfe8" transform="rotate(92 14.5 44.4)" />
-        <circle cx="14.5" cy="44.4" r="1.3" fill="#fde68a" />
-      </g>
-    </>,
-    body: (fill) => BODY_SHAPES(fill, <>
-      <path d="M18 31.5c-3.2-.6-5.6-2.4-6.2-5.2 2.4.4 4.6 1.8 6.4 4z" />
-      <ellipse cx="32" cy="33.5" rx="15" ry="12.6" />
-      <circle cx="35" cy="20.8" r="10.2" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <ellipse cx="24.6" cy="34.5" rx="7.2" ry="5.2" transform="rotate(-16 24.6 34.5)" />),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={45.2} left={27} right={36.5} rx={4} ry={1.6} />
-      <Bill x={42.6} y={21.6} scale={0.86} bill={bill} />
-    </>,
-    face: { x: 33.4, y: 19.6, gap: 7.4 },
-    shine: { cx: 30.8, cy: 15.8, rx: 3.8, ry: 2.4, rot: -28 },
+  dome: {
+    kind: "bot",
+    body: (fill) => <path style={{ fill }} d="M32 10C46.4 10 55.8 22 55.8 39 55.8 48.4 50.4 52.8 32 52.8 13.6 52.8 8.2 48.4 8.2 39 8.2 22 17.6 10 32 10Z" />,
+    shine: { cx: 23.4, cy: 18.6, rx: 7.2, ry: 3.6, rot: -28 },
+    face: { x: 32, y: 35, gap: 12.4 },
+    visor: { x: 13.6, y: 26.4, w: 36.8, h: 17.4, r: 8.7 },
+    glow: "pill",
+    glowColour: BOT_GLOW,
+    inside: () => <ellipse cx="32" cy="51.6" rx="21.4" ry="3.4" fill="#000" opacity=".2" />,
+    groundRx: 19,
   },
-  fluff: {
-    body: (fill) => BODY_SHAPES(fill, <>
-      <circle cx="20.5" cy="39" r="10.2" />
-      <circle cx="43" cy="39" r="10.2" />
-      <circle cx="31.5" cy="37.5" r="11.6" />
-      <rect x="11" y="36.5" width="42" height="15.5" rx="7.5" />
-      <circle cx="34.5" cy="22.5" r="10.8" />
-      <circle cx="26.8" cy="17.6" r="5.2" />
-      <circle cx="42.2" cy="17.6" r="5.2" />
-    </>),
-    front: (fill) => BODY_SHAPES(fill, <>
-      <ellipse cx="20" cy="41.5" rx="7" ry="5.2" transform="rotate(-14 20 41.5)" />
-      <ellipse cx="45" cy="41.5" rx="7" ry="5.2" transform="rotate(14 45 41.5)" />
-    </>),
-    extras: ({ bill }) => <>
-      <Feet bill={bill} y={53} left={27} right={37} rx={4.4} ry={1.9} />
-      <Bill x={43.6} y={22.8} scale={0.9} bill={bill} />
-    </>,
-    face: { x: 33.4, y: 20.6, gap: 8.4, scale: 0.98 },
-    shine: { cx: 30.6, cy: 17, rx: 3.8, ry: 2.5, rot: -28 },
+  cloudbot: {
+    kind: "bot",
+    body: (fill) => <path style={{ fill }} d={[
+      circlePath(21, 25, 9.6), circlePath(32, 20.4, 11.2), circlePath(43, 25, 9.6),
+      circlePath(15.8, 37.4, 10.2), circlePath(48.2, 37.4, 10.2), ellipsePath(32, 38.4, 21.4, 13.2),
+    ].join("")} />,
+    shine: { cx: 25.4, cy: 17.4, rx: 6.6, ry: 3.4, rot: -22 },
+    face: { x: 32, y: 35.2, gap: 10.6 },
+    visor: { x: 18.4, y: 27.2, w: 27.2, h: 18.2, r: 9.1 },
+    glow: "dot",
+    glowColour: BOT_GLOW,
+    smile: true,
+    groundRx: 19,
   },
 };
 
+/** Soft-clay eyes: two glossy dark ovals with a bright shine, answering the bot's mood. */
 function Eyes({ face, mood, ink, feel, gaze, blinkNonce }: {
   face: FaceSpec; mood: FaceMood; ink: string; feel: number; gaze: MarkGaze | null; blinkNonce: number;
 }) {
@@ -324,8 +263,79 @@ function Eyes({ face, mood, ink, feel, gaze, blinkNonce }: {
   </g>;
 }
 
-/** One of DuckBot's clay ducks: a smooth, rounded 3D-style duck with soft gradients, a glossy highlight and a
- * squashy shadow. Purely presentational; DuskMark supplies the state, colour, size and reactions. */
+/** Mini-bot visor eyes: glowing cyan or warm-white lights on the dark screen, answering the bot's mood. */
+function BotEyes({ face, mood, shape, glow, feel, gaze, blinkNonce }: {
+  face: FaceSpec; mood: FaceMood; shape: "pill" | "dot" | "arc"; glow: string; feel: number; gaze: MarkGaze | null; blinkNonce: number;
+}) {
+  const dx = (gaze?.x ?? 0) * 0.9, dy = (gaze?.y ?? 0) * 0.7;
+  const positions = [face.x - face.gap / 2, face.x + face.gap / 2];
+  // a happy-arc bot (the headset) wears its curved smiley eyes at rest too
+  const shown: FaceMood = shape === "arc" && mood === "rest" ? "happy" : mood;
+  const eyeWrap = (i: number, cx: number, body: ReactNode) => (
+    <g key={i} className={feel > 0 ? "clay-duck-eye clay-duck-blink" : "clay-duck-eye"} style={{ transformOrigin: `${cx}px ${face.y}px`, animationDelay: `${i ? 0.04 : 0}s` }}>{body}</g>
+  );
+  if (shown === "happy") {
+    return <g>{positions.map((cx, i) => eyeWrap(i, cx, <g>
+      <path d={`M${cx - 3.7} ${face.y + 1.8} Q ${cx} ${face.y - 3.6} ${cx + 3.7} ${face.y + 1.8}`} fill="none" stroke={glow} strokeOpacity=".28" strokeWidth="4.6" strokeLinecap="round" />
+      <path d={`M${cx - 3.4} ${face.y + 1.6} Q ${cx} ${face.y - 3.4} ${cx + 3.4} ${face.y + 1.6}`} fill="none" stroke={glow} strokeWidth="2.3" strokeLinecap="round" />
+    </g>))}</g>;
+  }
+  if (shown === "sleepy" || shown === "waking") {
+    return <g>{positions.map((cx, i) => eyeWrap(i, cx, <g>
+      <path d={`M${cx - 3.4} ${face.y - 0.4} Q ${cx} ${face.y + 2.6} ${cx + 3.4} ${face.y - 0.4}`} fill="none" stroke={glow} strokeWidth="2.1" strokeLinecap="round" opacity=".9" />
+    </g>))}</g>;
+  }
+  if (shown === "wide") {
+    return <g>{positions.map((cx, i) => eyeWrap(i, cx, <g>
+      <circle cx={cx + dx * 0.3} cy={face.y + dy * 0.3} r="5" fill={glow} opacity=".22" />
+      <circle cx={cx + dx * 0.3} cy={face.y + dy * 0.3} r="3.6" fill={glow} />
+      <circle cx={cx - 1 + dx * 0.3} cy={face.y - 1.2 + dy * 0.3} r="1.2" fill="#fff" opacity=".85" />
+    </g>))}</g>;
+  }
+  if (shown === "sad") {
+    return <g>{positions.map((cx, i) => eyeWrap(i, cx, <g>
+      <rect x={cx - 2 + dx * 0.3} y={face.y - 2.6 + dy * 0.3} width="4" height="6.4" rx="2" fill={glow} opacity=".9" />
+      <path d={`M${cx - 2.9} ${face.y - 5} l 5.8 1.6`} stroke={glow} strokeWidth="1.5" strokeLinecap="round" />
+    </g>))}</g>;
+  }
+  if (shown === "focus") {
+    return <g>{positions.map((cx, i) => eyeWrap(i, cx, <g transform={`translate(${dx * 0.4} ${1.2 + dy * 0.4})`}>
+      <path d={`M${cx - 2.2} ${face.y - 0.8} h 4.4 a 2.2 2.2 0 0 1 -4.4 0z`} fill={glow} />
+      <path d={`M${cx - 2.8} ${face.y - 1.8} h 5.6`} stroke={glow} strokeWidth="1.5" strokeLinecap="round" />
+    </g>))}</g>;
+  }
+  if (shown === "puzzled") {
+    return <g>
+      {eyeWrap(0, positions[0]!, <g>
+        <rect x={positions[0]! - 2.2} y={face.y - 4.6} width="4.4" height="9.2" rx="2.2" fill={glow} />
+        <ellipse cx={positions[0]! - 0.6} cy={face.y - 2.4} rx="1" ry="1.8" fill="#fff" opacity=".8" />
+      </g>)}
+      {eyeWrap(1, positions[1]!, <g>
+        <circle cx={positions[1]! + 0.2} cy={face.y + 0.4} r="2.4" fill={glow} />
+        <path d={`M${positions[1]! - 2.8} ${face.y - 4.4} l 5.6 -1.2`} stroke={glow} strokeWidth="1.4" strokeLinecap="round" />
+      </g>)}
+    </g>;
+  }
+  // rest: glowing pills or dots, each with a lit core and a soft halo (restarted whenever blinkNonce changes)
+  return <g key={blinkNonce}>
+    {positions.map((cx, i) => eyeWrap(i, cx, shape === "dot" ? (
+      <g>
+        <circle cx={cx + dx * 0.3} cy={face.y + dy * 0.3} r="4.8" fill={glow} opacity=".22" />
+        <circle cx={cx + dx * 0.3} cy={face.y + dy * 0.3} r="3.2" fill={glow} />
+        <circle cx={cx - 0.9 + dx * 0.3} cy={face.y - 1.1 + dy * 0.3} r="1.1" fill="#fff" opacity=".85" />
+      </g>
+    ) : (
+      <g>
+        <rect x={cx - 3.4 + dx * 0.3} y={face.y - 6.2 + dy * 0.3} width="6.8" height="12.4" rx="3.4" fill={glow} opacity=".22" />
+        <rect x={cx - 2.3 + dx * 0.3} y={face.y - 4.8 + dy * 0.3} width="4.6" height="9.6" rx="2.3" fill={glow} />
+        <rect x={cx - 1.5 + dx * 0.3} y={face.y - 3.8 + dy * 0.3} width="2" height="4" rx="1" fill="#fff" opacity=".78" />
+      </g>
+    )))}
+  </g>;
+}
+
+/** One of DuckBot's clay shapes or mini-bots: a smooth, rounded 3D-style companion with soft gradients, a glossy
+ * highlight and a squashy shadow. Purely presentational; DuskMark supplies the state, colour, size and reactions. */
 export const ClayDuck = forwardRef<ClayDuckHandle, {
   shape: string;
   colour: string;
@@ -337,7 +347,7 @@ export const ClayDuck = forwardRef<ClayDuckHandle, {
   className?: string;
   style?: CSSProperties;
 }>(function ClayDuck({ shape, colour, eyes, state, size = 44, animated = true, gaze = null, className, style }, ref) {
-  const key = (DUCK_BODY_IDS as readonly string[]).includes(shape) ? shape as DuckBodyId : "quack";
+  const key = (DUCK_BODY_IDS as readonly string[]).includes(shape) ? shape as DuckBodyId : DEFAULT_DUCK_BODY;
   const variant = VARIANTS[key];
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [motion, setMotion] = useState<{ kind: ClayDuckMotion; nonce: number; duration?: number } | null>(null);
@@ -358,14 +368,14 @@ export const ClayDuck = forwardRef<ClayDuckHandle, {
 
   const mood = moodOf(state);
   const ink = eyes || "#2b2018";
+  const glow = variant.glowColour ?? BOT_GLOW;
   const ids = {
     clip: `${uid}-clip`,
     shade: `${uid}-shade`,
-    bill: `${uid}-bill`,
-    water: `${uid}-water`,
-    wood: `${uid}-wood`,
-    leaf: `${uid}-leaf`,
+    screen: `${uid}-screen`,
+    visor: `${uid}-visor`,
   };
+  const visor = variant.visor;
   const motionClass = motion && animated ? `clay-duck-${motion.kind}` : "";
   return (
     <span
@@ -375,65 +385,69 @@ export const ClayDuck = forwardRef<ClayDuckHandle, {
       <svg viewBox="0 0 64 64" width={size} height={size} role={undefined} aria-hidden="true" overflow="visible" className="clay-duck-svg">
         <defs>
           <clipPath id={ids.clip}>{variant.body("#000")}</clipPath>
-          <radialGradient id={ids.shade} cx="34%" cy="24%" r="82%">
+          {visor && <clipPath id={ids.visor}><rect x={visor.x} y={visor.y} width={visor.w} height={visor.h} rx={visor.r} /></clipPath>}
+          <radialGradient id={ids.shade} gradientUnits="userSpaceOnUse" cx="21" cy="13" r="56">
             <stop offset="0" stopColor="#ffffff" stopOpacity=".62" />
             <stop offset=".42" stopColor="#ffffff" stopOpacity=".10" />
             <stop offset=".72" stopColor="#000000" stopOpacity="0" />
             <stop offset="1" stopColor="#000000" stopOpacity=".34" />
           </radialGradient>
-          <linearGradient id={ids.bill} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#ffc46b" />
-            <stop offset=".55" stopColor="#fb9a3c" />
-            <stop offset="1" stopColor="#f97316" />
-          </linearGradient>
-          <linearGradient id={ids.water} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#93e3ff" />
-            <stop offset="1" stopColor="#38bdf8" />
-          </linearGradient>
-          <linearGradient id={ids.wood} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d8a26b" />
-            <stop offset="1" stopColor="#9a6438" />
-          </linearGradient>
-          <linearGradient id={ids.leaf} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#86efac" />
-            <stop offset="1" stopColor="#22c55e" />
-          </linearGradient>
+          {visor && <linearGradient id={ids.screen} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#3a4a66" />
+            <stop offset=".42" stopColor="#1a2233" />
+            <stop offset="1" stopColor="#0a0e17" />
+          </linearGradient>}
         </defs>
-        <ellipse cx="32" cy="56.4" rx="18" ry="3.2" fill="#000" opacity=".16" />
+        <ellipse cx="32" cy="56.4" rx={variant.groundRx ?? 17.5} ry="3.1" fill="#000" opacity=".16" />
         <g key={motion?.nonce ?? 0} className={motionClass} style={{ transformOrigin: "32px 48px", transformBox: "view-box" }}>
           <g className={animated ? "clay-duck-breathe" : undefined} style={{ transformOrigin: "32px 52px", transformBox: "view-box" }}>
-            {variant.ground?.(ids)}
             {variant.body(colour)}
-            {variant.body(`url(#${ids.shade})`)}
-            {variant.front?.(colour)}
-            {variant.front?.(`url(#${ids.shade})`)}
-            {variant.decor?.(ids)}
-            {variant.extras(ids)}
-            {/* gloss and cheeks stay inside the duck's silhouette: no stray blob can peek out on dark backgrounds */}
+            {/* the sheen, gloss and cheeks are painted once inside the silhouette: no stray blob or seam on dark backgrounds */}
             <g clipPath={`url(#${ids.clip})`}>
+              <rect x="0" y="0" width="64" height="64" fill={`url(#${ids.shade})`} />
               <ellipse
                 cx={variant.shine.cx}
                 cy={variant.shine.cy}
                 rx={variant.shine.rx}
                 ry={variant.shine.ry}
                 fill="#fff"
-                opacity=".3"
+                opacity={variant.kind === "clay" ? ".3" : ".24"}
                 transform={variant.shine.rot ? `rotate(${variant.shine.rot} ${variant.shine.cx} ${variant.shine.cy})` : undefined}
               />
-              {variant.cheeks !== false && <>
+              {variant.inside?.(colour)}
+              {variant.kind === "clay" && variant.cheeks !== false && <>
                 <ellipse
-                  cx={variant.face.x - (variant.face.gap ?? 8) / 2 - 3.6}
-                  cy={variant.face.y + 4.4}
-                  rx="2.7" ry="1.5" fill="#ff7a59" opacity=".32"
+                  cx={variant.face.x - variant.face.gap / 2 - 4} cy={variant.face.y + 4.6}
+                  rx="2.9" ry="1.6" fill="#ff7a59" opacity=".34"
                 />
                 <ellipse
-                  cx={variant.face.x + (variant.face.gap ?? 8) / 2 + 3.6}
-                  cy={variant.face.y + 4.4}
-                  rx="2.7" ry="1.5" fill="#ff7a59" opacity=".32"
+                  cx={variant.face.x + variant.face.gap / 2 + 4} cy={variant.face.y + 4.6}
+                  rx="2.9" ry="1.6" fill="#ff7a59" opacity=".34"
                 />
               </>}
             </g>
-            <Eyes face={variant.face} mood={mood} ink={ink} feel={animated ? 1 : 0} gaze={gaze} blinkNonce={blinkNonce} />
+            {variant.extras?.(glow)}
+            {visor && <>
+              <rect x={visor.x} y={visor.y} width={visor.w} height={visor.h} rx={visor.r} fill={`url(#${ids.screen})`} />
+              <g clipPath={`url(#${ids.visor})`}>
+                <ellipse
+                  cx={visor.x + visor.w * 0.3} cy={visor.y + visor.h * 0.25}
+                  rx={visor.w * 0.24} ry={visor.h * 0.15}
+                  fill="#fff" opacity=".16"
+                  transform={`rotate(-9 ${visor.x + visor.w * 0.3} ${visor.y + visor.h * 0.25})`}
+                />
+                <rect x={visor.x} y={visor.y + visor.h * 0.72} width={visor.w} height={visor.h * 0.4} fill="#fff" opacity=".045" />
+              </g>
+            </>}
+            {variant.kind === "bot" ? <>
+              <BotEyes face={variant.face} mood={mood} shape={variant.glow ?? "pill"} glow={glow} feel={animated ? 1 : 0} gaze={gaze} blinkNonce={blinkNonce} />
+              {variant.smile && (mood === "rest" || mood === "happy") && <path
+                d={`M${variant.face.x - 2.7} ${variant.face.y + 6.7} Q ${variant.face.x} ${variant.face.y + 9.3} ${variant.face.x + 2.7} ${variant.face.y + 6.7}`}
+                fill="none" stroke={glow} strokeWidth="1.9" strokeLinecap="round" opacity=".9"
+              />}
+            </> : (
+              <Eyes face={variant.face} mood={mood} ink={ink} feel={animated ? 1 : 0} gaze={gaze} blinkNonce={blinkNonce} />
+            )}
           </g>
         </g>
       </svg>

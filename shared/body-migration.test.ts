@@ -11,8 +11,12 @@ const SAVED_BEFORE = [
   "hex", "gem", "crystal", "dome", "arch", "leaf", "house",
 ];
 // the smooth bodies, and the website's renames of them, each onto the pixel body that took its place
-const SITE_NAMES = { clover: "puff", capsule: "mochi", gem: "boxo", blob: "pip", teardrop: "drip", square: "loaf", crescent: "wisp" };
-const SMOOTH = { circle: "pip", squircle: "loaf", pill: "mochi", hex: "boxo", star: "starry", heart: "hearty", drop: "drip", moon: "wisp", cloud: "puff", pixel: "tofu" };
+const SITE_NAMES = { capsule: "mochi", gem: "boxo", blob: "pip", teardrop: "drip", square: "loaf", crescent: "wisp" };
+const SMOOTH = { circle: "pip", squircle: "loaf", pill: "mochi", hex: "boxo", star: "starry", heart: "hearty", drop: "drip", moon: "wisp", pixel: "tofu" };
+// the older shape names that now name a clay shape or mini-bot themselves
+const CLAY_NAMES = { cloud: "cloud", clover: "clover", pebble: "pebble", dome: "dome" };
+// the ten earlier clay ducks, each onto the clay shape or mini-bot it draws as now
+const OLD_DUCKS = { quack: "pebble", puddle: "cloud", duckling: "cat", mallard: "headset", splash: "dome", nest: "cube", rubber: "orb", plop: "pebble", pond: "clover", fluff: "cloudbot" };
 
 describe("body migration", () => {
   it("names exactly the bodies the engine draws", () => {
@@ -27,6 +31,11 @@ describe("body migration", () => {
 
   it("moves the smooth bodies and the website's renames onto their pixel bodies", () => {
     for (const [from, to] of Object.entries({ ...SMOOTH, ...SITE_NAMES })) expect(migrateBodyId(from), from).toBe(to);
+  });
+
+  it("keeps the older names that are clay shapes now on that shape, and moves the earlier clay ducks onto theirs", () => {
+    for (const [from, to] of Object.entries(CLAY_NAMES)) expect(migrateBodyId(from), from).toBe(to);
+    for (const [from, to] of Object.entries(OLD_DUCKS)) expect(migrateBodyId(from), from).toBe(to);
   });
 
   it("keeps our own ids as they are", () => {

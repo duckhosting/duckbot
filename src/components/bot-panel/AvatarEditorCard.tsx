@@ -1,18 +1,17 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
-import { upperFirst } from "@/lib/lower-first";
 import { MAUS_COLOR_LABEL, PICKER_COLORS, colorSwatch, rowsOfFive, type MausState } from "@/lib/mascot";
 import type { Bot } from "@/state/store";
-import { DEFAULT_BOT_BODY, wearsBody, type BotBodyId } from "../../../shared/bot-body";
-import { DUCK_BODY_IDS } from "../../../shared/duck-bodies";
+import { DEFAULT_BOT_BODY, wearsBody } from "../../../shared/bot-body";
+import { DUCK_BODY_IDS, DUCK_BODY_NAMES, type DuckBodyId } from "../../../shared/duck-bodies";
 import { MausAvatar } from "../Avatar";
 import { BodyRing } from "../mascot-view";
 import { useAvatarImage, type AvatarPatch } from "../avatar-editing";
 
 export type AvatarEditorTab = "bot" | "generate" | "upload";
 
-/** DuckBot's clay ducks, in two rows of five. */
+/** DuckBot's clay shapes and mini-bots, in two rows of five. */
 const SHAPE_ROWS = rowsOfFive(DUCK_BODY_IDS);
 
 export function AvatarEditorCard({ bot, onPatch, onClose }: {
@@ -33,7 +32,7 @@ export function AvatarEditorCard({ bot, onPatch, onClose }: {
   }, []);
   const pickMascot = (patch: AvatarPatch) => onPatch(crop === "mascot" ? patch : { ...patch, avatarCrop: "mascot" });
   const body = bot.mascotBody ?? DEFAULT_BOT_BODY;
-  const shapeButton = (id: BotBodyId) => {
+  const shapeButton = (id: DuckBodyId) => {
     const chosen = !showsImage && wearsBody(body, id);
     return (
       <button
@@ -41,7 +40,7 @@ export function AvatarEditorCard({ bot, onPatch, onClose }: {
         type="button"
         disabled={busy}
         aria-pressed={chosen}
-        aria-label={t("botPanel.avatar.shapeNamed", { name: upperFirst(id) })}
+        aria-label={t("botPanel.avatar.shapeNamed", { name: DUCK_BODY_NAMES[id] })}
         title={id}
         onClick={() => pickMascot({ mascotBody: id })}
         className="group/shape relative flex size-12 cursor-pointer items-center justify-center disabled:opacity-50"

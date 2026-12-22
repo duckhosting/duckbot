@@ -22,8 +22,8 @@ const renderBot = (bot: Partial<BotAvatarProps["bot"]>) =>
   );
 
 describe("MausAvatar body", () => {
-  it("wears DuckBot's clay duck when no body is given", () => {
-    expect(bodyOf(render({}))).toBe("quack");
+  it("wears DuckBot's default clay shape when no body is given", () => {
+    expect(bodyOf(render({}))).toBe("pebble");
   });
 
   it("wears the body it is given, drawing an older body as the one it moved to", () => {
@@ -34,9 +34,9 @@ describe("MausAvatar body", () => {
     expect(bodyOf(render({ bodyId: "squircle" }))).toBe("loaf");
   });
 
-  it("falls back to the clay duck for an unknown body", () => {
+  it("falls back to the default clay shape for an unknown body", () => {
     // SAFETY: "hexagram" is deliberately not a body id, to exercise the runtime fallback for persisted or streamed data.
-    expect(bodyOf(render({ bodyId: "hexagram" as MausAvatarProps["bodyId"] }))).toBe("quack");
+    expect(bodyOf(render({ bodyId: "hexagram" as MausAvatarProps["bodyId"] }))).toBe("pebble");
   });
 
   it("paints the body with the bot's electric colour", () => {
@@ -62,17 +62,20 @@ describe("mascot facial feature colors", () => {
     for (const bot of [{ color: "chrome" as const, mascotFaceColor: null }, {}]) expect(attr(renderBot(bot), "eyes")).toBe("#fff");
   });
 
-  it("draws an older pixel body or costume as a clay duck: every bot row is a clay duck now", () => {
-    // a bot saved in a costume reads through to its pixel body, and both draw on the nearest clay duck
+  it("draws an older pixel body, costume or earlier clay duck as a clay shape: every bot row is a clay shape now", () => {
+    // a bot saved in a costume reads through to its pixel body, and both draw on the nearest clay shape
     const costume = renderBot({ mascotBody: "pumpkin" });
     expect(attr(costume, "body")).toBe("pip");
-    expect(attr(costume, "clay-body")).toBe("plop");
+    expect(attr(costume, "clay-body")).toBe("orb");
     expect(attr(costume, "eyes")).toBe("#fff");
     expect(costume).toContain("clay-duck-svg");
     expect(costume).not.toContain('shape-rendering="crispEdges"');
-    // Hj's saved body (pip) shows the plop duck instead of the old red pixel mascot
-    expect(attr(renderBot({ mascotBody: "pip", color: "red" }), "clay-body")).toBe("plop");
-    expect(attr(renderBot({ mascotBody: "starry" }), "clay-body")).toBe("splash");
+    // Hj's saved body (pip) shows the orb mini-bot instead of the old red pixel mascot
+    expect(attr(renderBot({ mascotBody: "pip", color: "red" }), "clay-body")).toBe("orb");
+    expect(attr(renderBot({ mascotBody: "starry" }), "clay-body")).toBe("clover");
+    // the earlier clay ducks (quack, puddle, …) now draw as the clay shapes they map to
+    expect(attr(renderBot({ mascotBody: "quack" }), "clay-body")).toBe("pebble");
+    expect(attr(renderBot({ mascotBody: "fluff" }), "clay-body")).toBe("cloudbot");
     for (const body of ["kit", "hop", "bruin", "boo", "mochi", "loaf", "cheep", "ribbit", "goo", "puff", "sprout", "drip", "hearty", "hoot", "boxo", "egg", "wisp", "tofu"] as const) {
       expect(renderBot({ mascotBody: body }), body).toContain("clay-duck-svg");
     }

@@ -47,7 +47,7 @@ describe("BotProfileAvatarCard body picker", () => {
     }
   });
 
-  it("offers only DuckBot's clay ducks and no Halloween costumes", () => {
+  it("offers only DuckBot's clay shapes and no Halloween costumes", () => {
     const markup = renderCard(makeBot({ mascotBody: "witch" }));
 
     expect(markup).not.toContain(">Halloween<");
@@ -55,18 +55,18 @@ describe("BotProfileAvatarCard body picker", () => {
     expect(markup).not.toContain('aria-pressed="true" aria-label="Use the');
   });
 
-  it("marks the current body pressed and the rest unpressed, defaulting to quack", () => {
+  it("marks the current body pressed and the rest unpressed, defaulting to pebble", () => {
     const markup = renderCard(makeBot());
 
-    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.quack} body"`);
-    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
+    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.pebble} body"`);
+    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.cloud} body"`);
   });
 
   it("reflects an explicitly chosen body", () => {
-    const markup = renderCard(makeBot({ mascotBody: "puddle" }));
+    const markup = renderCard(makeBot({ mascotBody: "cloud" }));
 
-    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
-    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.duckling} body"`);
+    expect(markup).toContain(`aria-pressed="true" aria-label="Use the ${DUSK_BODY_NAMES.cloud} body"`);
+    expect(markup).toContain(`aria-pressed="false" aria-label="Use the ${DUSK_BODY_NAMES.cube} body"`);
   });
 
   it("offers zoom and drag framing for a custom image", () => {
@@ -90,7 +90,7 @@ describe("BotProfileAvatarCard body picker", () => {
     const markup = renderCard(makeBot({ avatarCrop: "circle" }));
 
     expect(markup).not.toContain(">Body<");
-    expect(markup).not.toContain(`aria-label="Use the ${DUSK_BODY_NAMES.puddle} body"`);
+    expect(markup).not.toContain(`aria-label="Use the ${DUSK_BODY_NAMES.cloud} body"`);
   });
 
   it("hides the body picker for every flat crop, not just circle", () => {

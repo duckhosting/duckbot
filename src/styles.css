@@ -3641,8 +3641,8 @@ button:disabled.bg-danger {
 }
 
 
-/* ── DuckBot clay ducks ─────────────────────────────────────────────────────
-   Smooth, soft motions for the clay duck mascots (src/components/ClayDuck.tsx).
+/* ── DuckBot clay shapes & mini-bots ────────────────────────────────────────
+   Smooth, soft motions for the clay shape mascots (src/components/ClayDuck.tsx).
    Everything stops under prefers-reduced-motion. */
 .clay-duck-svg { display: block; }
 .clay-duck-eye { transform-box: view-box; }

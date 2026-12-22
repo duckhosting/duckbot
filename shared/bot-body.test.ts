@@ -14,7 +14,8 @@ describe("bot bodies", () => {
   it("accepts every id an older version saved and saves the body it draws as now", () => {
     for (const id of LEGACY_BODY_IDS) expect(DUSK_BODY_IDS).toContain(botBodySchema.parse(id));
     expect(botBodySchema.parse("cursor")).toBe("kit");
-    expect(botBodySchema.parse("clover")).toBe("puff");
+    expect(botBodySchema.parse("square")).toBe("loaf");
+    expect(botBodySchema.parse("quack")).toBe("pebble");
     expect(botBodySchema.safeParse("hexagram").success).toBe(false);
   });
 
