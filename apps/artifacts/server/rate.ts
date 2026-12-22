@@ -10,7 +10,7 @@ export const RATE_LIMITS = {
   /** a bot's sharing changes, apart from the person's own Share button */
   botShareChanges: { max: 20, windowMs: HOUR },
   invites: { max: 50, windowMs: DAY },
-  /** Security: each answer says whether an address has a dusk bot account, so asking is capped per account */
+  /** Security: each answer says whether an address has a DuckBot account, so asking is capped per account */
   lookups: { max: 60, windowMs: HOUR },
   lookupsDaily: { max: 200, windowMs: DAY },
   reportsIp: { max: 10, windowMs: HOUR },

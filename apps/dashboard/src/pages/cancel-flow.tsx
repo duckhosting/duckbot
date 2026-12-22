@@ -20,7 +20,7 @@ import { Choice, Modal } from "../ui/controls";
 import { Button, cx, Skeleton } from "../ui/kit";
 import { cartText, planSelection } from "./plan-sheet";
 
-export const CONTACT = "mailto:hello@dusk.bot";
+export const CONTACT = "mailto:support@duckhost.top";
 
 /** the reasons in the order they are offered; one is needed, and "prefer not to say" counts */
 export const REASONS: Array<{ id: CancelAnswer; label: string }> = [
@@ -31,7 +31,7 @@ export const REASONS: Array<{ id: CancelAnswer; label: string }> = [
   { id: "broken", label: "i'm having technical problems" },
   { id: "skip", label: "prefer not to say" },
 ];
-/** the paid plans keep a dusk cloud's files this many days after the plan ends, then delete them */
+/** the paid plans keep a Duck Cloud's files this many days after the plan ends, then delete them */
 export const KEPT_DAYS = 30;
 const DAY = 86_400_000;
 
@@ -63,7 +63,7 @@ export function botNames(names: readonly string[], total: number): string {
   return shown.length === 1 ? shown[0]! : `${shown.slice(0, -1).join(", ")} and ${shown[shown.length - 1]}`;
 }
 
-/** what ends with the plan, in the person's own numbers and names when known; `keepsLicense` is a work license that outlives the dusk cloud */
+/** what ends with the plan, in the person's own numbers and names when known; `keepsLicense` is a work license that outlives the Duck Cloud */
 export function losses(opts: { desk: boolean; work: boolean; keepsLicense: boolean; keptUntil: string; recap?: AccountRecap | null }): Array<{ icon: LossIcon; text: string }> {
   const r = opts.recap;
   const bots = r?.bots ?? 0;
@@ -75,7 +75,7 @@ export function losses(opts: { desk: boolean; work: boolean; keepsLicense: boole
       { icon: "bots" as const, text: `${who} ${bots === 1 ? "stops" : "stop"} working when your mac sleeps` },
       { icon: "routines" as const, text: routines > 1 ? `your ${routines} routines only run while your mac is awake` : routines === 1 ? "your routine only runs while your mac is awake" : "routines only run while your mac is awake" },
       ...(apps > 0 ? [{ icon: "apps" as const, text: apps === 1 ? "the app they use only works while your mac is awake" : `the ${apps} apps they use only work while your mac is awake` }] : []),
-      { icon: "memory" as const, text: `your dusk cloud's files, and what your bots remember there, are kept until ${opts.keptUntil}, then deleted` },
+      { icon: "memory" as const, text: `your Duck Cloud's files, and what your bots remember there, are kept until ${opts.keptUntil}, then deleted` },
     ] : []),
     ...(opts.work && !opts.keepsLicense ? [{ icon: "work" as const, text: "work use is no longer covered. personal use stays free." }] : []),
   ];
@@ -170,7 +170,7 @@ function Smaller({ plus, smaller, work, busy, onDowngrade, catalog, interval }: 
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3">
       <div className="min-w-0 flex-1 basis-[200px]">
         <p className="text-14 text-ink">switch to {plus.name}</p>
-        <p className="num text-13 text-ink-3">{cartText(priceCart(smaller, catalog), interval)}, a smaller dusk cloud{work ? ", work license included" : ""}</p>
+        <p className="num text-13 text-ink-3">{cartText(priceCart(smaller, catalog), interval)}, a smaller Duck Cloud{work ? ", work license included" : ""}</p>
       </div>
       <Button size="sm" onClick={onDowngrade} disabled={busy !== null}>{busy === "downgrade" ? "changing" : "continue to change plan"}</Button>
     </div>
@@ -192,7 +192,7 @@ export function CancelFlow({ open, onClose, catalog }: { open: boolean; onClose(
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState<"downgrade" | "cancel" | "restart" | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // what was cancelled, as it was: a dusk cloud cancelled alone changes the plan it is read from
+  // what was cancelled, as it was: a Duck Cloud cancelled alone changes the plan it is read from
   const [ended, setEnded] = useState<{ sel: Selection; keepsLicense: boolean } | null>(null);
   // the dialog refocuses whenever its onClose changes, so it gets one that never does
   const closeRef = useRef(onClose);
@@ -267,15 +267,15 @@ export function CancelFlow({ open, onClose, catalog }: { open: boolean; onClose(
     : step === "reason" ? "why are you leaving?"
       : step === "offer" ? (reason === "unused" ? "your bots this month" : shown === "downgrade" ? "keep it for less" : reason === "broken" ? "let's fix it" : reason === "feature" ? "tell us what's missing" : "free stays free")
         : step === "losses" ? "what you'd lose"
-          : step === "confirm" ? (keepsLicense ? "cancel your dusk cloud?" : "cancel your plan?")
-            : keepsLicense ? "your dusk cloud is cancelled" : "your plan is cancelled";
+          : step === "confirm" ? (keepsLicense ? "cancel your Duck Cloud?" : "cancel your plan?")
+            : keepsLicense ? "your Duck Cloud is cancelled" : "your plan is cancelled";
   const saves = cheaper && <Smaller plus={cheaper} smaller={smaller} work={work} busy={busy} onDowngrade={() => void downgrade()} catalog={catalog} interval={sel.interval} />;
   const keepButton = <Button variant="primary" onClick={keep}>keep my plan</Button>;
-  const onwardLabel = step === "offer" ? "no thanks, continue" : step === "losses" ? "i understand, continue" : keepsLicense ? "continue to cancel dusk cloud" : "continue to cancel";
+  const onwardLabel = step === "offer" ? "no thanks, continue" : step === "losses" ? "i understand, continue" : keepsLicense ? "continue to cancel Duck Cloud" : "continue to cancel";
   const footer = step === "done"
     ? <><Button onClick={() => void restart()} disabled={busy !== null}>{busy === "restart" ? "resuming" : "resume my plan"}</Button><Button variant="primary" onClick={onClose}>done</Button></>
     : step === "confirm"
-      ? <><Button onClick={() => void stop()} disabled={busy !== null}>{busy === "cancel" ? "cancelling" : keepsLicense ? "cancel dusk cloud" : "cancel subscription"}</Button>{keepButton}</>
+      ? <><Button onClick={() => void stop()} disabled={busy !== null}>{busy === "cancel" ? "cancelling" : keepsLicense ? "cancel Duck Cloud" : "cancel subscription"}</Button>{keepButton}</>
       : <><Button onClick={next} disabled={busy !== null}>{onwardLabel}</Button>{keepButton}</>;
   const dots = step === "done" ? null : <Dots steps={steps} at={step} />;
   const pad = "px-7 max-sm:px-5";
@@ -318,9 +318,9 @@ export function CancelFlow({ open, onClose, catalog }: { open: boolean; onClose(
             <>
               <p>most problems clear up with a restart, and we answer every message.</p>
               <div className="mt-4 flex flex-col gap-1.5">
-                {desk && <HelpLink to="/cloud" onClick={helped}>restart your dusk cloud</HelpLink>}
+                {desk && <HelpLink to="/cloud" onClick={helped}>restart your Duck Cloud</HelpLink>}
                 <HelpLink to="/workspaces" onClick={helped}>check that your computers are connected</HelpLink>
-                <HelpLink to={`${CONTACT}?subject=${encodeURIComponent("something broke")}${said ? `&body=${encodeURIComponent(said)}` : ""}`} external onClick={helped}>tell us what broke at hello@dusk.bot</HelpLink>
+                <HelpLink to={`${CONTACT}?subject=${encodeURIComponent("something broke")}${said ? `&body=${encodeURIComponent(said)}` : ""}`} external onClick={helped}>tell us what broke at support@duckhost.top</HelpLink>
               </div>
             </>
           ) : (
@@ -328,7 +328,7 @@ export function CancelFlow({ open, onClose, catalog }: { open: boolean; onClose(
               <p>tell us and we'll reply. it may already be there, or be close.</p>
               <div className="mt-4 flex flex-col gap-1.5">
                 <HelpLink to="/connectors" onClick={helped}>see the apps your bots can use</HelpLink>
-                <HelpLink to={`${CONTACT}?subject=${encodeURIComponent("a missing feature")}${said ? `&body=${encodeURIComponent(said)}` : ""}`} external onClick={helped}>tell us what's missing at hello@dusk.bot</HelpLink>
+                <HelpLink to={`${CONTACT}?subject=${encodeURIComponent("a missing feature")}${said ? `&body=${encodeURIComponent(said)}` : ""}`} external onClick={helped}>tell us what's missing at support@duckhost.top</HelpLink>
               </div>
             </>
           )}
@@ -337,21 +337,21 @@ export function CancelFlow({ open, onClose, catalog }: { open: boolean; onClose(
 
       {step === "losses" && (
         <>
-          <p>{keepsLicense ? `your dusk cloud keeps working until ${until} and your work license stays. after that:` : `everything keeps working until ${until}. after that:`}</p>
+          <p>{keepsLicense ? `your Duck Cloud keeps working until ${until} and your work license stays. after that:` : `everything keeps working until ${until}. after that:`}</p>
           <LossList rows={losses({ desk, work, keepsLicense, keptUntil, recap })} />
         </>
       )}
 
       {step === "confirm" && (
         <>
-          <p>{keepsLicense ? `your dusk cloud ends on ${until}, not today. it keeps working until then and isn't charged again. your work license stays and keeps renewing.`
+          <p>{keepsLicense ? `your Duck Cloud ends on ${until}, not today. it keeps working until then and isn't charged again. your work license stays and keeps renewing.`
             : `your plan ends on ${until}, not today. everything keeps working until then, and you won't be charged${trial ? "" : " again"}.`}</p>
-          <p className="mt-3">{desk ? `your dusk cloud's files are kept until ${keptUntil}. ` : ""}you can resume any time before {until}.</p>
+          <p className="mt-3">{desk ? `your Duck Cloud's files are kept until ${keptUntil}. ` : ""}you can resume any time before {until}.</p>
         </>
       )}
 
       {step === "done" && (
-        <p role="status">{keepsLicense ? `your dusk cloud works until ${until} and isn't charged again.` : `you have access until ${until}.`} resume any time before then and nothing changes.</p>
+        <p role="status">{keepsLicense ? `your Duck Cloud works until ${until} and isn't charged again.` : `you have access until ${until}.`} resume any time before then and nothing changes.</p>
       )}
       {error && <p role="alert" className="mt-3 text-13 text-bad">{error}</p>}
     </Modal>

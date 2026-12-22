@@ -109,7 +109,7 @@ describe("unsafe content", () => {
 
 describe("text helpers", () => {
   it("counts words across scripts", () => {
-    expect(wordCount("Hello, world! It's dusk-bot 2026.")).toBe(5);
+    expect(wordCount("Hello, world! It's DuckBot 2026.")).toBe(5);
     expect(wordCount("")).toBe(0);
   });
 

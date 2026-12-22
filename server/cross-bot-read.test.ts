@@ -36,7 +36,7 @@ describe("crossReadThreads", () => {
     expect(crossReadThreads(["th_main", "th_room", "th_task"], new Set(["th_room"]), () => true, (id) => id === "th_room")).toEqual(["th_main", "th_room", "th_task"]);
   });
 
-  it("leaves out a chat a dusk cloud guest drove", () => {
+  it("leaves out a chat a Duck Cloud guest drove", () => {
     expect(crossReadThreads(["th_main", "th_guest"], new Set(), (id) => id !== "th_guest")).toEqual(["th_main"]);
   });
 });

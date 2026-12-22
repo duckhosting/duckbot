@@ -57,7 +57,7 @@ export function WorkspaceGate({ children }: { children: (detail: WorkspaceDetail
   return <>{children(detail)}</>;
 }
 
-/** a workspace action: sent as a command, picked up on the workspace's next report, then confirmed. a dusk cloud we put
+/** a workspace action: sent as a command, picked up on the workspace's next report, then confirmed. a Duck Cloud we put
  *  to sleep takes it too: it wakes first, and the command waits for it */
 export function CommandButton({ kind, target, label, doing, variant = "outline", confirm, disabled }: { kind: CommandKind; target: string; label: string; doing: string; variant?: "outline" | "primary" | "danger" | "ghost"; confirm?: string; disabled?: boolean }) {
   const { command, pendingFor, workspace } = useSession();

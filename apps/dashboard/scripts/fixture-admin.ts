@@ -368,7 +368,7 @@ async function seedWeb(app: ReturnType<typeof createDashboardApp>, accounts: See
   const { analytics } = app;
   const visit = async (visitor: string, start: number, opts: { pages?: string[]; goals?: Array<[string, Record<string, string>?]>; touch?: (typeof TOUCHES)[number]; place?: (typeof CITIES)[number] } = {}) => {
     const touch = opts.touch ?? weightedTouch(), place = opts.place ?? placeOf(), mobile = rand() < 0.32;
-    const term = touch.channel === "search" && rand() < 0.6 ? pick(["ai-assistant", "dusk-bot", "personal-ai-agent", "local-ai-assistant", "ai-for-work"]) : undefined;
+    const term = touch.channel === "search" && rand() < 0.6 ? pick(["ai-assistant", "DuckBot", "personal-ai-agent", "local-ai-assistant", "ai-for-work"]) : undefined;
     const session = vid(), pages = opts.pages ?? ["/", ...(rand() < 0.55 ? [pick(PATHS.slice(1))] : []), ...(rand() < 0.25 ? [pick(PATHS.slice(1))] : [])];
     const base = { session, host: rand() < 0.92 ? "dusk.bot" : "preview.dusk.bot", country: place[0], region: place[1], city: place[2], lat: place[3], lon: place[4], device: mobile ? "mobile" as const : "desktop" as const,
       os: mobile ? (rand() < 0.6 ? "ios" as const : "android" as const) : pick(["mac", "windows", "linux"] as const), browser: pick(["chrome", "safari", "firefox", "edge"] as const) };

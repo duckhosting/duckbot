@@ -51,7 +51,7 @@ export function ReportDialog({ open, onClose, id, version }: { open: boolean; on
               <span className="flex size-10 items-center justify-center rounded-full bg-ink/[0.06]"><Check size={18} aria-hidden="true" /></span>
               <div>
                 <h2 className="text-[16px] font-medium">Thanks. We'll review this.</h2>
-                <p className="mt-1 text-[13.5px] text-ink-secondary">If it breaks the dusk bot terms, we take it down.</p>
+                <p className="mt-1 text-[13.5px] text-ink-secondary">If it breaks the DuckBot terms, we take it down.</p>
               </div>
             </div>
           ) : (

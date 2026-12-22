@@ -12,7 +12,7 @@ import { Button, ButtonLink, cx } from "../ui/kit";
 import { AnimatePresence } from "../ui/motion";
 import { PlanSheet, planSelection, type PaidPlan } from "./plan-sheet";
 
-/** what dusk cloud does for someone, said the same way everywhere it is offered */
+/** what Duck Cloud does for someone, said the same way everywhere it is offered */
 export const CLOUD_POINTS = [
   "always available, even with your laptop shut",
   "routines run on time, day and night",
@@ -38,7 +38,7 @@ export const CHECKOUT_SOON = "paid plans open soon. your account is ready, and w
 export const trialFor = (catalog: Pick<PlanCatalog, "trialDays"> | null, desktop?: string | null) => (catalog?.trialDays && desktop !== "dedicated" ? catalog.trialDays : undefined);
 /** the checkout button while a first plan starts free, else null */
 export const trialAction = (catalog: Pick<PlanCatalog, "trialDays"> | null, desktop?: string | null) => { const days = trialFor(catalog, desktop); return days ? `start ${days}-day free trial` : null; };
-export const checkoutDone = (catalog: Pick<PlanCatalog, "trialDays"> | null, desktop?: string | null) => (trialFor(catalog, desktop) ? "your free trial started. your dusk cloud is being set up." : "paid. your dusk cloud is being set up.");
+export const checkoutDone = (catalog: Pick<PlanCatalog, "trialDays"> | null, desktop?: string | null) => (trialFor(catalog, desktop) ? "your free trial started. your Duck Cloud is being set up." : "paid. your Duck Cloud is being set up.");
 
 /** checkout for a plan in one click: monthly, the first region, personal use; the plans page has every option */
 export function useQuickCheckout(source: CheckoutSource) {
@@ -86,7 +86,7 @@ export function CloudHero({ source = "dash_home" }: { source?: CheckoutSource })
           {error && <p role="alert" className="mt-4 text-14 text-bad">{error}</p>}
           <div className="mt-6 flex flex-wrap gap-2">
             <Button variant="primary" onClick={() => void buy("starter")} disabled={busy || !catalog}>
-              {busy ? <><LoaderCircle size={17} strokeWidth={2} className="spin" aria-hidden />opening checkout</> : trialAction(catalog) ?? "get dusk cloud"}
+              {busy ? <><LoaderCircle size={17} strokeWidth={2} className="spin" aria-hidden />opening checkout</> : trialAction(catalog) ?? "get Duck Cloud"}
             </Button>
             <ButtonLink to="/billing">compare plans</ButtonLink>
           </div>

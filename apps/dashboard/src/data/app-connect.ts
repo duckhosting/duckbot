@@ -181,7 +181,7 @@ export function useAppCommands() {
   };
   return {
     flows,
-    /** `wake`: the dusk cloud we put to sleep that runs this workspace; it wakes first */
+    /** `wake`: the Duck Cloud we put to sleep that runs this workspace; it wakes first */
     connect: start("connect"),
     disconnect: start("disconnect"),
     finish: (state: string, status: string | null, names: Parameters<typeof finishSignIn>[3]) =>

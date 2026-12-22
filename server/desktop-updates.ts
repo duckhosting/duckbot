@@ -61,7 +61,7 @@ export function vpsUpdateDecision(input: {
 export interface VpsUpdateTarget { ownerId: string; label: string }
 
 /**
- * Keeps every bot desktop on a VPS (or a dusk cloud home) on the current image: after a server update, and every so often,
+ * Keeps every bot desktop on a VPS (or a Duck Cloud home) on the current image: after a server update, and every so often,
  * each outdated desktop that nothing uses is replaced on its home volume, one at a time. A desktop in use waits for the
  * next pass, or is updated by the turn that wakes it. A failure leaves the old desktop as it was and is tried again later.
  */

@@ -130,7 +130,7 @@ export function trackOnboardingStep(step: string, fromApp: boolean, skipped = fa
 type UpsellSource = "dash_sidebar" | "dash_invested" | "dash_routines";
 const upsells = upsellClock((action, label, ms) => track({ name: "page_action", props: { action, path: currentPath, label, ...(ms !== null ? { ms } : {}) } }));
 
-/** a dusk cloud upsell seen, opened or put away; label is its checkout source, so the funnel can line them up */
+/** a Duck Cloud upsell seen, opened or put away; label is its checkout source, so the funnel can line them up */
 export function trackUpsell(step: Exclude<UpsellStep, "ignored">, source: UpsellSource) {
   upsells.report(step, source);
 }

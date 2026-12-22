@@ -80,7 +80,7 @@ describe("the public edge and a sleeping home", () => {
   it("wakes a sleeping home for the desktop's reconnect check and a signed-in page load, answering waking at once", async () => {
     const { f, c, send, asleep } = await edged(60);
     await asleep();
-    const electron = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) dusk bot/0.2.28 Chrome/142.0 Electron/39.0 Safari/537.36";
+    const electron = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) DuckBot/0.2.28 Chrome/142.0 Electron/39.0 Safari/537.36";
     const look = await send("/.well-known/duskbot/environment", { headers: { "user-agent": electron, accept: "application/json" } });
     expect(look.status).toBe(503);
     expect(look.headers.get("x-dusk-cloud-power")).toBe("waking");
@@ -93,7 +93,7 @@ describe("the public edge and a sleeping home", () => {
 
   it("tells a person's app opening its home from crawlers and background reads", () => {
     const at = (path: string, headers: Record<string, string>, method = "GET") => openingWake(new Request(`https://d.example${path}`, { method, headers }), new URL(`https://d.example${path}`));
-    const electron = { "user-agent": "Mozilla/5.0 dusk bot/0.2.28 Chrome/142.0 Electron/39.0 Safari/537.36" };
+    const electron = { "user-agent": "Mozilla/5.0 DuckBot/0.2.28 Chrome/142.0 Electron/39.0 Safari/537.36" };
     const page = { "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" };
     expect(at("/.well-known/duskbot/environment", electron)).toBe(true);
     expect(at("/.well-known/duskbot/environment", { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" })).toBe(false);
@@ -114,7 +114,7 @@ describe("the public edge and a sleeping home", () => {
     // a page's read while it sleeps learns that it sleeps, so it wakes it on the person's next action instead of polling
     expect(anonymous.headers.get("x-dusk-cloud-power")).toBe("asleep");
     // and it is told the truth: nothing is waking it, so it never reads "waking up" and waits for a wake nobody started
-    expect(await anonymous.text()).toBe("This dusk bot is asleep. It wakes when someone uses it.");
+    expect(await anonymous.text()).toBe("This DuckBot is asleep. It wakes when someone uses it.");
     expect((await send("/api/events", { headers: { cookie: "s=1" } })).headers.get("x-dusk-cloud-power")).toBe("asleep");
     await f.service.reconcile();
     expect(f.api.machines.get(c.serverId!)!.state).toBe("suspended");

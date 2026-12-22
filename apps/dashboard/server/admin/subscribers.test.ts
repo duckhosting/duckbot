@@ -65,7 +65,7 @@ describe("subscriber rows", () => {
     });
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ accountId: "a", email: "a@x.test", country: "IN", plan: "starter", bucket: "trial", status: "trial day 2 of 3", messages7d: 4, messages: 10,
-      turns: 12, failed: 2, bots: 3, routines: 3, apps: 1, engines: ["claude", "codex"], platforms: ["mac", "windows"], places: ["dusk cloud", "own server", "this computer"], cloud: "asleep" });
+      turns: 12, failed: 2, bots: 3, routines: 3, apps: 1, engines: ["claude", "codex"], platforms: ["mac", "windows"], places: ["Duck Cloud", "own server", "this computer"], cloud: "asleep" });
   });
   it("marks a person with an open dispute at risk, and clears it once the dispute closes", () => {
     const row = (type: string, ref: string, accountId = "a") => ({ type, providerRef: ref, accountId }) as never;

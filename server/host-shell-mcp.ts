@@ -261,7 +261,7 @@ export async function findFiles(
   return { text: `The file search could not run on this computer (${clip(failure, 300)}). Use run_command to look in a likely folder instead, with a depth limit.`, isError: true };
 }
 
-/** The desktop app's own server lends its computer's shell, a dusk cloud home its own and a server the person runs on a
+/** The desktop app's own server lends its computer's shell, a Duck Cloud home its own and a server the person runs on a
  * computer of theirs with `duskbot serve` its own to its owner and admins (where Claude Code and Codex run their shell
  * too), only to an engine
  * that has none, in a turn that works on this computer: never Off, a VPS or team computer, a policy that bars this
@@ -291,7 +291,7 @@ export function mountsHostShell(input: {
 }
 
 /** The server's launch line, working in `folder`, its search never listing what lies under `hidden`; where the bot box
- * is on (a dusk cloud home) it runs boxed with `folder` and the bot's own folder writable, as the bot's engine would. */
+ * is on (a Duck Cloud home) it runs boxed with `folder` and the bot's own folder writable, as the bot's engine would. */
 export function hostShellLaunch(folder: string | undefined, hidden: readonly string[], botId?: string): { command: string; args: string[]; env: Record<string, string>; box: { rw: string[]; botId?: string } } | null {
   if (!folder || !isAbsolute(folder)) return null;
   mkdirSync(folder, { recursive: true, mode: 0o700 });

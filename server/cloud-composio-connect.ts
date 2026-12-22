@@ -1,4 +1,4 @@
-// Connecting an app on a dusk cloud with no Composio key: the same Composio Connect the desktop app uses by default
+// Connecting an app on a Duck Cloud with no Composio key: the same Composio Connect the desktop app uses by default
 // (composio-connect.ts). A cloud has no browser, so the person's own browser (the tab the dashboard opened) signs in to
 // Composio once, with the cloud's public address as the OAuth redirect (mcp-oauth.ts, a remote browser); that callback
 // then sends the same tab on to the app's own sign-in page. After the first time it goes straight to the app's page.

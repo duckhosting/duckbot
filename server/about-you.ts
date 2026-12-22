@@ -16,8 +16,8 @@ const WHERE: Record<AboutYouFacts["home"], string> = {
   windows: "the person's Windows PC, inside the DuckBot desktop app",
   computer: "the person's own computer, inside the DuckBot desktop app",
   server: "a server the person runs themselves",
-  cloud: "dusk cloud, the person's always-on home in the cloud, not on their own computer",
-  "team-cloud": "dusk cloud, your team's shared always-on home, not on anyone's own computer",
+  cloud: "Duck Cloud, the person's always-on home in the cloud, not on their own computer",
+  "team-cloud": "Duck Cloud, your team's shared always-on home, not on anyone's own computer",
 };
 
 const COMPUTER: Record<ComputerPromptKind, string> = {

@@ -23,7 +23,7 @@ function oldFolder(folder: string, files: string[], ageMs: number): string[] {
   for (const file of made) for (let dir = dirname(file); dir.startsWith(folder); dir = dirname(dir)) age(dir, ageMs);
   return made;
 }
-/** A dusk cloud's /data: the machine home, the app's data folder in it, and everything a full disk held. */
+/** A Duck Cloud's /data: the machine home, the app's data folder in it, and everything a full disk held. */
 function cloud() {
   const home = mkdtempSync(join(tmpdir(), "dusk-disk-clean-"));
   roots.push(home);

@@ -25,7 +25,7 @@ describe("mail router", () => {
     const t = setup();
     await t.router.send(code());
     await t.router.send(notice());
-    expect(t.resend.map(m => m.subject)).toEqual(["01234567 is your dusk bot code"]);
+    expect(t.resend.map(m => m.subject)).toEqual(["01234567 is your DuckBot code"]);
     expect(t.brevo.map(m => m.subject)).toEqual(["a note about your cloud"]);
     // styled: the html goes out with the text part
     expect(t.resend[0]!.html).toContain('class="kit"');
@@ -142,11 +142,11 @@ describe("mail router", () => {
 
   it("builds the router from the env with both providers, and posts a code to resend with its html", async () => {
     const request = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}", { status: 200 }));
-    const mailer = mailerFromEnv({ DUSK_MAIL_PROVIDER: "brevo", DUSK_BREVO_API_KEY: "fixture-brevo", DUSK_RESEND_API_KEY: "fixture-resend", DUSK_MAIL_FROM: "dusk bot <account@dusk.bot>" }, { dev: false });
+    const mailer = mailerFromEnv({ DUSK_MAIL_PROVIDER: "brevo", DUSK_BREVO_API_KEY: "fixture-brevo", DUSK_RESEND_API_KEY: "fixture-resend", DUSK_MAIL_FROM: "DuckBot <support@duckhost.top>" }, { dev: false });
     await mailer.send(code());
     expect(request.mock.calls[0]![0]).toBe("https://api.resend.com/emails");
     const body = JSON.parse(String(request.mock.calls[0]![1]!.body));
-    expect(body).toMatchObject({ from: "dusk bot <account@dusk.bot>", reply_to: "hello@dusk.bot" });
+    expect(body).toMatchObject({ from: "DuckBot <support@duckhost.top>", reply_to: "support@duckhost.top" });
     expect(body.html).toContain('class="kit"');
     expect(body.text).toContain("01234567");
     await mailer.send(notice());

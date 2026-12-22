@@ -20,3 +20,16 @@ export const DEFAULT_DUCK_BODY: DuckBodyId = "quack";
 export function isDuckBodyId(value: unknown): value is DuckBodyId {
   return typeof value === "string" && (DUCK_BODY_IDS as readonly string[]).includes(value);
 }
+
+/** The twenty pixel bodies bots saved before the clay ducks; each bot wearing one now shows the clay duck nearest it. */
+const PIXEL_BODY_DUCK: Record<string, DuckBodyId> = {
+  kit: "quack", pip: "plop", hop: "duckling", bruin: "fluff", boo: "pond", mochi: "rubber", loaf: "nest", cheep: "duckling",
+  ribbit: "splash", goo: "puddle", puff: "fluff", sprout: "nest", drip: "puddle", hearty: "rubber", starry: "splash",
+  hoot: "mallard", boxo: "quack", egg: "duckling", wisp: "pond", tofu: "plop",
+};
+
+/** The clay duck any stored body draws as: clay ducks as they are, and an older pixel body as its clay duck. */
+export function clayDuckFor(body: unknown): DuckBodyId {
+  if (isDuckBodyId(body)) return body;
+  return typeof body === "string" ? PIXEL_BODY_DUCK[body] ?? DEFAULT_DUCK_BODY : DEFAULT_DUCK_BODY;
+}

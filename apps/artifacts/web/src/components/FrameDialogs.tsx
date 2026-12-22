@@ -54,7 +54,7 @@ export function useFrameDialogs() {
             </>
           ) : ask?.kind === "link" ? (
             <>
-              <h2 className="text-[16px] font-medium leading-6">You're leaving dusk bot</h2>
+              <h2 className="text-[16px] font-medium leading-6">You're leaving DuckBot</h2>
               <p className="mt-1 text-[13.5px] leading-5 text-ink-secondary">The artifact wants to open this page. Only go if you trust where it leads.</p>
               <p className="mt-3 break-all rounded-[10px] bg-ink/[0.04] px-3 py-2 font-mono text-[12.5px] leading-5">{ask.url}</p>
             </>

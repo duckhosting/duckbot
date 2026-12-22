@@ -851,7 +851,7 @@ describe("guard history and the storage bound", () => {
     const cut = (i: number) => f.app.service.cutDocVersion(id, { via: "snapshot", author: { accountId: null }, cls: "guard", pm: markdownToDoc(`x ${i}`), markdown: `x ${i}`, ydoc: new Uint8Array() });
     await cut(1);
     await cut(2);
-    const mails = f.mail.filter(m => m.subject === "Editing by link was turned off on your dusk bot artifact");
+    const mails = f.mail.filter(m => m.subject === "Editing by link was turned off on your DuckBot artifact");
     expect(mails).toHaveLength(1);
     expect(mails[0]!.to).toBe("owner@qa.dusk.test");
   });

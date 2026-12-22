@@ -223,7 +223,7 @@ function siteProxy(upstream: string, onError: (error: Error, res: ServerResponse
 
 /** unclaimed workspaces at once (each lives a day unless claimed), computers one account holds, reports one workspace sends an hour */
 export const WORKSPACE_LIMITS = { unclaimed: 5000, perAccount: 50, reportsPerHour: 2400 };
-/** a dusk cloud's own reports above this cpu share for this long open an incident */
+/** a Duck Cloud's own reports above this cpu share for this long open an incident */
 /** the digest's cloud line: clouds first up, and clouds deleted, in [from, to); harness accounts left out */
 export function cloudDigest(clouds: StoredCloud[], from: number, to: number, test: (accountId: string) => boolean) {
   const within = (at: number | undefined) => at !== undefined && at >= from && at < to;
@@ -285,9 +285,9 @@ export function createDashboardApp(options: DashboardAppOptions) {
   const emailCfg = emailConfig(process.env, { publicUrl, pageBase });
   const mail = (to: string | null | undefined, subject: string, text: string) => {
     if (!to) return;
-    const message = render(emailCfg, { subject, preheader: text.slice(0, 120), tag: "dusk cloud", say: "a note about your cloud",
+    const message = render(emailCfg, { subject, preheader: text.slice(0, 120), tag: "Duck Cloud", say: "a note about your cloud",
       accent: "sky", blocks: [{ t: "h1", text: subject.toLowerCase() }, { t: "p", text }],
-      reason: "you got this because you have a dusk bot account. it's about your account, so it can't be turned off." });
+      reason: "you got this because you have a DuckBot account. it's about your account, so it can't be turned off." });
     void mailer.send({ to, ...message }).catch(() => console.warn("clouds: a notice email failed"));
   };
   const ownIncidents = options.incidents ? null : createIncidents({ env: options.admin?.environment ?? "development", store: memoryIncidentStore(), to: () => [], mailers: [],
@@ -564,19 +564,19 @@ export function createDashboardApp(options: DashboardAppOptions) {
     if (++current.count > max) fail(429, "rate_limited", "Try again later.");
     limits.set(key, current);
   }
-  /** the owner has the dashboard open on their dusk cloud: its power policy keeps it up a while (a hint, never a wake) */
+  /** the owner has the dashboard open on their Duck Cloud: its power policy keeps it up a while (a hint, never a wake) */
   function viewed(ws: StoredWorkspace) {
     if (ws.kind !== "vps" || !billing.clouds.managed?.noteView) return;
     const cloud = billing.clouds.all?.().find(item => item.workspaceId === ws.id && item.status === "running");
     if (cloud) billing.clouds.managed.noteView(cloud);
   }
-  /** a dusk cloud at full cpu for hours on end is mining or a runaway loop: one incident a day, before instabox flags our account */
+  /** a Duck Cloud at full cpu for hours on end is mining or a runaway loop: one incident a day, before instabox flags our account */
   function pinned(ws: StoredWorkspace, samples: Array<{ t: number; cpu: number }>) {
     if (!cpuPinned(samples, now())) return;
     const cloud = billing.clouds.all?.().find(item => item.workspaceId === ws.id && item.status !== "destroyed");
     if (!cloud) return;
     incidents.report({ source: "server", name: "CloudCpuPinned", key: `cloud-cpu-${cloud.id}-${new Date(now()).toISOString().slice(0, 10)}`,
-      message: `dusk cloud ${cloud.id} (account ${cloud.accountId}) has used over ${CLOUD_CPU_ALERT.percent}% cpu for ${CLOUD_CPU_ALERT.hours} hours. mining or a runaway loop? look at it in admin before instabox does` });
+      message: `Duck Cloud ${cloud.id} (account ${cloud.accountId}) has used over ${CLOUD_CPU_ALERT.percent}% cpu for ${CLOUD_CPU_ALERT.hours} hours. mining or a runaway loop? look at it in admin before instabox does` });
   }
   /** a limit on a key of its own (a workspace, not an address) */
   function limitKey(key: string, max: number, message = "Try again later.") {
@@ -822,7 +822,7 @@ export function createDashboardApp(options: DashboardAppOptions) {
       return json(res, 200, signLinkGrant(found.account.id, linkGrants, now()));
     }
     // the app forgot a server it linked to this account: its workspace leaves the dashboard. only the account's own, and
-    // never a dusk cloud's (that goes with the cloud itself); one already gone is not an error
+    // never a Duck Cloud's (that goes with the cloud itself); one already gone is not an error
     if (method === "POST" && path === ACCOUNT_ROUTES.workspaceUnlink) {
       rate(req, "workspace-unlink", 120);
       const found = auth.appSession(req);
@@ -831,14 +831,14 @@ export function createDashboardApp(options: DashboardAppOptions) {
       if (typeof data.workspaceId !== "string" || !/^ws_[A-Za-z0-9_-]{1,64}$/.test(data.workspaceId)) fail(400, "invalid_request", "Invalid workspace.");
       const ws = state.workspaces.find(item => item.id === data.workspaceId && item.ownerAccountId === found.account.id);
       if (!ws) return json(res, 200, { ok: true, removed: false });
-      if (billing.clouds.list(found.account.id, true).some(cloud => billing.clouds.view(cloud).workspaceId === ws.id)) fail(409, "cloud_workspace", "A dusk cloud's workspace goes with the cloud.");
+      if (billing.clouds.list(found.account.id, true).some(cloud => billing.clouds.view(cloud).workspaceId === ws.id)) fail(409, "cloud_workspace", "A Duck Cloud's workspace goes with the cloud.");
       forget(ws);
       void usage.forgetWorkspace(ws.id);
       state.workspaces = state.workspaces.filter(item => item !== ws);
       store.changed();
       return json(res, 200, { ok: true, removed: true });
     }
-    // the phone's list of the account's computers: only its own, never a dusk cloud's workspace (the cloud row covers it)
+    // the phone's list of the account's computers: only its own, never a Duck Cloud's workspace (the cloud row covers it)
     if (method === "GET" && path === ACCOUNT_ROUTES.appComputers) {
       rate(req, "app-computers", 1200);
       const found = auth.appSession(req);
@@ -1099,7 +1099,7 @@ export function createDashboardApp(options: DashboardAppOptions) {
         workspaces: state.workspaces.filter(ws => ws.ownerAccountId === owner.id).map(ws => ({ ...summary(ws), report: ws.report })),
         ...billing.exportAccount(owner.id) };
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store",
-        "content-disposition": `attachment; filename="dusk-bot-account-${new Date(now()).toISOString().slice(0, 10)}.json"` });
+        "content-disposition": `attachment; filename="DuckBot-account-${new Date(now()).toISOString().slice(0, 10)}.json"` });
       res.end(JSON.stringify(data, null, 2));
       return;
     }
@@ -1185,7 +1185,7 @@ export function createDashboardApp(options: DashboardAppOptions) {
           if (queue.filter(item => item.kind.startsWith("app.") && (item.status === "queued" || item.status === "sent")).length >= 5) fail(429, "rate_limited", "Too many app sign-ins at once. Try again in a minute.");
           if (now() - (seen.get(ws.id) ?? -Infinity) > APP_COMMAND_ONLINE_MS) fail(409, "workspace_offline", ws.kind === "vps"
             ? "This cloud is asleep or not answering. Wake it from clouds, then try again."
-            : "Your computer is asleep. Connect from the dusk bot app on it, or use dusk cloud.");
+            : "Your computer is asleep. Connect from the DuckBot app on it, or use Duck Cloud.");
         }
         const command: StoredCommand = { id: `cmd_${random(16)}`, workspaceId: ws.id, kind, target, issuedAt: now(), expiresAt: now() + COMMAND_TTL_MS,
           purgeAt: now() + 2 * COMMAND_TTL_MS, status: "queued", message: null, doneAt: null };

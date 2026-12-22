@@ -5,7 +5,7 @@ export function UserContentBanner({ author, onReport }: { author: string | null;
   return (
     <div data-user-content-banner className="no-print flex min-h-8 items-center justify-center gap-x-3 px-4 pb-2 text-center text-[12px] leading-4 text-ink-tertiary max-sm:justify-between max-sm:px-3 max-sm:text-start">
       <p className="min-w-0">
-        <span>Made by {author ?? "a dusk bot user"}, with dusk bot</span>
+        <span>Made by {author ?? "a DuckBot user"}, with DuckBot</span>
         <span aria-hidden="true" className="px-1.5 max-sm:hidden">·</span>
         <span className="max-sm:block">Content is user-generated and unverified</span>
       </p>

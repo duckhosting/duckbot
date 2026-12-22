@@ -134,7 +134,7 @@ describe("the owner's Mac", () => {
   });
 });
 
-describe("a dusk cloud whose owner's Mac never linked", () => {
+describe("a Duck Cloud whose owner's Mac never linked", () => {
   const cloudMac = (over: { enabled?: boolean; owner?: string | null } = {}) => createMacControl({
     dataDir: dir, offered: () => true, enabled: () => over.enabled ?? true, setEnabled: () => {}, ownerOrAdmin: () => true, live: () => true,
     bot: (id) => bots[id], turnOwner: () => (over.owner === undefined ? "owner" : over.owner), active: () => true,

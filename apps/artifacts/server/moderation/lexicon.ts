@@ -14,7 +14,7 @@ export const BRANDS: Array<{ name: string; words: RegExp; tokens: string[]; doma
   { name: "crypto", words: /\b(?:coinbase|binance|kraken|metamask|trust wallet|ledger live|trezor|phantom wallet|exodus wallet|walletconnect|uniswap|opensea|blockchain\.com|crypto\.com|bybit|okx|kucoin|rabby wallet)\b/g,
     tokens: ["coinbase", "binance", "kraken", "metamask", "trustwallet", "ledger", "trezor", "phantom", "walletconnect", "uniswap", "opensea", "bybit", "kucoin"],
     domains: ["coinbase.com", "binance.com", "kraken.com", "metamask.io", "trustwallet.com", "ledger.com", "trezor.io", "phantom.app", "exodus.com", "walletconnect.com", "walletconnect.org", "reown.com", "uniswap.org", "opensea.io", "blockchain.com", "crypto.com", "bybit.com", "okx.com", "kucoin.com", "rabby.io"], wallet: true },
-  { name: "dusk bot", words: /\b(?:dusk ?bot|dusk\.bot|dusk cloud)\b/g, tokens: ["duskbot", "dusk-bot"], domains: ["dusk.bot"] },
+  { name: "DuckBot", words: /\b(?:dusk ?bot|dusk\.bot|Duck Cloud)\b/g, tokens: ["duskbot", "DuckBot"], domains: ["dusk.bot"] },
   { name: "delivery", words: /\b(?:dhl|fedex|usps|royal mail|ups tracking)\b/g, tokens: ["dhl", "fedex", "usps", "royalmail"], domains: ["dhl.com", "fedex.com", "usps.com", "royalmail.com", "ups.com"] },
 ];
 

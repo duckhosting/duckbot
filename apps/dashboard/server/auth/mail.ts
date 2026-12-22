@@ -73,9 +73,9 @@ export function createTestMailbox({ readable, now = Date.now, ttlMs = 30 * 60_00
 export function sinkTestMail(inner: Mailer, box: TestMailbox): Mailer {
   return { async send(message) { if (isTestAddress(message.to)) { box.keep(message); return; } return inner.send(message); } };
 }
-export const REPLY_TO = "hello@dusk.bot";
-export const SENDER_NAME = "dusk bot";
-/** the address out of "Name <address>" or a bare address; every email goes out under the name "dusk bot" */
+export const REPLY_TO = "support@duckhost.top";
+export const SENDER_NAME = "DuckBot";
+/** the address out of "Name <address>" or a bare address; every email goes out under the name "DuckBot" */
 export const senderAddress = (from: string) => (from.match(/<([^>]+)>\s*$/)?.[1] ?? from).trim();
 export function resendMailer(options: { apiKey: string; from: string; fetch?: typeof fetch }): Mailer {
   const request = options.fetch ?? fetch;
@@ -123,15 +123,15 @@ export function mailerFromEnv(env: NodeJS.ProcessEnv, { dev, usage, now }: { dev
     caps: mailCapsFromEnv(env), usage: usage ?? memoryMailUsage(), now,
   });
 }
-export function codeMessage(to: string, code: string, cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://dusk.bot" })): MailMessage {
+export function codeMessage(to: string, code: string, cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://bot.duckhost.top" })): MailMessage {
   return { to, ...codeEmail(cfg, { code }) };
 }
 /** "Can't sign in?": the code (and, for the website, a one-time link), plus the ways this address signs in. `ways` null: no
  * account uses the address, so no code goes out, only that answer. */
-export function magicLinkMessage(to: string, link: string, cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://dusk.bot" })): MailMessage {
+export function magicLinkMessage(to: string, link: string, cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://bot.duckhost.top" })): MailMessage {
   return { to, ...magicLinkEmail(cfg, { link }) };
 }
 export function recoveryMessage(to: string, input: { code: string; link?: string | null; ways: string[] | null },
-  cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://dusk.bot" })): MailMessage {
+  cfg: EmailConfig = emailConfig(process.env, { publicUrl: "https://bot.duckhost.top" })): MailMessage {
   return { to, ...recoveryEmail(cfg, input) };
 }

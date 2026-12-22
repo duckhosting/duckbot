@@ -77,7 +77,7 @@ export function StatePage({ load, onRetry, signedIn }: { load: Exclude<Load, { s
 }
 
 function RemovedNotice({ owner }: { owner: boolean }) {
-  return <Notice title="This artifact was removed" body={owner ? "It broke the dusk bot terms, so nobody can open it. We emailed you the reason." : "It was removed for breaking the dusk bot terms."} />;
+  return <Notice title="This artifact was removed" body={owner ? "It broke the DuckBot terms, so nobody can open it. We emailed you the reason." : "It was removed for breaking the DuckBot terms."} />;
 }
 
 function ReviewNotice() {

@@ -130,7 +130,7 @@ test("the reason is required: continue with nothing picked says so and stays; pr
   expect(text()).toContain("Nova and Quill stop working when your mac sleeps");
   expect(text()).toContain("your 3 routines only run while your mac is awake");
   expect(text()).toContain("the 5 apps they use only work while your mac is awake");
-  expect(text()).toContain("your dusk cloud's files, and what your bots remember there, are kept until 12 Jan 2027, then deleted");
+  expect(text()).toContain("your Duck Cloud's files, and what your bots remember there, are kept until 12 Jan 2027, then deleted");
   expect(footer()).toEqual(["i understand, continue", "keep my plan"]);
   await onward();
   expect(spies.retentionStep).toHaveBeenLastCalledWith({ reason: "skip", step: "help", outcome: "shown", offer: "losses" });
@@ -145,7 +145,7 @@ test("what you'd lose names a few bots and counts the rest, and reads plainly wi
   expect(botNames(["Nova"], 1)).toBe("Nova");
   expect(botNames([], 0)).toBe("your bots");
   expect(losses({ desk: true, work: false, keepsLicense: false, keptUntil: "12 Jan 2027", recap: null }).map((row) => row.text)).toEqual([
-    "your bots stop working when your mac sleeps", "routines only run while your mac is awake", "your dusk cloud's files, and what your bots remember there, are kept until 12 Jan 2027, then deleted"]);
+    "your bots stop working when your mac sleeps", "routines only run while your mac is awake", "your Duck Cloud's files, and what your bots remember there, are kept until 12 Jan 2027, then deleted"]);
   expect(losses({ desk: false, work: true, keepsLicense: false, keptUntil: "12 Jan 2027", recap: RECAP }).map((row) => row.text)).toEqual(["work use is no longer covered. personal use stays free."]);
 });
 
@@ -174,7 +174,7 @@ test("keep my plan works on every screen before the cancel: it closes, cancels n
   await click("keep my plan");
   expect(spies.retentionStep).toHaveBeenLastCalledWith({ reason: "price", step: "confirm", outcome: "kept", offer: "downgrade" });
   await onward();
-  expect(title()).toBe("cancel your dusk cloud?");
+  expect(title()).toBe("cancel your Duck Cloud?");
   await click("keep my plan");
   expect(spies.retentionStep).toHaveBeenLastCalledWith({ reason: "price", step: "confirm", outcome: "kept", offer: "downgrade" });
   expect(spies.cancel).not.toHaveBeenCalled();
@@ -233,7 +233,7 @@ test("technical problems: fix links, and keeping the plan from the offer is logg
   await open(plus);
   await toOffer("i'm having technical problems");
   expect(title()).toBe("let's fix it");
-  expect([...document.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(expect.arrayContaining(["/cloud", "/workspaces", expect.stringMatching(/^mailto:hello@dusk\.bot/)]));
+  expect([...document.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(expect.arrayContaining(["/cloud", "/workspaces", expect.stringMatching(/^mailto:support@duckhost\.top/)]));
   await click("keep my plan");
   expect(spies.retentionStep).toHaveBeenLastCalledWith({ reason: "broken", step: "help", outcome: "kept", offer: "help" });
   expect(spies.onClose).toHaveBeenCalled();
@@ -263,7 +263,7 @@ test("switching: what you'd lose, confirm and cancel with the survey; done shows
   await onward();
   expect(title()).toBe("cancel your plan?");
   expect(text()).toContain("your plan ends on 13 Dec 2026, not today");
-  expect(text()).toContain("your dusk cloud's files are kept until 12 Jan 2027");
+  expect(text()).toContain("your Duck Cloud's files are kept until 12 Jan 2027");
   expect(button("keep my plan")?.className).toContain("bg-primary");
   expect(footer()).toEqual(["cancel subscription", "keep my plan"]);
   // the cancel is as quiet as continue to cancel was: the light button, never red
@@ -300,19 +300,19 @@ test("every reason reaches the confirm with continue to cancel alone, through it
   }
 });
 
-test("a plan with a work license ends only the dusk cloud", async () => {
+test("a plan with a work license ends only the Duck Cloud", async () => {
   await open(pro);
-  expect(footer()).toEqual(["continue to cancel dusk cloud", "keep my plan"]);
+  expect(footer()).toEqual(["continue to cancel Duck Cloud", "keep my plan"]);
   await toOffer("prefer not to say");
-  expect(text()).toContain("your dusk cloud keeps working until 13 Dec 2026 and your work license stays.");
+  expect(text()).toContain("your Duck Cloud keeps working until 13 Dec 2026 and your work license stays.");
   await onward();
-  expect(title()).toBe("cancel your dusk cloud?");
-  await click("cancel dusk cloud");
+  expect(title()).toBe("cancel your Duck Cloud?");
+  await click("cancel Duck Cloud");
   expect(spies.changePlan).toHaveBeenCalledWith({ ...pro, desktop: "none", size: null });
   expect(spies.retentionStep).toHaveBeenLastCalledWith({ reason: "skip", step: "confirm", outcome: "cancelled", offer: "losses" });
   expect(spies.cancel).not.toHaveBeenCalled();
-  expect(title()).toBe("your dusk cloud is cancelled");
-  expect(text()).toContain("your dusk cloud works until 13 Dec 2026");
+  expect(title()).toBe("your Duck Cloud is cancelled");
+  expect(text()).toContain("your Duck Cloud works until 13 Dec 2026");
 });
 
 test("pro on a free trial cancels the whole plan at the trial's end, never a plan change that bills at once", async () => {

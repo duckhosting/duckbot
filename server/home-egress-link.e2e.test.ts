@@ -1,4 +1,4 @@
-// A dusk cloud home's built-in browser meets a site that blocks the datacenter and lets a home connection through. The
+// A Duck Cloud home's built-in browser meets a site that blocks the datacenter and lets a home connection through. The
 // pieces are the real ones: the browser's gate (gate.ts) with its through route, this server's link and its websocket
 // route, the app's link client (electron/home-egress-link.mjs) over the app's own websocket client, and the app's egress
 // endpoint (electron/vps-link-egress.mjs). Only the dialer on "the person's computer" is a stand-in: it reaches the

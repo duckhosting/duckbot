@@ -8,7 +8,7 @@ export const appLink = {
   cloud: "duskbot://cloud",
   /** the app's Connect Apps window on this app's page, in whichever place the app has open */
   connect: (appId: string) => `duskbot://apps/${encodeURIComponent(appId)}`,
-  /** a server the app linked here opens with its move to dusk cloud (electron/server-enroll.mjs); an id, never an address */
+  /** a server the app linked here opens with its move to Duck Cloud (electron/server-enroll.mjs); an id, never an address */
   serverMove: (workspaceId: string) => `duskbot://cloud-move/${encodeURIComponent(workspaceId)}`,
 };
 

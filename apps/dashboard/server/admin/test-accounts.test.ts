@@ -6,7 +6,7 @@ describe("admin test accounts", () => {
     for (const email of ["qa-smoke@qa.dusk.test", "billing-1@qa.dusk.test", "qa@dusk.bot", "qa-user@dusk.bot", "QA-JP2@dusk.bot", "dusk-appconn-mwf7ync4@fldubai.com",
       "dusk-e2e-abc@mail.tm", "someone@example.com", "a@mail.example.org", "x@foo.test", "y@thing.invalid"]) expect(isAdminTestAccount(email), email).toBe(true);
     expect(isAdminTestAccount("app-review@dusk.bot", "app-review@dusk.bot")).toBe(true);
-    for (const email of ["meenasiddarth72@gmail.com", "siddz.dev@gmail.com", "app-review@dusk.bot", "hello@dusk.bot", "qaisar@gmail.com", "qa@dusk.bot.com",
+    for (const email of ["meenasiddarth72@gmail.com", "siddz.dev@gmail.com", "app-review@dusk.bot", "support@duckhost.top", "qaisar@gmail.com", "qa@dusk.bot.com",
       "me@example.co", "me@testing.com", "me@notexample.com"]) expect(isAdminTestAccount(email), email).toBe(false);
   });
   it("drops the accounts' sign-ins, sessions and billing rows and the refunds of their payments, without touching the input", () => {

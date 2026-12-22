@@ -21,7 +21,7 @@ describe("aboutYouPrompt", () => {
     expect(bare).not.toMatch(/browser|routines|Computer:/);
     expect(bare).toContain("No connected apps");
     const full = aboutYouPrompt({ ...base, home: "cloud", computer: "vps", browser: true, routines: true, apps: true, memory: { enabled: false, managedWrites: true } });
-    expect(full).toContain("dusk cloud");
+    expect(full).toContain("Duck Cloud");
     expect(full).toContain("Linux desktop on the person's VPS");
     expect(full).toContain("built-in browser");
     expect(full).toContain("routines");

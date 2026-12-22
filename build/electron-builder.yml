@@ -251,7 +251,7 @@ linux:
     - from: build/icon.svg
       to: icon.svg
   # the install folder is /opt/<productName>: package:linux passes -c.productName=dusk-bot, because Chromium splits the
-  # setuid sandbox's path on spaces and "/opt/DuckBot" crashed every launch. the name people see is this one
+  # setuid sandbox's path on spaces and "/opt/dusk-bot" crashed every launch. the name people see is this one
   desktop:
     entry:
       Name: DuckBot

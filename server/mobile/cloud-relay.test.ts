@@ -50,7 +50,7 @@ async function call(mobile: ReturnType<typeof createMobileLink>, auth: RequestAu
   return out;
 }
 
-it("a dusk cloud makes its own relay tunnel with the grant the account service sends, and a phone signed in with the account gets a channel on it", async () => {
+it("a Duck Cloud makes its own relay tunnel with the grant the account service sends, and a phone signed in with the account gets a channel on it", async () => {
   const mobile = createMobileLink({
     dataDir: dir, sessions, workspace: () => ({ name: "My Cloud", environmentId: "cloud-1", kind: "server" }), publicOrigin: () => "https://d1.dusk.test",
     refusal: () => "Phones sign in to this workspace through its own sign-in.", lookupRelay: null, adoptSessions: true, log: () => {},

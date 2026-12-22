@@ -89,7 +89,7 @@ function Viewer({ load: initial, signedIn, bare }: { load: Ready; signedIn: bool
     <div className="flex h-[100dvh] flex-col">
       <header className={cn("no-print flex shrink-0 items-center gap-2", panelMode ? "h-12 px-2" : "h-14 px-3")}>
         {panelMode ? <PanelClose /> : (
-          <a href={signedIn ? "/" : "https://dusk.bot"} onClick={(e) => { if (signedIn) { e.preventDefault(); navigate("/"); } }} aria-label={signedIn ? "Your artifacts" : "dusk bot"} className="rounded-[6px]">
+          <a href={signedIn ? "/" : "https://dusk.bot"} onClick={(e) => { if (signedIn) { e.preventDefault(); navigate("/"); } }} aria-label={signedIn ? "Your artifacts" : "DuckBot"} className="rounded-[6px]">
             <DuskMark size={20} />
           </a>
         )}

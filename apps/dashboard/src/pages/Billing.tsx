@@ -61,7 +61,7 @@ function PlanCard({ id, catalog, interval, current, onChoose, href, action, disa
       <div className="flex flex-1 flex-col px-4 pt-5 max-sm:px-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <h2 id={`plan-card-${id}`} className="text-24 font-medium tracking-[-0.035em] text-ink">{b?.name ?? id}</h2>
-          {paid && <span className="text-14 text-ink-3">dusk cloud</span>}
+          {paid && <span className="text-14 text-ink-3">Duck Cloud</span>}
           {current && <Badge>current</Badge>}
         </div>
         <p className="num mt-4 text-[48px] font-medium leading-none tracking-[-0.05em] text-ink"><Digits text={`$${perMonth}`} /></p>
@@ -143,7 +143,7 @@ function CheckoutBack({ back, onCheck, onRetry }: { back: Back; onCheck(): void;
 }
 
 const FAQ = [
-  { q: "do i need it if i have a mac?", a: "no. free runs everything on your mac; your bots just pause while it sleeps. add dusk cloud when you want them working while your mac sleeps." },
+  { q: "do i need it if i have a mac?", a: "no. free runs everything on your mac; your bots just pause while it sleeps. add Duck Cloud when you want them working while your mac sleeps." },
   { q: "what counts as work use?", a: "anything you do for a company, for a client or to earn money. personal projects, learning and hobbies are personal use, which is free forever." },
 ];
 
@@ -241,7 +241,7 @@ export function BillingPage() {
     markFromApp(query);
     // buying from the app: the cloud is what comes next, not a workspace to connect
     if (!fromApp()) return;
-    setFlowNote({ title: "no workspace yet", sub: "dusk cloud shows here once it's ready" });
+    setFlowNote({ title: "no workspace yet", sub: "Duck Cloud shows here once it's ready" });
     return () => setFlowNote(null);
   }, []);
   useEffect(() => { if (query.has("subscription_id") || query.has("payment_id")) navigate("/billing", { replace: true }); }, []);

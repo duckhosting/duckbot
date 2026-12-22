@@ -996,7 +996,7 @@ function localOnce(method, path, body) {
         resolve({ status: res.statusCode ?? 0, body: parsed });
       });
     });
-    req.on("timeout", () => req.destroy(new Error("The dusk bot server here did not answer")));
+    req.on("timeout", () => req.destroy(new Error("The DuckBot server here did not answer")));
     req.on("error", reject);
     req.end(payload ?? undefined);
   });
@@ -1073,15 +1073,15 @@ async function probe() {
 }
 
 /**
- * why this machine gave no pairing code, as the words the app shows. the dusk bot app on the same computer (a
+ * why this machine gave no pairing code, as the words the app shows. the DuckBot app on the same computer (a
  * Chromebook's Linux) holds the server's port and refuses every code that is not its own window's, so the link reached
  * it instead of this server
  */
 export function pairingRefusal(environment, { place, retry }) {
   if (environment?.capabilities?.selfUpdate === "desktop-managed") {
-    return `The dusk bot app on ${place} is using the port the server needs, so the server cannot start. Quit the dusk bot app on ${place}, then ${retry}.`;
+    return `The DuckBot app on ${place} is using the port the server needs, so the server cannot start. Quit the DuckBot app on ${place}, then ${retry}.`;
   }
-  return `The dusk bot server on ${place} would not make a pairing code. Restart it with: sudo systemctl restart duskbot, then ${retry}.`;
+  return `The DuckBot server on ${place} would not make a pairing code. Restart it with: sudo systemctl restart duskbot, then ${retry}.`;
 }
 
 async function link() {
@@ -1095,7 +1095,7 @@ async function link() {
   if (claimed.status !== 200) throw new Error(claimed.body?.error ?? `the link service answered ${claimed.status}`);
   const appPub = claimed.body.appPub;
   const [pairing, environment] = await Promise.all([
-    local("POST", "/api/auth/pairing", { label: claimed.body.label || "dusk bot app" }),
+    local("POST", "/api/auth/pairing", { label: claimed.body.label || "DuckBot app" }),
     local("GET", "/.well-known/duskbot/environment"),
   ]);
   if (pairing.status !== 200 || typeof pairing.body?.code !== "string") {
@@ -1504,7 +1504,7 @@ export async function control(op, data, context = {}) {
   if (op === "pair") {
     // a fresh one-time code for the app's own sign-in here, when its session lapsed (sessions end after 180 days)
     const [answer, environment] = await Promise.all([
-      local("POST", "/api/auth/pairing", { label: typeof data?.label === "string" ? data.label.slice(0, 60) : "dusk bot app" }),
+      local("POST", "/api/auth/pairing", { label: typeof data?.label === "string" ? data.label.slice(0, 60) : "DuckBot app" }),
       local("GET", "/.well-known/duskbot/environment").catch(() => ({ body: null })),
     ]);
     if (answer.status !== 200 || typeof answer.body?.code !== "string") {
@@ -1534,7 +1534,7 @@ export async function control(op, data, context = {}) {
     const answer = op === "freeze"
       ? await local("POST", "/api/move/freeze", typeof data?.place === "string" ? { place: data.place.slice(0, 120) } : {})
       : await local("DELETE", "/api/move/freeze", undefined);
-    if (answer.status !== 200) throw new Error(answer.body?.error ?? `The dusk bot server here answered ${answer.status}`);
+    if (answer.status !== 200) throw new Error(answer.body?.error ?? `The DuckBot server here answered ${answer.status}`);
     return { ok: true };
   }
   throw new Error("unknown request");
@@ -2139,7 +2139,7 @@ export function createEgressProxy({
 // ---- end egress ----
 
 /**
- * what the app's frames ask of this server, over either path: requests and websockets to Dusk Bot, control ops to this
+ * what the app's frames ask of this server, over either path: requests and websockets to DuckBot, control ops to this
  * agent. `sink` takes the replies: push(frame), bytes(r, chunk) (false: pause), onDrain(resume), discard(r).
  */
 /** a stream's sender says how many bytes it sent so far after this many more, or this long, so a gap shows */
@@ -2238,7 +2238,7 @@ export function createServing({ server = SERVER, sink, stopped = () => false, co
       res.on("end", () => { if (pending.delete(frame.r)) emit(endOf(frame.r)); else sent.delete(frame.r); });
       res.on("error", () => { sent.delete(frame.r); if (pending.delete(frame.r)) emit({ t: "err", r: frame.r, message: "reply cut off" }); });
     }); } catch { emit({ t: "err", r: frame.r, message: "That request could not be sent." }); return; }
-    req.on("error", () => { if (pending.delete(frame.r)) emit({ t: "err", r: frame.r, message: "The dusk bot server did not answer" }); });
+    req.on("error", () => { if (pending.delete(frame.r)) emit({ t: "err", r: frame.r, message: "The DuckBot server did not answer" }); });
     // bytes the app sent before the handshake was answered wait for the socket
     const early = [];
     let earlyBytes = 0;

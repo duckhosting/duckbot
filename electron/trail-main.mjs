@@ -22,7 +22,7 @@ export async function exportTrailText(dir, { now = Date.now(), days = TRAIL_DAYS
   return { text: `${lines.join("\n")}\n`, count: events.length };
 }
 
-export const usageLogFileName = (date = new Date()) => `dusk-bot-usage-log-${date.toISOString().slice(0, 10)}.jsonl`;
+export const usageLogFileName = (date = new Date()) => `DuckBot-usage-log-${date.toISOString().slice(0, 10)}.jsonl`;
 
 /**
  * @param {{ ipcMain: any, app: any, dialog: any, shell: any, powerMonitor?: any, BrowserWindow: any, logDir: string,

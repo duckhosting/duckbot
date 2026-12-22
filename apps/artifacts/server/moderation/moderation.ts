@@ -216,9 +216,9 @@ export function createModeration(options: ModerationOptions) {
   async function tellOwner(record: ArtifactRecord) {
     const owner = await repo.getAccount(record.ownerId);
     if (!options.mail || !owner?.email || owner.deletedAt) return;
-    const lines = [`Your artifact "${record.title}" is hidden while the dusk bot team reviews it, after an automatic check flagged it.`,
+    const lines = [`Your artifact "${record.title}" is hidden while the DuckBot team reviews it, after an automatic check flagged it.`,
       "You can still open it. Nobody else can until the review is done.", "Reply to this email if you think this was a mistake."];
-    await options.mail.send({ to: owner.email, subject: "Your dusk bot artifact is hidden while it is reviewed", text: lines.join("\n\n"), html: lines.map(line => `<p>${escapeHtml(line)}</p>`).join(""), transactional: true })
+    await options.mail.send({ to: owner.email, subject: "Your DuckBot artifact is hidden while it is reviewed", text: lines.join("\n\n"), html: lines.map(line => `<p>${escapeHtml(line)}</p>`).join(""), transactional: true })
       .catch(error => log(`moderation: the owner notice for ${record._id} failed (${short(error)})`));
   }
 

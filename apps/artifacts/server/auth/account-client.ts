@@ -1,6 +1,6 @@
 import { ARTIFACT_ACCOUNT_ROUTES } from "../../../../shared/artifacts.ts";
 
-/** An account as the account service describes it to this service. `session`: the dusk bot web sign-in a redeemed code
+/** An account as the account service describes it to this service. `session`: the DuckBot web sign-in a redeemed code
  * came from; `signedOut`: that sign-in has ended, when the account is asked for with it. */
 export interface AccountProfile { id: string; name: string; email: string; avatarUrl?: string; createdAt: number | null; plan: "free" | "paid"; session?: string; signedOut?: boolean }
 
@@ -17,7 +17,7 @@ export interface AccountClient {
   account(id: string, session?: string): Promise<AccountProfile>;
   /** the account an address belongs to, or null when it has none */
   findByEmail(email: string): Promise<AccountProfile | null>;
-  /** the dusk bot sign-up invite: "user" when the address has an account by now, "limited" when it had its invites today */
+  /** the DuckBot sign-up invite: "user" when the address has an account by now, "limited" when it had its invites today */
   sendInvite(input: { email: string; from: string; title: string; artifactId: string }): Promise<"sent" | "user" | "limited">;
 }
 

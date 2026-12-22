@@ -146,7 +146,7 @@ const CHECKLIST = `# Onboarding checklist
 
 For a new support teammate's first week.
 
-- [ ] Get a dusk bot account and join the support room
+- [ ] Get a DuckBot account and join the support room
 - [ ] Read the ten most common questions
 - [ ] Shadow two live chats
 - [ ] Answer five tickets with a reviewer
@@ -345,7 +345,7 @@ export const mockTransport: Transport = async (method, rawPath, body) => {
   }
   if (sub === "members") {
     if (!parts[3] && method === "GET") return ok({ members: s.members });
-    // an address at a domain starting "new" stands for someone with no dusk bot account
+    // an address at a domain starting "new" stands for someone with no DuckBot account
     const notAUser = (email: string) => /@new[^@]*$/.test(email);
     if ((!parts[3] || parts[3] === "invite" || parts[3] === "lookup") && method === "POST") {
       const email = String(b.email).trim().toLowerCase();

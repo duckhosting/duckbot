@@ -36,7 +36,7 @@ type NavItem = { to: string; label: string; icon: ReactNode };
 const NAV: Array<{ label?: string; items: NavItem[] }> = [
   { items: [
     { to: "/", label: "home", icon: <House {...ICON} /> },
-    { to: "/cloud", label: "dusk cloud", icon: <Cloud {...ICON} /> },
+    { to: "/cloud", label: "Duck Cloud", icon: <Cloud {...ICON} /> },
     { to: "/workspaces", label: "workspaces", icon: <Monitor {...ICON} /> },
     { to: "/bots", label: "bots", icon: <Bot {...ICON} /> },
     { to: "/connectors", label: "apps", icon: <LayoutGrid {...ICON} /> },
@@ -49,7 +49,7 @@ const NAV: Array<{ label?: string; items: NavItem[] }> = [
   ] },
 ];
 
-export const KIND_LABEL = (kind: string, cloud: CloudDesktop | null) => (cloud ? "dusk cloud" : kind === "vps" ? "your server" : kind === "mac" ? "mac" : kind === "linux" ? "linux" : "windows");
+export const KIND_LABEL = (kind: string, cloud: CloudDesktop | null) => (cloud ? "Duck Cloud" : kind === "vps" ? "your server" : kind === "mac" ? "mac" : kind === "linux" ? "linux" : "windows");
 
 const active = (path: string, to: string) => (to === "/" ? path === "/" : path === to || path.startsWith(`${to}/`));
 
@@ -137,7 +137,7 @@ function UserRow() {
   const name = account.name || (account.email.split("@")[0] ?? account.email);
   const sel = billing?.subscription?.selection;
   const license = sel && sel.license !== "personal" ? catalog?.licenses.find((l) => l.id === sel.license)?.name : null;
-  const plan = sel && sel.desktop !== "none" ? catalog?.bundles.find((b) => b.desktop === sel.desktop && b.id !== "team")?.name ?? "dusk cloud" : null;
+  const plan = sel && sel.desktop !== "none" ? catalog?.bundles.find((b) => b.desktop === sel.desktop && b.id !== "team")?.name ?? "Duck Cloud" : null;
   const label = (plan ? (license && plan !== "pro" ? `${plan} + work license` : plan) : license ? `${license} license` : "free").toLowerCase();
   return (
     <div ref={ref} className="relative">
@@ -172,7 +172,7 @@ function CloudBadge() {
 // the invested copy holds the card for the rest of the visit it first showed in
 let visitInvested: InvestedFacts | null = null;
 
-/** the one nudge toward dusk cloud, always there for anyone without dusk cloud */
+/** the one nudge toward Duck Cloud, always there for anyone without Duck Cloud */
 function SideUpsell() {
   const { clouds } = useCloud();
   const { path, query } = useLocation();
@@ -220,16 +220,16 @@ function SideUpsellCard() {
           <span className="shrink-0" aria-hidden><Mascot body="kit" color="blue" size={34} state="celebrate" tappable /></span>
           <div className="min-w-0">
             <h2 className="text-14 font-semibold leading-[1.3] text-ink">{investedLine(invested)}</h2>
-            <p className="mt-0.5 text-13 font-medium leading-[1.4] text-ink-2">dusk cloud keeps them working, even when your {computerWord()} is off.</p>
+            <p className="mt-0.5 text-13 font-medium leading-[1.4] text-ink-2">Duck Cloud keeps them working, even when your {computerWord()} is off.</p>
           </div>
         </div>
       ) : (
         <div className="flex items-center gap-3">
           <Mascot color="purple" body="wisp" size={34} state="sleeping" tappable />
-          <p className="min-w-0 text-13 font-medium leading-[1.4] text-ink-2">dusk cloud keeps your bots working, even when your {computerWord()} is off.</p>
+          <p className="min-w-0 text-13 font-medium leading-[1.4] text-ink-2">Duck Cloud keeps your bots working, even when your {computerWord()} is off.</p>
         </div>
       )}
-      <Button size="sm" variant="primary" className="mt-3.5 w-full" disabled={!catalog} onClick={() => { trackUpsell("click", source); choose("starter"); }}>{invested ? "get dusk cloud" : "keep them working"}</Button>
+      <Button size="sm" variant="primary" className="mt-3.5 w-full" disabled={!catalog} onClick={() => { trackUpsell("click", source); choose("starter"); }}>{invested ? "get Duck Cloud" : "keep them working"}</Button>
       {sheet}
     </m.div>
   );

@@ -34,7 +34,7 @@ export const GUEST_HISTORY = {
 } as const;
 /** a waiting address gets the sign-up invite for one artifact at most this often */
 export const SIGNUP_MAIL_EVERY_MS = 7 * DAY_MS;
-/** Security: each one is an email in dusk bot's name to a stranger, so an account sends few a day */
+/** Security: each one is an email in DuckBot's name to a stranger, so an account sends few a day */
 export const SIGNUP_MAILS_PER_DAY = 10;
 const LIVE_STATES: ArtifactState[] = ["active", "under_review"];
 const ID_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
@@ -72,7 +72,7 @@ export interface ServiceOptions {
   linkEdit?: boolean;
   live?: LiveHooks;
   mail?: Mail | null;
-  /** the account service: who has a dusk bot account, and the sign-up invite for who has not */
+  /** the account service: who has a DuckBot account, and the sign-up invite for who has not */
   accounts?: AccountClient | null;
   reportEmails?: string[];
   /** a share level changed or a version was written: the automatic check queues a scan when the artifact is shared */
@@ -160,7 +160,7 @@ export function createArtifactService(options: ServiceOptions) {
     ? { kind: "bot", accountId: viewer.accountId!, ...(viewer.botName ? { botName: viewer.botName } : {}) }
     : { kind: "person", accountId: viewer.accountId! };
 
-  /** The dusk bot account an address belongs to, from the account service; without one (local development) only the
+  /** The DuckBot account an address belongs to, from the account service; without one (local development) only the
    * accounts that signed in here count. Security: callers check the asker's role first and count it as a lookup. */
   async function accountFor(email: string, asker: string): Promise<AccountRecord | null> {
     rate("lookups", asker);
@@ -192,7 +192,7 @@ export function createArtifactService(options: ServiceOptions) {
   }
 
   /** Security: sharing that reaches strangers (a link, the public, an email to an address with no account) waits until
-   * the account is a day old, so a throwaway account cannot use dusk bot's name to phish. */
+   * the account is a day old, so a throwaway account cannot use DuckBot's name to phish. */
   async function shareGate(viewer: Viewer, message: string) {
     const account = viewer.account ?? await repo.getAccount(viewer.accountId!);
     const createdAt = account?.createdAt?.getTime();
@@ -220,7 +220,7 @@ export function createArtifactService(options: ServiceOptions) {
       else if (!Number.isInteger(pinnedVersion) || !(await repo.getVersion(id, pinnedVersion))) fail(400, "invalid", "That version does not exist.");
     }
     const opening = (level === "link" || level === "public") && level !== record.share.level;
-    if (opening) await shareGate(viewer, "Link and public sharing open 24 hours after you make your dusk bot account. You can invite people by email now.");
+    if (opening) await shareGate(viewer, "Link and public sharing open 24 hours after you make your DuckBot account. You can invite people by email now.");
     rate(bot ? "botShareChanges" : "shareChanges", viewer.accountId!);
     const share = { level, linkRole, pinnedVersion };
     const updated = await repo.updateArtifact(id, { share, updatedAt: new Date(now()) });
@@ -247,7 +247,7 @@ export function createArtifactService(options: ServiceOptions) {
     return member;
   }
 
-  /** gives an address its role: a dusk bot account (`account`), or a place already held (`existing`). Security: a new place
+  /** gives an address its role: a DuckBot account (`account`), or a place already held (`existing`). Security: a new place
    * waits for its person to accept it, so nobody can put an artifact into someone else's account. */
   async function grant(record: ArtifactRecord, viewer: Viewer, email: string, role: MemberRole, existing: MemberRecord | null, account: AccountRecord | null) {
     if (!existing) rate("invites", viewer.accountId!);
@@ -288,7 +288,7 @@ export function createArtifactService(options: ServiceOptions) {
     const member = await memberOf(record, viewer);
     const couldSee = !!member || ((record.share.level === "link" || record.share.level === "public") && options.publicViewing);
     if (couldSee && record.state === "under_review") return fail(403, "under_review", "This artifact was reported and is being reviewed.");
-    if (couldSee && record.state === "taken_down") return fail(410, "taken_down", "This artifact was removed for breaking the dusk bot terms.");
+    if (couldSee && record.state === "taken_down") return fail(410, "taken_down", "This artifact was removed for breaking the DuckBot terms.");
     return fail(404, "not_found", "This artifact does not exist or is not shared with you.");
   }
 
@@ -637,7 +637,7 @@ export function createArtifactService(options: ServiceOptions) {
         await audit("system", "guest_storage_link_off", id);
         const owner = await repo.getAccount(written.ownerId);
         if (owner?.email && !owner.deletedAt) {
-          await mailTo([owner.email], "Editing by link was turned off on your dusk bot artifact", [`People with the link to "${written.title}" made many changes, so dusk bot turned editing by link off. They can still view it.`,
+          await mailTo([owner.email], "Editing by link was turned off on your DuckBot artifact", [`People with the link to "${written.title}" made many changes, so DuckBot turned editing by link off. They can still view it.`,
             "Your work is kept in its version history. You can turn editing by link back on from Share.", `${options.publicUrl}/a/${id}`]);
         }
       }
@@ -811,7 +811,7 @@ export function createArtifactService(options: ServiceOptions) {
     },
 
     /** Whether an address can be added as is. The owner and editors may ask, rate-limited, since the answer says who
-     * has a dusk bot account. */
+     * has a DuckBot account. */
     async lookup(id: string, viewer: Viewer, input: { email?: unknown }): Promise<ArtifactLookupResult> {
       if (viewer.kind !== "person") return fail(403, "forbidden", "Only people can change sharing.");
       const { role } = await open(id, viewer);
@@ -820,7 +820,7 @@ export function createArtifactService(options: ServiceOptions) {
       return account ? { status: "user", name: account.name, ...(account.avatarUrl ? { avatarUrl: account.avatarUrl } : {}) } : { status: "not_a_user" };
     },
 
-    /** Adds a dusk bot account by its address with a role; an address with no account changes nothing ("not_a_user"). */
+    /** Adds a DuckBot account by its address with a role; an address with no account changes nothing ("not_a_user"). */
     async invite(id: string, viewer: Viewer, input: { email?: unknown; role?: unknown }): Promise<{ status: "added"; member: MemberRecord } | { status: "not_a_user"; email: string }> {
       const record = await openForSharing(id, viewer);
       const email = cleanAddress(input.email), role = cleanRole(input.role);
@@ -834,7 +834,7 @@ export function createArtifactService(options: ServiceOptions) {
       return { status: "added", member: await grant(record, viewer, email, role, null, account) };
     },
 
-    /** The dusk bot sign-up invite to an address with no account: it waits with the role and is given when they sign up
+    /** The DuckBot sign-up invite to an address with no account: it waits with the role and is given when they sign up
      * with that address. One email per address and artifact a week, recorded before the send. */
     async signupInvite(id: string, viewer: Viewer, input: { email?: unknown; role?: unknown }): Promise<{ status: "added"; member: MemberRecord } | { status: "invited"; mailed: boolean; member: MemberRecord }> {
       const record = await openForSharing(id, viewer);
@@ -846,13 +846,13 @@ export function createArtifactService(options: ServiceOptions) {
       if (!existing && await repo.countMembers(id) >= ARTIFACT_LIMITS.membersPerArtifact) fail(403, "quota_exceeded", `An artifact can have ${ARTIFACT_LIMITS.membersPerArtifact} people at most.`);
       const account = await accountFor(email, viewer.accountId!);
       if (account) return { status: "added", member: await grant(record, viewer, email, role, existing, account) };
-      await shareGate(viewer, "Email invites to people without a dusk bot account open 24 hours after you make your account. You can add people who have one now.");
+      await shareGate(viewer, "Email invites to people without a DuckBot account open 24 hours after you make your account. You can add people who have one now.");
       if (!existing) rate("invites", viewer.accountId!);
       const at = new Date(now()), today = day(now());
       const lastMailed = existing?.signupMailedAt ?? null;
       const mailNow = !!options.accounts && (lastMailed === null || now() - lastMailed.getTime() >= SIGNUP_MAIL_EVERY_MS);
       if (mailNow && !(await repo.claimUsage(viewer.accountId!, today, "signupMails", SIGNUP_MAILS_PER_DAY))) {
-        fail(429, "rate_limited", `You can send ${SIGNUP_MAILS_PER_DAY} invite emails a day. Try again tomorrow, or add people who have a dusk bot account.`);
+        fail(429, "rate_limited", `You can send ${SIGNUP_MAILS_PER_DAY} invite emails a day. Try again tomorrow, or add people who have a DuckBot account.`);
       }
       const member: MemberRecord = { _id: key, artifactId: id, email, accountId: null, role, invitedBy: existing?.invitedBy ?? viewer.accountId!, invitedAt: existing?.invitedAt ?? at,
         acceptedAt: null, signupMailedAt: mailNow ? at : lastMailed };
@@ -861,7 +861,7 @@ export function createArtifactService(options: ServiceOptions) {
       if (!mailNow) return { status: "invited", mailed: false, member };
       let sent: Awaited<ReturnType<AccountClient["sendInvite"]>>;
       try {
-        sent = await options.accounts!.sendInvite({ email, from: viewer.account?.name || viewer.email || "A dusk bot user", title: record.title, artifactId: id });
+        sent = await options.accounts!.sendInvite({ email, from: viewer.account?.name || viewer.email || "A DuckBot user", title: record.title, artifactId: id });
       } catch (error) {
         log(`share: the sign-up invite did not go out (${(error as Error).message})`);
         await repo.upsertMember({ ...member, signupMailedAt: lastMailed });
@@ -919,7 +919,7 @@ export function createArtifactService(options: ServiceOptions) {
         await audit("system", "auto_hold", id, { reports: counted });
         const owner = await repo.getAccount(record.ownerId);
         if (owner?.email && !owner.deletedAt) {
-          await mailTo([owner.email], "Your dusk bot artifact is hidden while it is reviewed", [`Several people reported your artifact "${record.title}", so it is hidden while the dusk bot team reviews it.`,
+          await mailTo([owner.email], "Your DuckBot artifact is hidden while it is reviewed", [`Several people reported your artifact "${record.title}", so it is hidden while the DuckBot team reviews it.`,
             "You can still open it. Nobody else can until the review is done.", "Reply to this email if you think this was a mistake."]);
         }
       }
@@ -939,7 +939,7 @@ export function createArtifactService(options: ServiceOptions) {
       await audit(admin.accountId, "takedown", id, { from: record.state });
       const owner = await repo.getAccount(record.ownerId);
       if (owner?.email && !owner.deletedAt) {
-        await mailTo([owner.email], "Your dusk bot artifact was removed", [`Your artifact "${record.title}" was removed for breaking the dusk bot terms.`, `Reason: ${why}`,
+        await mailTo([owner.email], "Your DuckBot artifact was removed", [`Your artifact "${record.title}" was removed for breaking the DuckBot terms.`, `Reason: ${why}`,
           "Reply to this email if you think this was a mistake."]);
       }
     },

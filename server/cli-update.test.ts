@@ -154,7 +154,7 @@ describe("duskbot update for each install", () => {
       "  - zip files attach [31m in chat  https://github.com/duckhosting/duckbot/pull/400",
       "  0.2.32",
       "  - faster startup",
-      "Full changelog: https://dusk.bot/changelog",
+      "Full changelog: https://duckhost.top/changelog",
       "",
       `duskbot update downloads 0.2.33, checks it against the signed release and installs it into ${root.prefix}. Automatic updates are on: a server started with duskbot serve (or its service) installs new versions itself while no bot is working. duskbot update --no-auto turns them off.`,
     ].join("\n"));
@@ -274,7 +274,7 @@ describe("duskbot update for each install", () => {
     expect((fallback.value.fetch as ReturnType<typeof vi.fn>).mock.calls.map(call => String(call[0]))).toContain("https://github.com/duckhosting/duckbot/releases/download/v0.2.33/duskbot-0.2.33.tgz");
     const missing = probes({ serverRoot: npmRoot().serverRoot, fetch: feed({ cli: null, sums: `${sha("dmg")}  DuckBot-0.2.33-arm64.dmg\n` }) as unknown as typeof fetch });
     expect(await runUpdate(args({ yes: true }), missing.value)).toBe(1);
-    expect(missing.err).toEqual(["The server package for 0.2.33 isn't published, so nothing was installed. See https://dusk.bot/docs/your-own-server"]);
+    expect(missing.err).toEqual(["The server package for 0.2.33 isn't published, so nothing was installed. See https://duckhost.top/docs/your-own-server"]);
   });
 
   it("npm: a prefix it cannot write names the command that can", async () => {
@@ -287,7 +287,7 @@ describe("duskbot update for each install", () => {
     const other = generateKeyPairSync("ed25519");
     const p = probes({ fetch: feed({ signedBy: `${kid}:${other.privateKey.export({ format: "der", type: "pkcs8" }).toString("base64url")}` }) as unknown as typeof fetch });
     expect(await runUpdate(args({ check: true }), p.value)).toBe(1);
-    expect(p.err).toEqual(["The release information from dusk.bot didn't pass its signature check, so nothing was changed."]);
+    expect(p.err).toEqual(["The release information from duckhost.top didn't pass its signature check, so nothing was changed."]);
   });
 
   it("trusts extra keys only with a feed of its own", async () => {
@@ -316,10 +316,10 @@ describe("duskbot update for each install", () => {
     ["docker", ["/.dockerenv"], {}, "This server runs in a container and is updated from the host. In the folder with its compose file, run: docker compose pull dusk && docker compose up -d"],
     ["docker", ["/.dockerenv"], { DUSK_COMPOSE_IMAGE: "ghcr.io/duskbotai/duskbot:v0.2.31" }, "This server runs in a container pinned to ghcr.io/duskbotai/duskbot:v0.2.31. On the host, set DUSK_IMAGE to ghcr.io/duskbotai/duskbot:v0.2.33, then run: docker compose up -d"],
     ["podman", ["/run/.containerenv"], {}, "This server runs in a container and is updated from the host. In the folder with its compose file, run: podman compose pull dusk && podman compose up -d"],
-    ["desktop", [], { DUSK_DESKTOP_PARENT: "1" }, "The DuckBot app runs this server and updates it. Update the app, or get it from https://dusk.bot/download"],
-    ["managed", [], { DUSK_CLOUD_ROLE: "home" }, "dusk cloud keeps this server up to date for you. Nothing to do."],
+    ["desktop", [], { DUSK_DESKTOP_PARENT: "1" }, "The DuckBot app runs this server and updates it. Update the app, or get it from https://duckhost.top/download"],
+    ["managed", [], { DUSK_CLOUD_ROLE: "home" }, "Duck Cloud keeps this server up to date for you. Nothing to do."],
     ["git", [join(["", "srv", "duskbot", "dist-server"].join(sep), "..", ".git")], {}, `This server runs from a git checkout. In ${["", "srv", "duskbot"].join(sep)}, run: git pull && pnpm install && pnpm build:server, then restart the server.`],
-    ["unknown", [], {}, "Get the server package from https://github.com/duckhosting/duckbot/releases/tag/v0.2.33 and follow https://dusk.bot/docs/your-own-server"],
+    ["unknown", [], {}, "Get the server package from https://github.com/duckhosting/duckbot/releases/tag/v0.2.33 and follow https://duckhost.top/docs/your-own-server"],
   ] as const)("%s: shows the news and the one step that updates it, and changes nothing", async (kind, markers, env, step) => {
     const p = probes({ markers: [...markers], env: { DUSK_RELEASE_FEED: FEED, DUSK_RELEASE_PUBLIC_KEYS: `${kid}:${x}`, ...env } });
     expect(detectInstall(p.value)).toBe(kind);
@@ -335,7 +335,7 @@ describe("duskbot update for each install", () => {
     expect(await runUpdate(args({ check: true, json: true }), p.value)).toBe(EXIT_UPDATE_AVAILABLE);
     expect(p.out).toHaveLength(1);
     expect(JSON.parse(p.out[0]!)).toEqual({
-      current: "0.2.31", latest: "0.2.33", available: true, install: "docker", changes: [], changelog: "https://dusk.bot/changelog",
+      current: "0.2.31", latest: "0.2.33", available: true, install: "docker", changes: [], changelog: "https://duckhost.top/changelog",
       action: { kind: "command", command: "docker compose pull dusk && docker compose up -d", message: expect.stringContaining("docker compose pull dusk") },
     });
   });
@@ -343,7 +343,7 @@ describe("duskbot update for each install", () => {
   it("says plainly when the feed cannot be reached", async () => {
     const p = probes({ fetch: vi.fn(async () => { throw new TypeError("fetch failed"); }) as unknown as typeof fetch });
     expect(await runUpdate(args({ check: true }), p.value)).toBe(1);
-    expect(p.err).toEqual(["Couldn't reach dusk.bot. Check this machine's internet connection and try again."]);
+    expect(p.err).toEqual(["Couldn't reach duckhost.top. Check this machine's internet connection and try again."]);
   });
 
   it("version prints the version and the install without the network", async () => {

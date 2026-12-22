@@ -167,7 +167,7 @@ export function welcomeFinishedThisLaunch(): boolean {
   }
 }
 
-export const DEFAULT_ADMIN_ORIGIN = "https://dusk.bot";
+export const DEFAULT_ADMIN_ORIGIN = "https://bot.duckhost.top";
 
 export function organisationSignIn<Bridge>(
   duskDesktop: { organization?: Bridge; remoteClient?: { active?: boolean } } | undefined,

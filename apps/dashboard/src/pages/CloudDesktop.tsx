@@ -26,12 +26,12 @@ import { useAccountUsage } from "../data/usage";
 import { MoveGuide } from "./cloud-card";
 import { computerWord } from "../lib/downloads";
 
-/** no dusk cloud yet: the one pitch, then the sizes it comes in */
+/** no Duck Cloud yet: the one pitch, then the sizes it comes in */
 function Empty() {
   const { catalog } = useCloud();
   return (
     <div className="flex flex-col gap-4">
-      <CloudPitch title="keep your bots working" body={`dusk cloud keeps your bots available, even while your ${computerWord()} sleeps.`} link={{ to: "/workspaces#add-server", label: "use my own server instead" }} />
+      <CloudPitch title="keep your bots working" body={`Duck Cloud keeps your bots available, even while your ${computerWord()} sleeps.`} link={{ to: "/workspaces#add-server", label: "use my own server instead" }} />
       <Card className="enter" style={{ ["--i" as string]: 1 }} aria-labelledby="sizes-title">
         <SectionTitle id="sizes-title" action={<Link to="/billing" className="text-link inline-flex h-8 items-center text-13">compare plans</Link>}>plans</SectionTitle>
         {catalog ? (
@@ -190,7 +190,7 @@ function Live({ cloud }: { cloud: CloudDesktop }) {
       {cloud.status === "error" && (
         <Card className="!py-4" aria-live="polite">
           <p className="text-14 text-bad">{cloud.error ?? "it stopped answering."}</p>
-          <p className="mt-1 text-13 text-ink-3">waking it usually fixes this. if it does not, <a href="mailto:hello@dusk.bot" className="text-link">write to us</a> and we look at it right away.</p>
+          <p className="mt-1 text-13 text-ink-3">waking it usually fixes this. if it does not, <a href="mailto:support@duckhost.top" className="text-link">write to us</a> and we look at it right away.</p>
         </Card>
       )}
       {cloud.egressLimit && (
@@ -201,7 +201,7 @@ function Live({ cloud }: { cloud: CloudDesktop }) {
           </div>
           {cloud.egressLimit.state === "paused"
             ? <Button onClick={() => openApp(appLink.cloud)}><AppWindow size={16} strokeWidth={1.5} aria-hidden />open in the app</Button>
-            : <ButtonLink to="mailto:hello@dusk.bot" external>write to us</ButtonLink>}
+            : <ButtonLink to="mailto:support@duckhost.top" external>write to us</ButtonLink>}
         </Card>
       )}
       {asleep && cloud.egressLimit?.state !== "paused" && !sub?.fixBy && (
@@ -239,7 +239,7 @@ export function CloudDesktopPage() {
   if (!cloud) {
     return (
       <div>
-        <PageHeader title="dusk cloud" sub="an always-on computer for your bots." />
+        <PageHeader title="Duck Cloud" sub="an always-on computer for your bots." />
         <Empty />
       </div>
     );
@@ -261,6 +261,6 @@ export function CloudDesktopPage() {
 export function egressNotice(limit: NonNullable<CloudDesktop["egressLimit"]>): { title: string; text: string } {
   const day = new Date(limit.until), date = `${MONTH_NAMES[day.getUTCMonth()]!.toLowerCase()} ${day.getUTCDate()}`;
   return limit.state === "paused"
-    ? { title: `paused until ${date}`, text: "your dusk cloud sent a lot of data this month. you can still bring your bots home to your computer from the app." }
-    : { title: `uploads slowed until ${date}`, text: "your dusk cloud sent a lot of data this month. chat and your bots keep working, big uploads go slowly." };
+    ? { title: `paused until ${date}`, text: "your Duck Cloud sent a lot of data this month. you can still bring your bots home to your computer from the app." }
+    : { title: `uploads slowed until ${date}`, text: "your Duck Cloud sent a lot of data this month. chat and your bots keep working, big uploads go slowly." };
 }

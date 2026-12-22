@@ -150,7 +150,7 @@ describe.each(stores)("the artifacts service on %s", (_name, makeRepo) => {
 
   const known = (id: string, name = id, email = `${id.replace(/^acct_/, "")}@qa.dusk.test`) => f.accounts.set(id, { id, name, email, createdAt: Date.now() - 7 * DAY, plan: "free" });
 
-  it("invites a dusk bot account by email, and once they accept it opens the artifact under shared", async () => {
+  it("invites a DuckBot account by email, and once they accept it opens the artifact under shared", async () => {
     known("acct_friend", "Friend");
     const person = await owner();
     const id = await makeApp(person);
@@ -181,7 +181,7 @@ describe.each(stores)("the artifacts service on %s", (_name, makeRepo) => {
     expect((await friend.call("GET", `/v1/artifacts/${id}`)).status).toBe(404);
   });
 
-  it("adds nobody for an address with no dusk bot account, and the sign-up invite keeps a place its sign-up claims", async () => {
+  it("adds nobody for an address with no DuckBot account, and the sign-up invite keeps a place its sign-up claims", async () => {
     const person = await owner();
     const id = await makeApp(person);
     const refused = await person.call("POST", `/v1/artifacts/${id}/members`, { body: { email: "Stranger@qa.dusk.test", role: "commenter" } });
@@ -353,7 +353,7 @@ describe.each(stores)("the artifacts service on %s", (_name, makeRepo) => {
     expect(f.closed).toContain(id);
     const toOwner = f.mail.filter(item => item.to === "acct_owner@qa.dusk.test");
     expect(toOwner).toHaveLength(1);
-    expect(toOwner[0]!.subject).toBe("Your dusk bot artifact is hidden while it is reviewed");
+    expect(toOwner[0]!.subject).toBe("Your DuckBot artifact is hidden while it is reviewed");
     expect(toOwner[0]!.text).toContain('Several people reported your artifact "Site"');
     const anon = await client(f).call("GET", `/v1/artifacts/${id}`);
     expect(anon.status).toBe(403);
@@ -372,7 +372,7 @@ describe.each(stores)("the artifacts service on %s", (_name, makeRepo) => {
     f.closed.length = 0;
     expect((await admin.call("POST", `/v1/admin/artifacts/${id}/takedown`, { body: { reason: "phishing page" } })).status).toBe(200);
     expect(f.closed).toEqual([id]);
-    expect(f.mail.find(item => item.to === "acct_owner@qa.dusk.test")?.subject).toBe("Your dusk bot artifact was removed");
+    expect(f.mail.find(item => item.to === "acct_owner@qa.dusk.test")?.subject).toBe("Your DuckBot artifact was removed");
     const anon = await client(f).call("GET", `/v1/artifacts/${id}`);
     expect(anon.status).toBe(410);
     expect((await person.call("GET", `/v1/artifacts/${id}`)).body.artifact).toMatchObject({ state: "taken_down", role: "owner" });
@@ -587,7 +587,7 @@ describe.each(stores)("the artifacts service on %s", (_name, makeRepo) => {
     } finally { await bare.close(); }
   });
 
-  it("ends an artifacts session at its re-check once the dusk bot sign-in it came from signed out, and only that one", async () => {
+  it("ends an artifacts session at its re-check once the DuckBot sign-in it came from signed out, and only that one", async () => {
     const profile = { id: "acct_web", email: "web@qa.dusk.test", name: "Web", createdAt: Date.now() - 3 * DAY, plan: "free" as const };
     f.accounts.set("acct_web", profile);
     const signIn = async (code: string, session: string) => {

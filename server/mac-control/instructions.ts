@@ -54,7 +54,7 @@ function cloudMacLimits({ mode, limited, folders }: CloudMacLimits): string {
   ].filter(Boolean).join(" ");
 }
 
-/** A dusk cloud's version: the person's own opt-in limits, if any, and the Mac's screen when they allow it. */
+/** A Duck Cloud's version: the person's own opt-in limits, if any, and the Mac's screen when they allow it. */
 export function cloudMacInstructions(limits: CloudMacLimits): string {
   return ["The mac_ tools reach the person's own Mac through the DuckBot app on it, as the person: mac_exec runs a shell command (zsh), " +
     "mac_download saves a file from a link onto the Mac (into ~/Downloads by default), mac_read_file, mac_write_file and mac_list work with its files, mac_send_file brings a file from the Mac into your own files (then attach it to send it), and mac_open opens an app, a link or a file there.",
@@ -73,7 +73,7 @@ export function cloudMacPrompt(limits: CloudMacLimits): string {
   "Everything you do on the Mac shows in the chat. If it is offline the tool says so; tell the person to open DuckBot on the Mac."].filter(Boolean).join(" ");
 }
 
-/** A dusk cloud whose owner has not let it use their Mac yet: the bot says how instead of saying it has no access. */
+/** A Duck Cloud whose owner has not let it use their Mac yet: the bot says how instead of saying it has no access. */
 export const CLOUD_MAC_UNLINKED_PROMPT =
   " The person's own Mac is not connected to you yet, so you cannot act on it now. When they ask for something on their Mac or computer, do what you can here, " +
   "and say in one short sentence that they can let you use their Mac: in the DuckBot app on it, Settings > Your computer > Let my cloud bots use this Mac. " +

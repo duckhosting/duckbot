@@ -65,7 +65,7 @@ function Dot({ on }: { on: boolean }) {
   );
 }
 
-/** dusk cloud first and chosen, its plans on a white track with one grey thumb that stretches between them; this
+/** Duck Cloud first and chosen, its plans on a white track with one grey thumb that stretches between them; this
  * computer below it as the free way */
 function PlanStep({ catalog, home, setHome, plan, setPlan }: { catalog: PlanCatalog; home: Home; setHome(h: Home): void; plan: PaidPlan; setPlan(p: PaidPlan): void }) {
   const cloud = home === "cloud";
@@ -83,7 +83,7 @@ function PlanStep({ catalog, home, setHome, plan, setPlan }: { catalog: PlanCata
             <span className="absolute bottom-1 right-4" aria-hidden><Mascot body="kit" color="blue" size={44} state="working" still /></span>
           </span>
           <span className="flex items-center justify-between gap-3 px-3 pt-4">
-            <span className="text-17 font-medium tracking-[-0.02em] text-ink">dusk cloud</span>
+            <span className="text-17 font-medium tracking-[-0.02em] text-ink">Duck Cloud</span>
             <Dot on={cloud} />
           </span>
           <ul key={plan} className="plan-points-in flex flex-col gap-2 px-3 pb-2 pt-3">
@@ -145,7 +145,7 @@ function AppStep({ bought, email, error, busy, big, back, onDone }: { bought: bo
   const dashboard = <Button variant={own ? "ghost" : "primary"} className={own ? "-me-2 !h-11 !px-2 !text-14" : cx("mt-5", big)} onClick={onDone} disabled={busy !== null}>{busy ? <Busy>opening</Busy> : "go to the dashboard"}</Button>;
   return (
     <div key="app" className="step-in">
-      {bought && <p className="tag mb-4 !bg-lime !text-ink" role="status"><span className="live-dot text-good" data-live />your dusk cloud is being set up</p>}
+      {bought && <p className="tag mb-4 !bg-lime !text-ink" role="status"><span className="live-dot text-good" data-live />your Duck Cloud is being set up</p>}
       <h1 className="t-title">get the app.</h1>
       <p className="mt-3 text-16 text-ink-2">sign in with this account and make your first bot.</p>
       {own && desktop && (
@@ -266,7 +266,7 @@ export function Onboarding() {
     const ok = selection ? await checkout({ source: "dash_onboarding", kind: "plan", selection, bundle: null }) : false;
     if (!ok) { setError("checkout didn't open. try again."); setBusy(null); setOpened(true); return; }
     // the live page is on its way to the payment page; fixtures pay at once
-    if (FIXTURE) { toast("paid. your dusk cloud is being set up."); leaving.current = true; navigate("/billing", { replace: true }); }
+    if (FIXTURE) { toast("paid. your Duck Cloud is being set up."); leaving.current = true; navigate("/billing", { replace: true }); }
   };
   const signOut = () => {
     sessionStorage.removeItem(SAVED);
@@ -318,7 +318,7 @@ export function Onboarding() {
       ) : step === "name" ? (
         <form key="name" className="step-in" onSubmit={(e) => { e.preventDefault(); void saveName(); }} noValidate>
           <h1 className="t-title">what's your name?</h1>
-          <p className="mt-3 text-16 text-ink-2">{bought ? "your dusk cloud is setting up." : "two quick things and you're in."}</p>
+          <p className="mt-3 text-16 text-ink-2">{bought ? "your Duck Cloud is setting up." : "two quick things and you're in."}</p>
           <input id="onb-name" aria-label="your name" placeholder="your name" autoComplete="given-name" maxLength={60} value={shownName} onChange={(e) => { setName(e.target.value); setError(null); }} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} className="field mt-7 !h-12" aria-invalid={Boolean(error)} aria-describedby={error ? "onb-error" : undefined} />
           {error && <p id="onb-error" role="alert" className="mt-2.5 text-14 text-bad">{error}</p>}
           <Button type="submit" variant="primary" className={cx("mt-3", big)} disabled={busy !== null}>{busy ? <Busy>saving</Busy> : "continue"}</Button>
@@ -326,7 +326,7 @@ export function Onboarding() {
       ) : step === "plan" ? (
         <div key="plan" className="step-in">
           <h1 className="t-title">where should your bots live?</h1>
-          <p className="mb-6 mt-3 text-16 text-ink-2">on dusk cloud they keep working, even when your computer is off.</p>
+          <p className="mb-6 mt-3 text-16 text-ink-2">on Duck Cloud they keep working, even when your computer is off.</p>
           {catalog ? <PlanStep catalog={catalog} home={home} setHome={(h) => { setHome(h); setError(null); }} plan={plan === "team" ? "pro" : plan} setPlan={(p) => { setPlan(p); setError(null); }} /> : <div className="flex flex-col gap-2" aria-busy="true"><Skeleton className="h-[300px] !rounded-[22px]" /><Skeleton className="h-[72px] !rounded-[18px]" /></div>}
           {error && <p role="alert" className="mt-3 text-14 text-bad">{error}</p>}
           <Button variant="primary" className={cx("mt-5", big)} onClick={() => void choose(home)} disabled={busy !== null || !catalog}>{busy === "cloud" ? <Busy>opening checkout</Busy> : busy === "done" ? <Busy>opening</Busy> : home === "free" ? "continue with free" : trialAction(catalog) ?? (price ? `continue to checkout, ${price.amount}${price.unit}` : "continue to checkout")}</Button>

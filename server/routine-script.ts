@@ -72,9 +72,9 @@ const linuxFence = () => {
 };
 export const BWRAP_REFUSED = "bubblewrap is installed but this computer will not let it make the namespaces a script check runs in (on Ubuntu 24.04 it needs an AppArmor profile for bwrap: https://github.com/duckhosting/duckbot/blob/main/docs/deploy-vps.md#ubuntu-2404-script-check-sandbox).";
 
-/** A bot box for one spawn (server/bot-box, as background jobs use it on dusk cloud), or null where it is off. */
+/** A bot box for one spawn (server/bot-box, as background jobs use it on Duck Cloud), or null where it is off. */
 export type ScriptBox = (request: BoxRequest) => WrappedSpawn | null;
-export const BOX_OFF = "Script checks on dusk cloud run in the bot's box, and the box isn't running on this home right now.";
+export const BOX_OFF = "Script checks on Duck Cloud run in the bot's box, and the box isn't running on this home right now.";
 
 export function runCheckScript(command: string, options: { env?: NodeJS.ProcessEnv; cwd?: string; timeoutMs?: number; sandbox?: boolean;
   /** Runs it in this bot's box instead of the script fence; a box that is off fails the check. */
@@ -154,7 +154,7 @@ export function scriptRunOptions(routine: Pick<Routine, "probe" | "timeoutMinute
 }
 
 export const SCRIPT_REFUSALS = {
-  cloud: "On dusk cloud a script check runs in the bot's box, never with full access. Leave access out.",
+  cloud: "On Duck Cloud a script check runs in the bot's box, never with full access. Leave access out.",
   notPerson: "Only the person can have you set up a script check, in their own chat with you; work from a routine, an outside event, a room or another bot cannot. Use a page, feed or price check, or ask them.",
   owner: "Only this computer's owner can set up a script check.",
 } as const;
@@ -189,7 +189,7 @@ export const setsScript = (value: unknown): boolean => setsProbe(value, (probe) 
 /** A routine, a change to one or a trigger request that lets a script check run outside the fence. */
 export const setsFullAccess = (value: unknown): boolean => setsProbe(value, (probe) => probe.access === "full");
 
-/** Why a person's own request may not set this routine's script check: only this computer's owner, and on dusk cloud
+/** Why a person's own request may not set this routine's script check: only this computer's owner, and on Duck Cloud
  * never with full access. */
 export function scriptRoutineRefusal(body: unknown, cloudHome: boolean, owner: boolean): string | null {
   if (!setsScript(body)) return null;

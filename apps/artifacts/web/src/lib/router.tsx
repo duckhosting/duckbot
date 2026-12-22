@@ -45,7 +45,7 @@ export function signInUrl(next = location.pathname) {
   return `/auth/sign-in?next=${encodeURIComponent(next)}`;
 }
 
-/** dusk bot shows the account this browser is signed in with and offers to sign out of it, then comes back to `next` */
+/** DuckBot shows the account this browser is signed in with and offers to sign out of it, then comes back to `next` */
 export function switchAccountUrl(next = location.pathname) {
   return `${signInUrl(next)}&switch=1`;
 }

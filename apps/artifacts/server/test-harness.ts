@@ -43,7 +43,7 @@ export interface Fixture {
   /** while true, the account service is unreachable */
   accountsDown: { value: boolean };
   codes: Map<string, AccountProfile>;
-  /** the dusk bot web sign-ins that have signed out */
+  /** the DuckBot web sign-ins that have signed out */
   signedOut: Set<string>;
   /** the sign-up invites the account service was asked to send */
   invites: Array<{ email: string; from: string; title: string; artifactId: string }>;

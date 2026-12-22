@@ -107,7 +107,7 @@ describe("the link service and agent when a link is repeated", () => {
     expect(JSON.parse(readFileSync(file, "utf8")).before).toBeUndefined();
   });
 
-  it("says to quit the dusk bot app when the link reaches the app's server on this computer instead of this one", async () => {
+  it("says to quit the DuckBot app when the link reaches the app's server on this computer instead of this one", async () => {
     // the desktop app's server answers health and its environment to anyone, and refuses a pairing code to all but its window
     const desktop = createServer((req, res) => {
       req.resume();
@@ -126,7 +126,7 @@ describe("the link service and agent when a link is repeated", () => {
       }).then(() => null, (error) => error);
       expect(failed?.code).toBe(1);
       const lines = failed.stderr.trim().split("\n");
-      expect(lines.at(-1)).toBe("The dusk bot app on this computer is using the port the server needs, so the server cannot start. Quit the dusk bot app on this computer, then paste the line again.");
+      expect(lines.at(-1)).toBe("The DuckBot app on this computer is using the port the server needs, so the server cannot start. Quit the DuckBot app on this computer, then paste the line again.");
       expect(failed.stderr).toContain("answered the pairing request with 403");
     } finally {
       await new Promise((resolve) => desktop.close(resolve));
@@ -135,7 +135,7 @@ describe("the link service and agent when a link is repeated", () => {
 
   it("a refused pairing code from this install's own server says how to restart it, with no bare status", () => {
     expect(pairingRefusal({ environmentId: "env", capabilities: { selfUpdate: "operator" } }, { place: "that computer", retry: "try again" }))
-      .toBe("The dusk bot server on that computer would not make a pairing code. Restart it with: sudo systemctl restart duskbot, then try again.");
+      .toBe("The DuckBot server on that computer would not make a pairing code. Restart it with: sudo systemctl restart duskbot, then try again.");
     expect(pairingRefusal(null, { place: "this computer", retry: "paste the line again" })).not.toMatch(/\d{3}/);
   });
 
@@ -273,7 +273,7 @@ do_service`);
     expect(s.out).toContain("running=sha256:new");
   });
 
-  it("does not call the server started when the dusk bot app on this computer answers on its port", async () => {
+  it("does not call the server started when the DuckBot app on this computer answers on its port", async () => {
     const desk = '{"environmentId":"desk","capabilities":{"selfUpdate":"desktop-managed"}}';
     const s = await sh(`
 get_gate() { :; }; handoff_script() { :; }; server_unit() { return 1; }; helper_units() { return 1; }; ssh_guard() { return 1; }; get_updater() { return 1; }
@@ -289,9 +289,9 @@ LOG="$TMP/service.log"
 cat "$LOG"
 failure_words service`);
     expect(s.out).toContain("service failed, running=sha256:new failed=");
-    expect(s.out).toContain("port 8799 here is taken by the dusk bot app on this computer, not this server");
+    expect(s.out).toContain("port 8799 here is taken by the DuckBot app on this computer, not this server");
     expect(s.out).not.toContain("server answers on 127.0.0.1:8799");
-    expect(s.out).toContain("The dusk bot app on this computer is using the port the server needs (8799). Quit the dusk bot app, then paste the line again.");
+    expect(s.out).toContain("The DuckBot app on this computer is using the port the server needs (8799). Quit the DuckBot app, then paste the line again.");
   });
 
   it("takes this install's own server, which answers as the operator's, as started", async () => {

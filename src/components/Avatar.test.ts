@@ -62,12 +62,20 @@ describe("mascot facial feature colors", () => {
     for (const bot of [{ color: "chrome" as const, mascotFaceColor: null }, {}]) expect(attr(renderBot(bot), "eyes")).toBe("#fff");
   });
 
-  it("draws a bot saved in a costume as its pixel body, white eyes and all", () => {
-    const markup = renderBot({ mascotBody: "pumpkin" });
-    expect(attr(markup, "body")).toBe("pip");
-    expect(attr(markup, "eyes")).toBe("#fff");
-    expect(markup).toContain('shape-rendering="crispEdges"');
-    expect(markup.match(/<path /g)).toHaveLength(2);
+  it("draws an older pixel body or costume as a clay duck: every bot row is a clay duck now", () => {
+    // a bot saved in a costume reads through to its pixel body, and both draw on the nearest clay duck
+    const costume = renderBot({ mascotBody: "pumpkin" });
+    expect(attr(costume, "body")).toBe("pip");
+    expect(attr(costume, "clay-body")).toBe("plop");
+    expect(attr(costume, "eyes")).toBe("#fff");
+    expect(costume).toContain("clay-duck-svg");
+    expect(costume).not.toContain('shape-rendering="crispEdges"');
+    // Hj's saved body (pip) shows the plop duck instead of the old red pixel mascot
+    expect(attr(renderBot({ mascotBody: "pip", color: "red" }), "clay-body")).toBe("plop");
+    expect(attr(renderBot({ mascotBody: "starry" }), "clay-body")).toBe("splash");
+    for (const body of ["kit", "hop", "bruin", "boo", "mochi", "loaf", "cheep", "ribbit", "goo", "puff", "sprout", "drip", "hearty", "hoot", "boxo", "egg", "wisp", "tofu"] as const) {
+      expect(renderBot({ mascotBody: body }), body).toContain("clay-duck-svg");
+    }
   });
 
   it("does not paint features over an uploaded image", () => {

@@ -197,7 +197,7 @@ export function createBotMail(deps: BotMailDeps) {
   /** Tells the edge where this mailbox's mail goes, with a fresh secret; the edge checks the door answers first. */
   async function register(box: Mailbox): Promise<void> {
     if (!reachableBase()) {
-      box.problem = "This computer can't receive mail from the internet yet. Turn on Remote access in Settings, or use dusk cloud.";
+      box.problem = "This computer can't receive mail from the internet yet. Turn on Remote access in Settings, or use Duck Cloud.";
       return;
     }
     const url = urlOf(box);

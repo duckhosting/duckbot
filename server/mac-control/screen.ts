@@ -1,4 +1,4 @@
-// A dusk cloud's bots on the person's own screen (docs/cloud-uses-mac.md): the computer-control driver on the Mac lists
+// A Duck Cloud's bots on the person's own screen (docs/cloud-uses-mac.md): the computer-control driver on the Mac lists
 // its tools in a sealed job, and the cloud offers them as mac_<tool> on the device server, filtered as a local bot's
 // computer is beside a browser of its own.
 import { CLOUD_ONLY_MAC_TOOL_NAMES, MAC_TOOL_NAMES, type MacJobOutcome } from "../../shared/mac-control.ts";

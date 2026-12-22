@@ -35,7 +35,7 @@ const SAVE_SEEN_MS = 10 * 60_000;
 const NOT_HOST = "Only the owner's own DuckBot app on their Mac can serve this server's bots.";
 const SCREEN_JOB_MS = 60_000;
 const SCREEN_LIST_MS = 15_000;
-const CLOUD = { id: "cloud", name: "dusk cloud" };
+const CLOUD = { id: "cloud", name: "Duck Cloud" };
 const OFF_TEXT = "Using the person's Mac is switched off for this bot or in Settings.";
 const NOT_OWNER_TEXT = "This conversation can't use the person's Mac: only the owner's own turns can.";
 
@@ -57,7 +57,7 @@ export interface MacControlDeps {
   computerFile(botId: string, source: string): Promise<MacDownload>;
   /** Keeps a file the Mac sent (mac_send_file) in the bot's own files; where it went, as the bot attaches it. */
   saveFile(turn: Turn, name: string, bytes: Buffer): Promise<string>;
-  /** A dusk cloud (docs/cloud-uses-mac.md): its own catalog, sealed jobs, and the person's answer first when the Mac asks for that. */
+  /** A Duck Cloud (docs/cloud-uses-mac.md): its own catalog, sealed jobs, and the person's answer first when the Mac asks for that. */
   cloud?: {
     /** null to go ahead, "task" to go ahead and allow the rest of this task's outside-content asks, else what the bot is told. */
     approve(bot: MacBot, turn: Turn, tool: CloudMacToolName | "mac_screen", args: Record<string, unknown>, reason: string): Promise<string | null | { task: true }>;
@@ -371,7 +371,7 @@ export function createMacControl(deps: MacControlDeps) {
     /** The device server mounts for this turn because of the Mac (it may also mount for the phone). */
     mounts: (bot: MacBot, turn: Turn) => allowed(bot, turn) === null,
     promptPart: (bot: MacBot, turn: Turn): PromptPart => ({ id: "mac", label: "Your Mac", text: allowed(bot, turn) === null ? prompt() : "" }),
-    /** A dusk cloud's owner's turn when their Mac never linked: how to let the bot use it. */
+    /** A Duck Cloud's owner's turn when their Mac never linked: how to let the bot use it. */
     unlinkedPart: (bot: MacBot, turn: Turn): PromptPart => ({ id: "mac", label: "Your Mac", text:
       cloud && deps.offered() && !available() && deps.enabled() && bot.macControl !== false && deps.turnOwner(turn) !== null ? CLOUD_MAC_UNLINKED_PROMPT : "" }),
     /** The bot settings preview: the Mac as the owner's own turn would see it. */

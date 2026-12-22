@@ -31,7 +31,7 @@ export function TeamPage() {
   const [removing, setRemoving] = useState<TeamView["members"][number] | null>(null);
   const [adding, setAdding] = useState(false);
   if (team === undefined) return <div className="mx-auto max-w-[720px]"><PageHeader title="team" />{error ? <section><p role="alert" className="text-13 text-bad">could not load your team. {error}</p><Button className="mt-4" size="sm" onClick={load}>retry</Button></section> : <div className="flex flex-col gap-4" aria-busy="true" aria-label="loading team"><Skeleton className="h-28 !rounded-card" /><Skeleton className="h-56 !rounded-card" /></div>}</div>;
-  if (team === null) return <SkyEmpty art="cat" title="you're not in a team." action={<ButtonLink to="/billing" variant="primary">see the team plan</ButtonLink>}>the team plan gives a few people one dusk cloud and the bots on it. someone on it can invite you, or you can start one.</SkyEmpty>;
+  if (team === null) return <SkyEmpty art="cat" title="you're not in a team." action={<ButtonLink to="/billing" variant="primary">see the team plan</ButtonLink>}>the team plan gives a few people one Duck Cloud and the bots on it. someone on it can invite you, or you can start one.</SkyEmpty>;
   const owner = team.role === "owner", seats = team.seats;
   const held = seats.used + seats.pending, free = Math.max(0, seats.paid - held);
   const act = async (key: string, run: () => Promise<TeamView>, done: string) => {

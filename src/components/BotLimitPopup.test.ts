@@ -111,7 +111,7 @@ describe("the bot limit popup", () => {
     expect(dialog()!.querySelector("p")?.textContent).toBe("To create more, upgrade this cloud on its plan page. Every bot you have stays as it is.");
     expect(buttons()).toEqual(["Open the plan page", "Not now", "Close"]);
     await press("Open the plan page");
-    expect(openExternalLink).toHaveBeenCalledExactlyOnceWith("https://dusk.bot/dashboard/cloud");
+    expect(openExternalLink).toHaveBeenCalledExactlyOnceWith("https://bot.duckhost.top/dashboard/cloud");
   });
 
   it("on a person's other Cloud, which only reads its plan, opens its Plan page and closes", async () => {

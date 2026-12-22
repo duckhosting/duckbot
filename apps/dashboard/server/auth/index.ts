@@ -73,7 +73,7 @@ export class AuthError extends Error {
   }
 }
 const messages: Partial<Record<AccountErrorCode, string>> = {
-  billing_active: "Cancel your plan and dusk cloud before deleting your account.",
+  billing_active: "Cancel your plan and Duck Cloud before deleting your account.",
   delete_on_account_page: "Delete your account on your account page.",
   invalid_request: "Invalid request.", invalid_email: "Enter a valid email address.", wrong_code: "Code is incorrect.", invalid_code: "Code is incorrect.",
   mail_unavailable: "We couldn't send your code just now. Try again in a few minutes, or sign in with Google or Apple.",

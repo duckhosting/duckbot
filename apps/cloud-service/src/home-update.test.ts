@@ -487,7 +487,7 @@ describe("staged home updates", () => {
       { id: "b", status: "failed", failedFor: "bot_failed", error: "Nitter returned 403, so current post metrics could not be reconciled." },
       { id: "c", status: "failed", error: "The assigned bot no longer exists" },
       { id: "d", status: "failed", error: "Claude Code exited before it answered (code 1)." },
-      { id: "e", status: "failed", failedFor: "restarted", error: "dusk bot restarted twice while this ran" },
+      { id: "e", status: "failed", failedFor: "restarted", error: "DuckBot restarted twice while this ran" },
     ]));
     t.offer(release("1.1.0"));
     await t.pass();

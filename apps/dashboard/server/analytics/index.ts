@@ -29,7 +29,7 @@ interface RouteHelpers {
   /** a signed-in admin's browser */
   isOwner(req: IncomingMessage): boolean;
 }
-/** `optOut`: accounts that turned "help improve dusk bot" off: no usage counts, notes or events from them are kept.
+/** `optOut`: accounts that turned "help improve DuckBot" off: no usage counts, notes or events from them are kept.
  * `answered`: accounts that chose about usage counts themselves, which is what lets them through where counts need a yes
  * first. `notesYes` and `notesNo`: a person's own session notes answer. `carriedOver`: accounts whose earlier
  * setting kept session notes on, given once (`carryOverAt`); such an account with no answer of its own keeps notes on,

@@ -12,7 +12,7 @@ export interface ProviderConfig {
 export type ProviderConfigs = Partial<Record<OAuthProvider, ProviderConfig>>;
 /** `refreshToken`: Apple's, kept (sealed) only so the account's deletion can revoke it, with the client id that got it
  *  (`refreshClient`: the website's services id, or the iphone app's bundle id); `privateEmail`: an apple private relay
- *  address, which only gets mail from a registered email source (account@dusk.bot) */
+ *  address, which only gets mail from a registered email source (support@duckhost.top) */
 /** `picture`: the provider's https profile photo (google); apple shares none */
 export interface ProviderProfile { subject: string; email: string | null; label: string | null; name: string | null; picture?: string | null; refreshToken?: string; refreshClient?: string; privateEmail?: boolean }
 export interface NativeAppleInput { identityToken: string; authorizationCode: string; nonce: string; givenName?: string | null; familyName?: string | null }

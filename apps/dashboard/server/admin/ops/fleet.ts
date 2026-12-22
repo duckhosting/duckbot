@@ -1,5 +1,5 @@
 // GET /v1/ops/fleet (DUSK_OPS_TOKEN): which version every kind of install runs, read only and in counts. Desktops come
-// from the opted-in installs' app_open events, dusk clouds from this service's own records of their updates, own servers
+// from the opted-in installs' app_open events, Duck Clouds from this service's own records of their updates, own servers
 // from the link service's /ops/fleet (the versions they reported when they last asked for an update).
 import type { HomeUpdateState } from "../../../../cloud-service/src/home-update.ts";
 import type { StoredEvent } from "../../analytics/sink.ts";

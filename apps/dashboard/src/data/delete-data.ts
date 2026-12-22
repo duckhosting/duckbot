@@ -85,7 +85,7 @@ export function deletion(cloud: CloudDesktop, now = Date.now()): "scheduled" | "
 
 const MESSAGES: Record<string, string> = {
   billing_active: "its plan is still active. cancel it in account, plan & billing first; you can delete the data once the plan has ended.",
-  confirmation_required: "this link has expired or was already used. ask for a new one from your dusk cloud page.",
+  confirmation_required: "this link has expired or was already used. ask for a new one from your Duck Cloud page.",
   rate_limited: "too many tries. wait a while, then try again.",
   unavailable: "deleting has already started, so it can no longer be cancelled.",
   not_found: "this cloud is not on your account.",

@@ -186,7 +186,7 @@ it("never resizes an existing managed cloud on its own: a running pro on 20 GiB 
   for (const step of seen) expect(step).toEqual({ spec: { vcpu: 4, ramGb: 8, diskGb: 20 }, desiredSpec: { vcpu: 4, ramGb: 8, diskGb: 20 } });
   expect(c.desiredSpec.diskGb).toBe(20);
 });
-it("looks after dusk cloud machines a few at a time, so one slow step does not hold up the rest", async () => {
+it("looks after Duck Cloud machines a few at a time, so one slow step does not hold up the rest", async () => {
   const kinds = ["shared_s", "shared_m", "dedicated"] as const;
   let busy = 0, most = 0; const seen: string[] = [], gates: Array<() => void> = [];
   const backend = { kinds, fresh: () => ({}), retryAt: () => null, view: () => ({}), afterPass: async () => {}, resizing: () => false, close() {},
@@ -199,7 +199,7 @@ it("looks after dusk cloud machines a few at a time, so one slow step does not h
   await pass;
   expect(most).toBe(4); expect(new Set(seen)).toEqual(new Set(list.map(c => c.id))); expect(seen).toHaveLength(7);
 });
-it("wakes a dusk cloud while another one's step waits minutes (an archive's snapshot), during and after that pass", async () => {
+it("wakes a Duck Cloud while another one's step waits minutes (an archive's snapshot), during and after that pass", async () => {
   const kinds = ["shared_s", "shared_m", "dedicated"] as const;
   let release = () => {}; const stuck = new Promise<void>(resolve => { release = resolve; });
   const woke: string[] = [];
@@ -266,7 +266,7 @@ it("enforces owner and state checks, pairs only running desktops and validates c
   const grantWithCredential = { code: "ABCD-EFGH-JKLM", expiresAt: f.now() + 300_000, credential: "synthetic-private-credential" };
   f.home.pair.mockResolvedValueOnce(grantWithCredential);
   expect(await f.service.pair("a", c.id)).toEqual({ origin: c.origin, code: "ABCD-EFGH-JKLM", expiresAt: f.now() + 300_000, linkKey: c.linkPublicKey });
-  expect(f.home.pair).toHaveBeenCalledWith(c.origin, expect.any(String), { label: "dusk bot app (Cloud)", ttlSeconds: 300 });
+  expect(f.home.pair).toHaveBeenCalledWith(c.origin, expect.any(String), { label: "DuckBot app (Cloud)", ttlSeconds: 300 });
   expect(() => f.service.hide("a", c.id)).toThrow(expect.objectContaining({ status: 409, code: "not_removable" }));
   for (const name of ["", "a".repeat(41), "<tag>", "a\nb"]) expect(() => f.service.rename("a", c.id, { name })).toThrow();
   f.service.rename("a", c.id, { name: "New name", color: null }); expect(c.name).toBe("New name"); expect(c.color).toBeNull();

@@ -44,7 +44,7 @@ test("trouble signing in? asks for the address, sends a recovery start and says 
   await act(async () => button(host, "trouble signing in?")!.click());
   expect(host.querySelector("h1")?.textContent).toBe("trouble signing in?");
   expect(host.textContent).toContain("can't access your email?");
-  expect(host.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')?.href).toBe("mailto:hello@dusk.bot");
+  expect(host.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')?.href).toBe("mailto:support@duckhost.top");
   await type(host.querySelector<HTMLInputElement>("#recover-email")!, "sid@duskbot.test");
   await act(async () => button(host, "send sign-in link")!.click());
   expect(start).toHaveBeenCalledWith("sid@duskbot.test", "signin", undefined, true);

@@ -1,6 +1,6 @@
 // @ts-nocheck: this live harness runs page.evaluate callbacks in the browser, and the server tsconfig has no DOM types
-// A person's whole dusk cloud journey on the deployed service, with both of their apps on screen: sign-up on the site,
-// onboarding, a dusk cloud plan, the cloud machine on InstaBox, the desktop app signing in and opening its cloud (the
+// A person's whole Duck Cloud journey on the deployed service, with both of their apps on screen: sign-up on the site,
+// onboarding, a Duck Cloud plan, the cloud machine on InstaBox, the desktop app signing in and opening its cloud (the
 // page its window loads, in headless Chromium), two bots, messages, a bot using its own computer's browser, a routine on
 // schedule, the phone app (src/mobile web build) linked from the desktop and in sync with it, pause and resume, and
 // everything deleted at the end. Every step is timed and written to --out.
@@ -167,11 +167,11 @@ async function setup() {
     await page.locator("input[type=email]").waitFor();
     await shot(page, "02-signup");
   }, true);
-  await step("sign-up: an emailed code from account@dusk.bot makes the account", async () => {
+  await step("sign-up: an emailed code from support@duckhost.top makes the account", async () => {
     await page.fill("input[type=email]", mail.address);
     const sent = Date.now(); await page.click("button[type=submit]");
     const got = await mail.code(sent);
-    if (got.from !== "account@dusk.bot") throw new Error(`code came from ${got.from}`);
+    if (got.from !== "support@duckhost.top") throw new Error(`code came from ${got.from}`);
     results.codeMail = { ms: got.ms, subject: got.subject };
     await page.locator("input:visible").first().fill(got.code);
     await page.waitForURL(/\/app\/welcome/, { timeout: 20_000 });
@@ -195,7 +195,7 @@ async function setup() {
 
 async function waitForCloud() {
   const timeline: Array<{ s: number; status: string; step: string | null }> = [];
-  await step("cloud: the dashboard shows dusk cloud provisioning, then running", async () => {
+  await step("cloud: the dashboard shows Duck Cloud provisioning, then running", async () => {
     const started = Date.now();
     await page.goto(`${origin}/app/`);
     let shotTaken = false;

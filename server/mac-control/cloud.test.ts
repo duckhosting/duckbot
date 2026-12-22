@@ -1,4 +1,4 @@
-// A dusk cloud's bots on the person's Mac, both halves for real over HTTP: the cloud's /api/mac routes in cloud mode
+// A Duck Cloud's bots on the person's Mac, both halves for real over HTTP: the cloud's /api/mac routes in cloud mode
 // (sealing with a link key) and the Mac app's core (electron/cloud-mac.mjs: poller, seal, rules, executor in a scratch home).
 import { generateKeyPairSync } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";

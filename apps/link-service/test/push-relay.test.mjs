@@ -115,7 +115,7 @@ describe("push relay", () => {
       return session;
     };
     await start(createPushRelay({ env: { DUSK_APNS_KEY_FILE: "/keys/apns.p8", DUSK_APNS_KEY_ID: "key", DUSK_APNS_TEAM_ID: "team", DUSK_APNS_TOPIC: "com.example.omb" }, http2Connect, readFile }));
-    const badge = { id: "badge", kind: "badge", botId: "badge", botName: "dusk bot", threadId: "badge", badge: 0 };
+    const badge = { id: "badge", kind: "badge", botId: "badge", botName: "DuckBot", threadId: "badge", badge: 0 };
     expect(await (await post({ service: "apns", token: "abcdef0123456789", message: badge })).json()).toEqual({ outcome: "sent" });
     expect(requests[0].headers["apns-push-type"]).toBe("alert");
     expect(requests[0].headers["apns-priority"]).toBe("5");

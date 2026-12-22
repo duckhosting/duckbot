@@ -37,9 +37,9 @@ export type { DiskNumbers, StorageItem, StorageReport } from "../shared/storage-
 type StorageKind = StorageItem["kind"];
 export interface CleanPlan {
   dataDir: string;
-  /** the home whose package caches and top folders count: a dusk cloud's machine home; null on a person's own computer */
+  /** the home whose package caches and top folders count: a Duck Cloud's machine home; null on a person's own computer */
   home: string | null;
-  /** the system's temporary folder, swept for the app's own old leftovers on a dusk cloud only */
+  /** the system's temporary folder, swept for the app's own old leftovers on a Duck Cloud only */
   systemTemp?: string;
   now?: () => number;
 }

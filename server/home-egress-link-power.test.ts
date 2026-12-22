@@ -1,5 +1,5 @@
 // The app's egress link is a websocket the home holds open while it is awake: it must never count as someone using the
-// home, nor as work in flight, or a dusk cloud home that sleeps when idle stays up (and billing) while the app is open.
+// home, nor as work in flight, or a Duck Cloud home that sleeps when idle stays up (and billing) while the app is open.
 import { mkdtempSync, rmSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";

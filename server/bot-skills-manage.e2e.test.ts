@@ -8,7 +8,7 @@ import { removeTempDir } from "./testing/cleanup.ts";
 const SKILL = (name: string) => `---\nname: ${name}\ndescription: Writes a blog post in the house style.\n---\n\n# ${name}\n\nWrite it plainly.\n`;
 
 it("a SKILL.md put in a bot's skills folder shows in its Skills list, and another bot of the owner's installs and switches skills on for it", async () => {
-  const gates = mkdtempSync(join(tmpdir(), "dusk-bot-skills-gates-"));
+  const gates = mkdtempSync(join(tmpdir(), "DuckBot-skills-gates-"));
   const gate = join(gates, "finish");
   const fixture = await launchVerificationServer({ FAKE_CLAUDE_MODE: "slow", FAKE_CLAUDE_SLOW_FINISH_GATE: gate, FAKE_CLAUDE_DUMP_DIR: gates });
   const api = async (method: string, path: string, body?: unknown, expected = 200, token?: string) => {

@@ -48,7 +48,7 @@ export function choiceAnswered(choice: ReportedChoice | undefined, answer: Repor
 }
 let sequence = Date.now();
 const REMOVED = "This workspace was removed from the dashboard. Connect it again from the app.";
-/** a wall clock this far past the tick means the machine was suspended (a dusk cloud sleeps when idle): requests open
+/** a wall clock this far past the tick means the machine was suspended (a Duck Cloud sleeps when idle): requests open
  *  across a suspend never answer, so they are dropped and sent again at once */
 const RESUME_JUMP_MS = 15_000;
 /** "unknown workspace" can be a dashboard mid-restart; only after this long is it checked by enrolling again */

@@ -91,7 +91,7 @@ Each bot has its own settings: what it remembers, how much it may do alone, its 
 
 ## A computer of its own
 
-Every bot has a browser it can read and drive. For anything without an API it gets a full desktop: a cloud desktop on dusk cloud, a private container per bot on your server, a Linux VM in Docker on this computer, or your own screen on macOS and Ubuntu (Xorg) when you turn that on.
+Every bot has a browser it can read and drive. For anything without an API it gets a full desktop: a cloud desktop on Duck Cloud, a private container per bot on your server, a Linux VM in Docker on this computer, or your own screen on macOS and Ubuntu (Xorg) when you turn that on.
 
 Open the bot's **Computer** tab to watch it live. **Take control** pauses its hands so you can do a sign-in, a captcha or a two-step code, then hand it back. Only a person can take or release control, and the bot never sees the password.
 
@@ -102,7 +102,7 @@ Open the bot's **Computer** tab to watch it live. **Take control** pauses its ha
 </tr>
 <tr>
 <td><sub><b>Nova's screen.</b> A real browser on its own desktop.</sub></td>
-<td><sub><b>Where bots run.</b> Here, dusk cloud or your server.</sub></td>
+<td><sub><b>Where bots run.</b> Here, Duck Cloud or your server.</sub></td>
 </tr>
 </table>
 
@@ -121,7 +121,7 @@ Ask once and it becomes a routine. Schedules can be `once`, `daily` on chosen we
 </tr>
 </table>
 
-Routines run inside the DuckBot server, next to the bot. A sleeping computer runs nothing, so while it's plugged in the desktop app keeps it awake for the hour before a due routine, and a missed run can still start up to 12 hours late. On dusk cloud or your own server they run around the clock. See [routine schedules](docs/routine-schedules.md).
+Routines run inside the DuckBot server, next to the bot. A sleeping computer runs nothing, so while it's plugged in the desktop app keeps it awake for the hour before a due routine, and a missed run can still start up to 12 hours late. On Duck Cloud or your own server they run around the clock. See [routine schedules](docs/routine-schedules.md).
 
 ## Apps and AI
 
@@ -176,12 +176,12 @@ Save a login once and bots sign in with it without ever seeing it: DuckBot types
 <tr>
 <td width="33%"><img src="docs/readme/shots/onb-welcome.webp" alt="Meet DuckBot: the first screen"></td>
 <td width="33%"><img src="docs/readme/shots/onb-ai.webp" alt="Connect an AI during the first run"></td>
-<td width="34%"><img src="docs/readme/shots/account.webp" alt="Your account: name, address, dusk cloud plan, Sign out and Manage account"></td>
+<td width="34%"><img src="docs/readme/shots/account.webp" alt="Your account: name, address, Duck Cloud plan, Sign out and Manage account"></td>
 </tr>
 <tr>
 <td><sub><b>Welcome.</b> No account needed.</sub></td>
 <td><sub><b>Pick your AI.</b> Sign in to the one you use.</sub></td>
-<td><sub><b>Your account.</b> Only for dusk cloud.</sub></td>
+<td><sub><b>Your account.</b> Only for Duck Cloud.</sub></td>
 </tr>
 </table>
 
@@ -191,7 +191,7 @@ Backups are one encrypted file you can move anywhere:
 
 ## Where bots live
 
-| This computer | dusk cloud | Your own server |
+| This computer | Duck Cloud | Your own server |
 | --- | --- | --- |
 | Free, no account. Bots work while it's awake. | We host it. Bots keep working with your laptop shut. | Free. One line on Ubuntu or Debian, and bots stay on as long as it does. |
 
@@ -236,7 +236,7 @@ bot computer DuckBot server on 127.0.0.1:8799
 ```
 
 - **The desktop app** (Electron and React) is where you talk. It also owns the local browser views and the desktop driver.
-- **The DuckBot server** (Node) runs on the bot computer: this computer, dusk cloud or your own server. It owns chats, routines, approvals, the vault and the engine processes. Webhooks get their own listener on the next port.
+- **The DuckBot server** (Node) runs on the bot computer: this computer, Duck Cloud or your own server. It owns chats, routines, approvals, the vault and the engine processes. Webhooks get their own listener on the next port.
 - **The link** to a remote server tries direct ways first, then the Cloudflare tunnel on your server, then the DuckBot relay. Frames are sealed with AES-256-GCM using a key only your app and your server hold, so the relay passes blobs it can't read. See [the link service](apps/link-service/README.md).
 
 ## Where your data lives
@@ -256,7 +256,7 @@ bot computer DuckBot server on 127.0.0.1:8799
 - **Pairing.** `duskbot pair` prints a single-use code that lasts 5 minutes. Sessions last 30 days and renew on use. Five wrong codes lock an address out for 10 minutes.
 - **Approvals.** Each bot has a level, from Ask to Full access. Real questions and missing sign-ins always reach you, and sending in your name has its own setting. See [approval levels](docs/approval-levels.md).
 - **Secrets stay out of the model.** DuckBot types a saved login in, or hands a secret to a tool, itself. Values are redacted from chats and logs.
-- **Sandboxes.** On your server and on dusk cloud, bots run in a bubblewrap sandbox and bot desktops are separate containers. See [bot box](docs/bot-box.md).
+- **Sandboxes.** On your server and on Duck Cloud, bots run in a bubblewrap sandbox and bot desktops are separate containers. See [bot box](docs/bot-box.md).
 - **What our servers see.** The link service keeps hashed verifiers, public keys and sealed blobs. Phone notifications carry a bot's name, never the message.
 
 Found a problem? See [SECURITY.md](SECURITY.md).
@@ -325,8 +325,8 @@ apps/
   companion/      the sidecar a phone talks to
   link-service/   pairing and the link for your own server
   cloudflare/     the relay and the Composio broker
-  dashboard/      the DuckBot account and dusk cloud dashboard
-  cloud-service/  dusk cloud desktops
+  dashboard/      the DuckBot account and Duck Cloud dashboard
+  cloud-service/  Duck Cloud desktops
   site/           dusk.bot
 skills/           skills that ship with the app
 deploy/           Docker Compose and server deploy files
@@ -339,7 +339,7 @@ docs/             guides and references
 <details>
 <summary><b>Is it really free?</b></summary>
 <br>
-Yes, for personal use, with every feature. You only pay for dusk cloud or a work license if you want one. You pay your AI provider on the plan or key you already have; DuckBot never bills you for AI.
+Yes, for personal use, with every feature. You only pay for Duck Cloud or a work license if you want one. You pay your AI provider on the plan or key you already have; DuckBot never bills you for AI.
 </details>
 
 <details>
@@ -357,7 +357,7 @@ You set how much each bot may do alone, you can watch or take over at any time, 
 <details>
 <summary><b>Do my bots work when my laptop is off?</b></summary>
 <br>
-On this computer, they work while it's awake. Put them on dusk cloud or your own server and they keep going, routines included.
+On this computer, they work while it's awake. Put them on Duck Cloud or your own server and they keep going, routines included.
 </details>
 
 <details>

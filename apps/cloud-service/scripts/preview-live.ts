@@ -1,5 +1,5 @@
 // One person's whole life on the deployed service, through its public URLs (Cloudflare in front): the site, sign-up
-// with a real emailed code, onboarding, a dusk cloud plan, the cloud machine on InstaBox, the desktop app's own
+// with a real emailed code, onboarding, a Duck Cloud plan, the cloud machine on InstaBox, the desktop app's own
 // account client signing in and pairing with the home through its public name, a bot answering, cancelling, deleting
 // the account, and the provider left with nothing. Times every step and writes them to --out.
 //
@@ -121,11 +121,11 @@ try {
     await page.locator("input[type=email]").waitFor();
     await shot("02-signup");
   }, true);
-  await step("sign-up: an emailed code from account@dusk.bot makes the account", async () => {
+  await step("sign-up: an emailed code from support@duckhost.top makes the account", async () => {
     await page.fill("input[type=email]", mail.address);
     const sent = Date.now(); await page.click("button[type=submit]");
     const got = await mail.code(sent);
-    if (got.from !== "account@dusk.bot") throw new Error(`code came from ${got.from}`);
+    if (got.from !== "support@duckhost.top") throw new Error(`code came from ${got.from}`);
     results.codeMailMs = got.ms;
     await page.locator("input:visible").first().fill(got.code);
     await page.waitForURL(/\/app\/welcome/, { timeout: 20_000 });
@@ -153,7 +153,7 @@ try {
     cloudId = body.subscriptions[0].cloudId ?? "";
   }, true);
   const timeline: Array<{ s: number; status: string; step: string | null }> = [];
-  await step("cloud: the dashboard shows dusk cloud provisioning, then running", async () => {
+  await step("cloud: the dashboard shows Duck Cloud provisioning, then running", async () => {
     const started = Date.now();
     await page.goto(`${origin}/app/`);
     while (Date.now() - started < 25 * 60_000) {

@@ -184,7 +184,7 @@ export function mountArtifactFrame(options: ArtifactFrameOptions): ArtifactFrame
     confirm: "Save",
     cancel: "Cancel",
   }));
-  const confirmLink = options.confirmLink ?? ((url: string) => askInDialog(doc, { title: "You're leaving dusk bot", body: url, confirm: "Open link", cancel: "Cancel" }));
+  const confirmLink = options.confirmLink ?? ((url: string) => askInDialog(doc, { title: "You're leaving DuckBot", body: url, confirm: "Open link", cancel: "Cancel" }));
   const notice = options.notice ?? ((shown: { kind: string; text: string }) => { void askInDialog(doc, { title: "This artifact says", body: shown.text || "(no text)", confirm: "OK" }); });
 
   const builtIn: Record<CapName, CapHandler> = {

@@ -136,7 +136,7 @@ describe("the share dialog", () => {
     expect(calls).toContainEqual(["share", artifact.id, { ...artifact.share, level: "link" }]);
   });
 
-  it("says when an address isn't on dusk bot, adds nobody, and sends the sign-up invite on Invite them", async () => {
+  it("says when an address isn't on DuckBot, adds nobody, and sends the sign-up invite on Invite them", async () => {
     const { host } = share();
     await flush();
     const input = host.querySelector<HTMLInputElement>("#share-email")!;
@@ -148,13 +148,13 @@ describe("the share dialog", () => {
     await flush();
     expect(calls).toContainEqual(["invite", artifact.id, "new@qa.dusk.test", "viewer"]);
     const state = host.querySelector("[data-share-state=not_a_user]")!;
-    expect(state.textContent).toContain("This person isn't on dusk bot yet.");
+    expect(state.textContent).toContain("This person isn't on DuckBot yet.");
     expect(host.querySelectorAll("[data-member]")).toHaveLength(2);
     act(() => button(state, (b) => b.textContent === "Invite them").click());
     await flush();
     expect(calls).toContainEqual(["signupInvite", artifact.id, "new@qa.dusk.test", "viewer"]);
     expect(host.querySelector("[data-share-state=not_a_user]")).toBeNull();
-    expect(host.querySelector("[data-member='new@qa.dusk.test']")?.textContent).toContain("Invited · gets access when they join dusk bot");
+    expect(host.querySelector("[data-member='new@qa.dusk.test']")?.textContent).toContain("Invited · gets access when they join DuckBot");
   });
 
   it("offers no comment role for people with the link", async () => {
@@ -206,7 +206,7 @@ describe("the share dialog", () => {
     expect(host.querySelector("[data-share-gate]")?.textContent).toContain("in about 5 hours");
   });
 
-  it("offers to invite someone who isn't on dusk bot yet", async () => {
+  it("offers to invite someone who isn't on DuckBot yet", async () => {
     const onInviteToDusk = vi.fn();
     const { host } = share({ onInviteToDusk });
     await flush();
@@ -217,7 +217,7 @@ describe("the share dialog", () => {
     });
     act(() => host.querySelector("form")!.requestSubmit());
     await flush();
-    expect(host.querySelector("[data-share-outsider]")?.textContent).toContain("This person isn't on dusk bot yet.");
+    expect(host.querySelector("[data-share-outsider]")?.textContent).toContain("This person isn't on DuckBot yet.");
     act(() => button(host, (b) => b.textContent === "Invite them").click());
     await flush();
     expect(onInviteToDusk).toHaveBeenCalledWith("new@example.test", "viewer");

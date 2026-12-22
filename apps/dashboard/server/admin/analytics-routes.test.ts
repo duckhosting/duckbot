@@ -273,7 +273,7 @@ describe("admin analytics routes", () => {
     const start = time;
     await login(OTHER);
     const accountId = app.auth.accountByEmail(OTHER)!.id;
-    await view(VID, "shared", start, "/", { host: "dusk.bot", utm: { term: "Dusk-Bot" } });
+    await view(VID, "shared", start, "/", { host: "dusk.bot", utm: { term: "DuckBot" } });
     await identify(accountId, VID, INSTALL);
     await record("page_view", { accountId, at: start + 100, props: { path: "/billing" }, ctx: { session: "shared", host: "dusk.bot" } });
     await record("app_open", { at: start + 200, props: { kind: "desktop" }, ctx: { install: INSTALL, session: "shared", app: { platform: "darwin" } } });
@@ -286,7 +286,7 @@ describe("admin analytics routes", () => {
     expect(data.surfaces).toEqual({ site: 1, account: 1, desktop: 1, phone: 1 });
     expect(data.current).toMatchObject({ visitors: 1, visits: 1, pageviews: 1, signups: 2, paid: 1 });
     expect(data.cards.host).toEqual([{ key: "dusk.bot", visitors: 1, signups: 1, paid: 1 }]);
-    expect(data.cards.keyword).toEqual([{ key: "dusk-bot", visitors: 1, signups: 1, paid: 1 }]);
+    expect(data.cards.keyword).toEqual([{ key: "DuckBot", visitors: 1, signups: 1, paid: 1 }]);
     expect(data.cards.surface).toEqual([{ key: "site", visitors: 1, signups: 1, paid: 1 }]);
     expect(data.marks).toEqual([
       { at: time, kind: "signup", seed: adminId, email: ADMIN, customer: false },
@@ -302,7 +302,7 @@ describe("admin analytics routes", () => {
       expect(selected.series.signups.reduce((sum, n) => sum + n, 0)).toBe(1);
     }
     expect((await read<Web>(`/v1/admin/web?${query}&surface=all`, admin)).current).toMatchObject({ visitors: 3, visits: 4, pageviews: 4 });
-    const filtered = await read<Web>(`/v1/admin/web?${query}&surface=all&f.surface=site&f.host=dusk.bot&f.keyword=dusk-bot`, admin);
+    const filtered = await read<Web>(`/v1/admin/web?${query}&surface=all&f.surface=site&f.host=dusk.bot&f.keyword=DuckBot`, admin);
     expect(filtered.current).toMatchObject({ visitors: 1, signups: 1, paid: 1 });
     expect(filtered.marks).toEqual(data.marks.slice(1));
     expect((await read<Web>(`/v1/admin/web?${query}&surface=desktop&f.surface=phone`, admin)).current.visitors).toBe(0);

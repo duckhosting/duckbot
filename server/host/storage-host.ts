@@ -12,7 +12,7 @@ const REPORT_FRESH_MS = 5 * 60_000;
 
 export interface StorageHostDeps {
   plan: CleanPlan;
-  /** a dusk cloud: its system disk (the bot computers' images) is reported too */
+  /** a Duck Cloud: its system disk (the bot computers' images) is reported too */
   cloudHome: boolean;
   /** empties the bot computers' scratch and package caches, for a clean the person asked for */
   cleanComputers: () => Promise<void>;

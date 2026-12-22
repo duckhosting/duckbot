@@ -50,7 +50,7 @@ function sizeFrom(input: unknown): MachineSpec {
 
 function desktopSelection(tier: Exclude<DesktopId, "none">, size: MachineSpec | null) {
   const desktop = desktopOf(fixtureCatalog, tier);
-  if (!desktop) return fail("Choose a dusk cloud size.");
+  if (!desktop) return fail("Choose a Duck Cloud size.");
   if (size !== null && !desktop.sizable) fail("Choose a dedicated desktop to set its size.");
   const spec = size === null ? desktop : sizeFrom(size);
   return { tier: desktop.id, placement: desktop.placement, vcpu: spec.vcpu, ramGb: spec.ramGb, diskGb: spec.diskGb, limit: desktop.botComputers };
@@ -250,7 +250,7 @@ function route(method: string, path: string, body: unknown, query: URLSearchPara
           ...(s.billing.subscription ? [{ kind: "subscription" as const, id: s.billing.subscription.id, label: "Pro", status: s.billing.subscription.status }] : []),
           ...s.clouds.map(cloud => ({ kind: "cloud_desktop" as const, id: cloud.id, label: cloud.name, status: cloud.status })),
         ];
-        throw new ApiError("Cancel your plan and dusk cloud before deleting your account.", 409, "billing_active", blockers);
+        throw new ApiError("Cancel your plan and Duck Cloud before deleting your account.", 409, "billing_active", blockers);
       }
       s.signedIn = false; s.firstSignIn = true; return {};
     }
@@ -391,7 +391,7 @@ function route(method: string, path: string, body: unknown, query: URLSearchPara
       if (!COMMAND_KINDS.includes(b.kind as CommandKind) || typeof b.target !== "string") fail("Choose a command and target.");
       if ((b.kind as string).startsWith("app.")) {
         if (!appSlug(b.target)) fail("Command is invalid.", 400, "invalid_command");
-        if (workspaceDetail(detail, now).workspace.freshness === "offline") fail(detail.workspace.kind === "vps" ? "This cloud is asleep or not answering. Wake it from clouds, then try again." : "Your computer is asleep. Connect from the DuckBot app on it, or use dusk cloud.", 409, "workspace_offline");
+        if (workspaceDetail(detail, now).workspace.freshness === "offline") fail(detail.workspace.kind === "vps" ? "This cloud is asleep or not answering. Wake it from clouds, then try again." : "Your computer is asleep. Connect from the DuckBot app on it, or use Duck Cloud.", 409, "workspace_offline");
       }
       const command: CommandView = { id: `fx-command-${s.nextId++}`, kind: b.kind as CommandKind, target: b.target as string, issuedAt: now, expiresAt: now + 600_000, status: "sent", message: null, doneAt: null,
         ...(b.kind === "app.connect" && b.returnHere === true ? { callback: `${location.origin}${location.pathname}?connect=${fixtureConnectState(id, b.target as string)}` } : {}) };

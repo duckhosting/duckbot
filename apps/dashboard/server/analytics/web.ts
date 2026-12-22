@@ -442,7 +442,7 @@ export function funnel(input: FunnelInput) {
   }
   const labels: Array<[string, string]> = [["visit", "visited the site"], ["signup", input.mode === "visitors" ? "joined the waitlist or signed up" : "signed up"],
     ["onboarding_name", "onboarding: name"], ["onboarding_plan", "onboarding: plan"], ["onboarding_app", "onboarding: app"], ["onboarded", "finished onboarding"],
-    ["cloud", "chose dusk cloud"], ["paid", "paid"], ["paired", "paired an app"], ["replied", "first bot reply"], ["d1", "came back day 1"], ["d7", "came back week 2"], ["d30", "came back month 2"]];
+    ["cloud", "chose Duck Cloud"], ["paid", "paid"], ["paired", "paired an app"], ["replied", "first bot reply"], ["d1", "came back day 1"], ["d7", "came back week 2"], ["d30", "came back month 2"]];
   const startAt = input.mode === "visitors" ? 0 : 1;
   const steps: FunnelStepResult[] = [];
   const reachedAt: number[] = [];

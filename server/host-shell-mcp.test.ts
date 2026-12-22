@@ -46,7 +46,7 @@ describe("mountsHostShell", () => {
     }
     expect(mountsHostShell({ ...local, guest: true })).toBe(false);
   });
-  it("lends a dusk cloud home's own shell to a chat engine there, as Claude Code and Codex have theirs, but never to a guest, a test run or on Off", () => {
+  it("lends a Duck Cloud home's own shell to a chat engine there, as Claude Code and Codex have theirs, but never to a guest, a test run or on Off", () => {
     const cloud = { ...desktopTurn, desktopApp: false, cloudHome: true, platform: "linux" as const };
     expect(mountsHostShell(cloud)).toBe(true);
     expect(mountsHostShell({ ...cloud, watched: false })).toBe(true);

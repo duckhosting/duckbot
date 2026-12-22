@@ -33,10 +33,10 @@ export interface CloudsConfig {
   originTemplate?: string;
   poolQuota(kind: DesktopPlan["kind"], spec: MachineSpec, botComputers: number | null): SlotQuota;
   maxAttempts?: number;
-  /** how many dusk cloud (managed) machines one upkeep pass looks after at once; a slow one (a backup, a wake) no longer
+  /** how many Duck Cloud (managed) machines one upkeep pass looks after at once; a slow one (a backup, a wake) no longer
    *  holds up the rest. the older pool and dedicated clouds still go one by one */
   upkeepConcurrency?: number;
-  /** how long a pass waits on one dusk cloud's step; a slower one (an archive's snapshot can take 10 min) finishes on
+  /** how long a pass waits on one Duck Cloud's step; a slower one (an archive's snapshot can take 10 min) finishes on
    *  its own while later passes go on without that cloud, so wakes and power reads never wait for it */
   upkeepStepWaitMs?: number;
 }
@@ -71,7 +71,7 @@ export interface CloudsServiceOptions {
 }
 export type CloudEventKind = "ready" | "deleted";
 interface State { v: 1; clouds: StoredCloud[] }
-/** dusk cloud machines looked after at once in one upkeep pass: enough that one slow backup does not stall the rest, few
+/** Duck Cloud machines looked after at once in one upkeep pass: enough that one slow backup does not stall the rest, few
  *  enough to stay gentle on the shared box (each backup streams through a small buffer) and on the provider's start limits */
 const UPKEEP_CONCURRENCY = 4;
 const UPKEEP_STEP_WAIT_MS = 20_000;
@@ -163,7 +163,7 @@ export function createCloudsService(options: CloudsServiceOptions): CloudsServic
     if (c.status !== "running" || !c.origin || c.suspended !== null || c.ended || c.destroyAt !== null && c.destroyAt <= now()) throw new CloudError(409, "unavailable");
     const refused = pairRefusals.get(c.id);
     if (refused && refused.until > now()) throw new CloudError(503, "cloud_unreachable", "Your cloud did not answer. Try again in a minute.");
-    const claims = c.team && member ? { label: "dusk bot app (Team Cloud)", team: c.team, member } : { label: "dusk bot app (Cloud)" };
+    const claims = c.team && member ? { label: "DuckBot app (Team Cloud)", team: c.team, member } : { label: "DuckBot app (Cloud)" };
     let result: { code: string; expiresAt: number };
     try {
       result = await (c.backend ? options.managedHome ?? home : home).pair(c.origin, sealer.unseal(c.bootstrapSecret), { ...claims, ttlSeconds: 300 });
@@ -303,7 +303,7 @@ export function createCloudsService(options: CloudsServiceOptions): CloudsServic
       c.status = "stopped"; succeeded(c); return;
     }
     if (config.configured?.[c.placement] === false) {
-      c.error = "dusk cloud is not configured."; save(c); return;
+      c.error = "Duck Cloud is not configured."; save(c); return;
     }
     if (c.suspended !== null) {
       if (!c.suspensionApplied || c.serverId && (await provider.status(c.serverId)).state !== "off") {

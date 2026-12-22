@@ -31,7 +31,7 @@ export interface EnvironmentDescriptor {
     minMobile: number;
     /** Pairing and sessions are available (this build). */
     remoteSessions: true;
-    /** A person's own dusk cloud home. */
+    /** A person's own Duck Cloud home. */
     cloudHome?: true;
     /** A team's Cloud home: `label` is the team's name. */
     cloudTeam?: true;

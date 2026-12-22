@@ -1,4 +1,4 @@
-// A dusk cloud's own phone relay: the same supervisor and link agent hub a desktop runs, in the server's own process, on
+// A Duck Cloud's own phone relay: the same supervisor and link agent hub a desktop runs, in the server's own process, on
 // a tunnel made with the link grant the account service sends with each entitlement push.
 //
 // Security invariant: the tunnel token and the hub's X25519 key stay in `phone-relay.json` in the cloud's data folder,

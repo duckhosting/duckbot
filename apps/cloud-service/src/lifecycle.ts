@@ -319,7 +319,7 @@ export function createLifecycle(deps: LifecycleDeps) {
   }
   /** the provider's own pause of the workspace refuses every machine alike: one outage for the whole fleet (the operator is
    *  mailed once when it opens and once when a resume works again), however many clouds meet it */
-  const PAUSE_OUTAGE = "provider-paused", PAUSE_TITLE = "dusk cloud: the provider paused its machines";
+  const PAUSE_OUTAGE = "provider-paused", PAUSE_TITLE = "Duck Cloud: the provider paused its machines";
   let pauseOpen = false;
   function providerPaused(c: StoredCloud, error: ProviderPausedError) {
     const b = state(c);

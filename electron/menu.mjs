@@ -29,7 +29,7 @@ export function aboutPanelOptions(version) {
     applicationVersion: version,
     credits: "Your own team of AI bots, in a chat app",
     copyright: `© ${new Date().getFullYear()} DuckHost`,
-    website: "https://dusk.bot",
+    website: "https://duckhost.top",
   };
 }
 
@@ -96,7 +96,7 @@ export function buildApplicationMenu({ environments, activeId, onSwitch, onAddFr
     { role: "windowMenu" },
     { role: "help", submenu: [
       { label: "DuckBot help", click: () => void shell.openExternal("https://github.com/duckhosting/duckbot#readme") },
-      { label: "What's new", click: () => void shell.openExternal("https://dusk.bot/changelog") },
+      { label: "What's new", click: () => void shell.openExternal("https://github.com/duckhosting/duckbot/releases") },
       { type: "separator" },
       { label: "Contact support", click: () => void shell.openExternal("mailto:support@duckhost.top") },
       ...(onExportUsageLog ? [{ label: "Export usage log…", click: () => onExportUsageLog() }] : []),

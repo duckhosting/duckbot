@@ -131,7 +131,7 @@ describe("check parts", () => {
     const clean = { unfenced: false };
     expect(scriptCheckGate(turn, false, clean)).toEqual({ apply: true });
     expect(scriptCheckGate(turn, true, clean)).toEqual({ apply: true });
-    expect(scriptCheckGate(turn, true, { ...clean, unfenced: true })).toEqual({ refused: expect.stringMatching(/dusk cloud/) });
+    expect(scriptCheckGate(turn, true, { ...clean, unfenced: true })).toEqual({ refused: expect.stringMatching(/Duck Cloud/) });
     expect(scriptCheckGate({ ...turn, routineRun: true }, false, clean)).toEqual({ refused: expect.stringMatching(/Only the person/) });
     expect(scriptCheckGate({ ...turn, outsideDriven: true }, false, clean)).toEqual({ refused: expect.stringMatching(/Only the person/) });
     expect(scriptCheckGate(turn, false, { unfenced: true })).toEqual({ card: true });

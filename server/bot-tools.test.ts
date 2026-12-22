@@ -19,7 +19,7 @@ function fakeRun(systemd: boolean, failLog = false) {
   };
 }
 
-describe("the bots' tools on a natively installed dusk cloud", () => {
+describe("the bots' tools on a natively installed Duck Cloud", () => {
   it("installs under a transient systemd unit of its own, so a restart of the home never cuts dpkg off", () => {
     const { calls, run } = fakeRun(true);
     expect(startBotTools({}, run)).toContain(BOT_TOOLS_VERSION);

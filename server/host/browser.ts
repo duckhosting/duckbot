@@ -172,7 +172,7 @@ export function createBrowserHost(deps: BrowserHostDeps) {
       scratchFullLogged = full;
     },
   });
-  // A tool call that would open Reddit from dusk cloud is refused before it reaches the browser. My Chrome is the
+  // A tool call that would open Reddit from Duck Cloud is refused before it reaches the browser. My Chrome is the
   // person's own, outside the egress gate too.
   const browserRuntime = new RuntimeRouter(agentBrowserRuntime, chromeEngine, {
     refusal: (_session, spec, params) => (attachesToChrome(spec.env) ? null : browserEgress.callRefusal(params)),

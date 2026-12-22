@@ -13,7 +13,7 @@ let home: string;
 
 /** The real package path over a throwaway home, with a bot of the person's own already there. */
 async function installation() {
-  home = mkdtempSync(join(tmpdir(), "dusk-bot-move-install-"));
+  home = mkdtempSync(join(tmpdir(), "DuckBot-move-install-"));
   vi.resetModules();
   vi.stubEnv("HOME", home);
   vi.stubEnv("USERPROFILE", home);
@@ -71,7 +71,7 @@ describe("bots from other apps, through the real package path", () => {
   it("come over with their persona, memory, skills off and routines paused, beside a bot already here, once", async () => {
     const app = await installation();
     const mine = app.store.createBot({ name: "Molty", soul: "my own Molty" } as never, { seedMessages: false });
-    const source = mkdtempSync(join(tmpdir(), "dusk-bot-move-source-"));
+    const source = mkdtempSync(join(tmpdir(), "DuckBot-move-source-"));
     try {
       plantOpenClawList(source);
       plantHermes(source);

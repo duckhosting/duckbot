@@ -87,7 +87,7 @@ export function createArtifactsLink(options: {
   unseal(value: string): string;
   account(id: string): ArtifactsAccount | null;
   accountByEmail?(email: string): ArtifactsAccount | null;
-  /** sends the dusk bot sign-up invite for an artifact; delivery failures are the mailer's to log */
+  /** sends the DuckBot sign-up invite for an artifact; delivery failures are the mailer's to log */
   inviteMail?(message: ArtifactsInviteMail): void;
   /** "paid" raises the account's artifacts limits. */
   plan?(accountId: string): "paid" | "free";
@@ -208,7 +208,7 @@ export function createArtifactsLink(options: {
       const found = profile(accountId);
       return found && session && options.sessionLive && !options.sessionLive(session, accountId) ? { ...found, signedOut: true } : found;
     },
-    /** Whether an address belongs to a dusk bot account. Security: this tells who has an account, so only the internal
+    /** Whether an address belongs to a DuckBot account. Security: this tells who has an account, so only the internal
      * secret's holder may ask, and the artifacts service asks only for an artifact's owner or editors, rate-limited.
      * null when the value is not an address. */
     lookupEmail(secret: string, value: unknown): { status: "user"; account: NonNullable<ReturnType<typeof profile>> } | { status: "not_a_user" } | "forbidden" | null {
@@ -218,7 +218,7 @@ export function createArtifactsLink(options: {
       const account = byEmail(email);
       return account ? { status: "user", account } : { status: "not_a_user" };
     },
-    /** The dusk bot sign-up invite to someone without an account: "user" when the address has one by now (nothing is
+    /** The DuckBot sign-up invite to someone without an account: "user" when the address has one by now (nothing is
      * sent), "limited" once the address had its invites for the day. null when the request is not good. */
     sendInvite(secret: string, input: { email?: unknown; from?: unknown; title?: unknown; artifactId?: unknown }): { status: "sent" | "user" | "limited" } | "forbidden" | null {
       if (!sameSecret(secret, options.internalSecret)) return "forbidden";

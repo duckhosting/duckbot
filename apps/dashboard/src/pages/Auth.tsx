@@ -27,7 +27,7 @@ const REASON: Record<string, string> = {
 };
 
 const OAUTH: IdentityProvider[] = ["google", "apple"];
-const SUPPORT = "hello@dusk.bot";
+const SUPPORT = "support@duckhost.top";
 const LINK_ATTEMPT = /^[A-Za-z0-9_-]{43}$/;
 const SLOW_MS = 5000;
 const PARTY_MS = 1100;
@@ -88,7 +88,7 @@ function CodeBoxes({ input, boxes, length, value, onChange, invalid, disabled, o
 
 const CARD_ROWS: Array<[string, "blue" | "pink" | "orange", string, string]> = [
   ["kit", "blue", "see them work", "every bot, live, wherever it runs."],
-  ["hearty", "pink", "keep them on", "dusk cloud runs your routines while you sleep."],
+  ["hearty", "pink", "keep them on", "Duck Cloud runs your routines while you sleep."],
   ["boxo", "orange", "text them anywhere", "the same bots, from your phone."],
 ];
 
@@ -253,7 +253,7 @@ export function AuthScreen({ mode, note, forApp = false }: { mode: Mode; note?: 
       mood={mood}
       scene={scene}
       card={<SceneCard />}
-      aside={<a href={SITE_URL} className="text-link -me-2 inline-flex h-11 items-center gap-1.5 rounded-full px-2 text-14"><ArrowLeft size={15} strokeWidth={1.75} aria-hidden />back to {SITE_NAME === "dusk.bot" ? SITE_NAME : "the site"}</a>}
+      aside={<a href={SITE_URL} className="text-link -me-2 inline-flex h-11 items-center gap-1.5 rounded-full px-2 text-14"><ArrowLeft size={15} strokeWidth={1.75} aria-hidden />back to {SITE_NAME === "duckhost.top" ? SITE_NAME : "the site"}</a>}
       foot={<>by continuing you agree to the <a href={siteUrl("/terms")} className={LINK}>terms</a> and <a href={siteUrl("/privacy")} className={LINK}>privacy policy</a>.</>}
     >
       {step === "done" ? (
@@ -265,7 +265,7 @@ export function AuthScreen({ mode, note, forApp = false }: { mode: Mode; note?: 
         <div key="start" className="step-in">
           {intent && <p className="mb-4 flex items-center gap-2"><span className="tag !bg-lime !text-ink">{intent.plan === "starter" ? "plus" : "pro"} plan{intent.interval ? `, ${intent.interval}ly` : ""}</span><a href={siteUrl("/#pricing")} className={cx(LINK, "text-13")}>change</a></p>}
           <h1 className="t-title">{forApp ? "sign in or make your account." : signup ? "create your account." : "welcome back."}</h1>
-          <p className="mt-3 text-16 text-ink-2">{forApp ? "new or returning, the same email works. the app signs in by itself when you're done." : intent ? "an account first, then checkout. your dusk cloud is ready in about a minute." : signup ? "free on your own computer. one account for the app, your phone and dusk cloud." : "sign in to see your bots, wherever they live."}</p>
+          <p className="mt-3 text-16 text-ink-2">{forApp ? "new or returning, the same email works. the app signs in by itself when you're done." : intent ? "an account first, then checkout. your Duck Cloud is ready in about a minute." : signup ? "free on your own computer. one account for the app, your phone and Duck Cloud." : "sign in to see your bots, wherever they live."}</p>
           {note && <div className="mt-4 rounded-[16px] bg-lemon px-4 py-3 text-14 leading-[1.5] text-ink">{note}</div>}
           {pending && <div className="mt-4 rounded-[16px] bg-lemon px-4 py-3 text-14 leading-[1.5] text-ink">one more step: your provider didn't share an email, so enter the one you want to sign in with.</div>}
           <div className="mt-7 flex flex-col gap-2">

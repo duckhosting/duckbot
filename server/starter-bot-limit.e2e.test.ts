@@ -18,7 +18,7 @@ const PACKAGE = JSON.parse(readFileSync(join(SERVER_DIR, "..", "shared", "packag
 const manifest = (name: string) => ({ format: "dusk.team", version: 2, team: { name, members: [{ key: "helper", name: `${name} helper`, appearance: { color: "blue" } }] } });
 
 class Cloud {
-  home = mkdtempSync(join(tmpdir(), "dusk-bot-limit-"));
+  home = mkdtempSync(join(tmpdir(), "DuckBot-limit-"));
   dataDir = join(this.home, ".duskbot");
   gate = join(this.home, "finish");
   dump = join(this.home, "claude.json");

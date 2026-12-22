@@ -55,7 +55,7 @@ test("sent by the app, this computer ends the website's steps on the way back to
   expect(state.moved.at(-1)).toBe("/app-signed-in?set=1");
 });
 
-test("a plan picked records dusk cloud before the checkout opens, so the app can wait on the payment", async () => {
+test("a plan picked records Duck Cloud before the checkout opens, so the app can wait on the payment", async () => {
   sessionStorage.setItem("dusk.fromApp", "1");
   const host = await open();
   await act(async () => press(host, "checkout").click());

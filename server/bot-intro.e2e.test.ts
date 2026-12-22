@@ -39,7 +39,7 @@ const messages = async (threadId: string): Promise<Array<{ role: string; kind: s
   (await api("GET", `/api/threads/${threadId}/messages`)).body.messages;
 
 beforeAll(async () => {
-  home = mkdtempSync(join(tmpdir(), "dusk-bot-intro-"));
+  home = mkdtempSync(join(tmpdir(), "DuckBot-intro-"));
   const data = join(home, ".duskbot");
   const staticDir = join(home, "static");
   mkdirSync(data, { recursive: true });

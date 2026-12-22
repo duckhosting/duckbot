@@ -1,5 +1,5 @@
 // A provider CLI's own browser sign-in ends on http://localhost:<port>/<path> on the machine running the CLI. When
-// the browser is on another computer (dusk cloud, the person's server), the desktop app listens on that same port
+// the browser is on another computer (Duck Cloud, the person's server), the desktop app listens on that same port
 // there and hands the callback here over the authenticated link; this file checks it belongs to the sign-in and gives
 // it to the CLI's own listener. The CLI does its own token exchange: no token ever crosses the link, and none is logged.
 import { request } from "node:http";

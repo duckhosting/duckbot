@@ -34,7 +34,7 @@ describe("desktop link for phone visitors", () => {
     expect(answer.status).toBe(200);
     expect(await answer.json()).toEqual({ ok: true });
     expect(mailer.outbox).toHaveLength(1);
-    expect(mailer.outbox[0]).toMatchObject({ to: "sam@example.com", subject: "dusk bot for your computer" });
+    expect(mailer.outbox[0]).toMatchObject({ to: "sam@example.com", subject: "DuckBot for your computer" });
     expect(mailer.outbox[0]!.text).toContain("/download");
     expect(mailer.outbox[0]!.transactional).toBeUndefined();
   });
@@ -44,7 +44,7 @@ describe("desktop link for phone visitors", () => {
     await boot(mailer);
     expect((await ask({ email: "phone-link@qa.dusk.test" })).status).toBe(200);
     const kept = await (await fetch(`${url}/v1/ops/test-mail?to=phone-link%40qa.dusk.test`, { headers: { authorization: `Bearer ${TOKEN}` } })).json() as { subject: string; link: string };
-    expect(kept.subject).toBe("dusk bot for your computer");
+    expect(kept.subject).toBe("DuckBot for your computer");
     expect(kept.link).toMatch(/\/download$/);
     expect(mailer.outbox).toEqual([]);
   });

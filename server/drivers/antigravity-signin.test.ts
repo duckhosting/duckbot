@@ -104,7 +104,7 @@ describe("every install type keeps its sign-in in the profile it renews", () => 
   const types: Array<{ name: string; platform: NodeJS.Platform; baseEnv: NodeJS.ProcessEnv }> = [
     { name: "desktop on macOS or Linux", platform: "darwin", baseEnv: { PATH: process.env.PATH, HOME: "/Users/someone" } },
     { name: "desktop on Windows", platform: "win32", baseEnv: { PATH: process.env.PATH, USERPROFILE: "C:\\Users\\someone" } },
-    { name: "dusk cloud (HOME=/data)", platform: "linux", baseEnv: { PATH: process.env.PATH, HOME: "/data" } },
+    { name: "Duck Cloud (HOME=/data)", platform: "linux", baseEnv: { PATH: process.env.PATH, HOME: "/data" } },
     { name: "own server under a service user over ssh", platform: "linux", baseEnv: { PATH: process.env.PATH, HOME: "/home/dusk", SSH_CONNECTION: "10.0.0.2 5 10.0.0.1 22" } },
     { name: "own server under systemd with no HOME", platform: "linux", baseEnv: { PATH: process.env.PATH } },
   ];

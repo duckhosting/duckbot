@@ -208,7 +208,7 @@ describe("artifacts link: web sign-in handoff", () => {
   });
 });
 
-describe("artifacts link: sharing with dusk bot accounts", () => {
+describe("artifacts link: sharing with DuckBot accounts", () => {
   const post = (f: Awaited<ReturnType<typeof setup>>, path: string, body: unknown, auth = `Bearer ${SECRET}`) =>
     f.go(path, { method: "POST", headers: { authorization: auth, "content-type": "application/json" }, body: JSON.stringify(body) });
 
@@ -257,7 +257,7 @@ describe("artifacts link: sharing with dusk bot accounts", () => {
   it("renders the invite email with the owner's words as plain text and the sign-up link", () => {
     const email = artifactInviteEmail(emailConfig({}, { publicUrl: "https://preview.dusk.bot", pageBase: "/dashboard" }),
       { from: "Sid **<b>R</b>**", title: "Launch [plan](https://evil.test)", link: "https://preview.dusk.bot/dashboard/sign-in?next=%2Fartifacts%3Fartifact%3Dabc" });
-    expect(email.subject).toBe('Sid bR/b shared "Launch" with you on dusk bot');
+    expect(email.subject).toBe('Sid bR/b shared "Launch" with you on DuckBot');
     expect(email.html).toContain('href="https://preview.dusk.bot/dashboard/sign-in?next=%2Fartifacts%3Fartifact%3Dabc"');
     expect(email.html).not.toContain("<b>R</b>");
     expect(email.transactional).toBe(true);

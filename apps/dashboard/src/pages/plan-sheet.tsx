@@ -98,7 +98,7 @@ export const planName = (catalog: PlanCatalog, bundle: BundleId | null | undefin
 export function switchedToast(offer: ChangeOffer | null, to: string): string {
   if (offer?.timing === "scheduled") return `you switch to ${to} on ${shortDate(offer.effectiveAt)}`;
   if (offer?.timing === "undo") return "your plan stays as it is";
-  return `you are on ${to}. your dusk cloud restarts once into the new size.`;
+  return `you are on ${to}. your Duck Cloud restarts once into the new size.`;
 }
 
 /** the paid plans a sheet can sell: plus is the starter bundle */
@@ -134,7 +134,7 @@ export function PlanSheet({ start, source, work = false, onClose }: { source: Ch
   const sel = catalog ? planSelection(catalog, plan, { interval, region, work: withLicense, keep: owned }) : null;
   const { cart, error: quoteError } = useCart(sel, catalog);
   const { offer, apply } = useChangeCharge(sel);
-  if (!catalog || !sel) return <Sheet open onClose={onClose} title="get dusk cloud"><Skeleton className="mt-4 h-40" /></Sheet>;
+  if (!catalog || !sel) return <Sheet open onClose={onClose} title="get Duck Cloud"><Skeleton className="mt-4 h-40" /></Sheet>;
   const b = bundleOf(catalog, plan);
   const ownsLicense = Boolean(owned && owned.license !== "personal");
   const work1 = licenseOf(catalog, "starter");
@@ -250,7 +250,7 @@ export function TeamSheet({ onClose }: { onClose(): void }) {
         </div>
       }
     >
-      <p className="text-14 leading-[1.55] text-ink-3">your dusk cloud grows into the team size with its files and bots. it restarts once, for about a minute.</p>
+      <p className="text-14 leading-[1.55] text-ink-3">your Duck Cloud grows into the team size with its files and bots. it restarts once, for about a minute.</p>
       <ul className="mt-5 flex flex-col gap-2 text-14 text-ink-2">
         {desk && <li>{planSpecLine(desk)}, dedicated</li>}
         <li>team license, {sel.members} members</li>

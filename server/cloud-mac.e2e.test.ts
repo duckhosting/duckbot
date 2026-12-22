@@ -1,4 +1,4 @@
-// "Let my cloud bots use this Mac", two processes: a real server booted as a dusk cloud home (behind a stand-in edge's
+// "Let my cloud bots use this Mac", two processes: a real server booted as a Duck Cloud home (behind a stand-in edge's
 // headers, its link key in its data folder) and the Mac app's own core (electron/cloud-mac.mjs) signed in with the
 // Admin's pairing, as the app is. A scripted engine calls the device server's mac_ tools from a bot's turn.
 import { generateKeyPairSync, randomBytes } from "node:crypto";
@@ -89,7 +89,7 @@ afterAll(async () => {
   removeTempDir(home);
 });
 
-it("a dusk cloud's bot works on the person's Mac: ordinary work runs, a risky command waits for Allow, and off is off", async () => {
+it("a Duck Cloud's bot works on the person's Mac: ordinary work runs, a risky command waits for Allow, and off is off", async () => {
   let prefs: any = { enabled: true, mode: "auto" };
   app = createCloudMac({
     fetch: (input: string, init?: RequestInit) => fetch(input, { ...init, headers: { ...init?.headers as Record<string, string>, ...EDGE, authorization: `Bearer ${token}` } }),
@@ -158,7 +158,7 @@ it("a dusk cloud's bot works on the person's Mac: ordinary work runs, a risky co
   expect(JSON.stringify(dump.mcpConfig?.mcpServers ?? {})).not.toContain("mac_exec");
 }, 180_000);
 
-it("a dusk cloud's bot uses the person's screen through the Mac's computer control only once they allow it, and Stop stops it", async () => {
+it("a Duck Cloud's bot uses the person's screen through the Mac's computer control only once they allow it, and Stop stops it", async () => {
   // a stand-in for the Mac's cua-driver: it lists tools and records each call, and never touches the real screen
   const driverCalls = join(root, "driver-calls.jsonl");
   writeFileSync(driverCalls, "");

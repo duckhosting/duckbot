@@ -24,7 +24,7 @@ export interface LivePeer {
   name: string;
   color: string;
   avatarUrl?: string;
-  /** someone without a dusk bot account (or not signed in); the name is one they picked */
+  /** someone without a DuckBot account (or not signed in); the name is one they picked */
   guest?: true;
 }
 

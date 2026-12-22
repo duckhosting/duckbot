@@ -2,7 +2,7 @@ import { ARTIFACT_ROUTES as R, type ArtifactInviteResult, type ArtifactLookupRes
 import type { Ctx, Deps } from "../context.ts";
 import { route, send, type Route } from "../http.ts";
 
-/** Sharing and membership: the owner only, and only a person signed in on the web. Sharing reaches dusk bot accounts;
+/** Sharing and membership: the owner only, and only a person signed in on the web. Sharing reaches DuckBot accounts;
  * an address without one gets the sign-up invite, and its place is matched at sign-in. */
 export function shareRoutes(deps: Deps): Route<Ctx>[] {
   const { service } = deps;

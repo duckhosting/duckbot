@@ -78,7 +78,7 @@ export function wakeReason(request, url) {
 
 const SESSION_COOKIE = /(?:^|;\s*)(?:dusk|omb)_session[\w-]*=/;
 /** a person's app or browser looking for the home it has open, which a read alone would leave asleep: the desktop's reconnect
- *  check (dusk bot 0.2.26 to 0.2.28 send it without credentials, so it is told by its Electron agent and the path) and a
+ *  check (DuckBot 0.2.26 to 0.2.28 send it without credentials, so it is told by its Electron agent and the path) and a
  *  signed-in page load. Answered "waking" at once while the wake runs, under the account service's hourly cap. */
 export function openingWake(request, url) {
   if (request.method !== "GET" || request.headers.get("x-dusk-background") === "1" || request.headers.get("x-omb-background") === "1") return false;
@@ -106,15 +106,15 @@ async function wakeAndWait(label, reason, env, ctx, now = () => Date.now()) {
 function waking(status, { asleep = false, wakeable = true } = {}) {
   // asleep and not being woken (a read never wakes a home): say so, never "waking up", or a reader waits for a wake that
   // nobody started
-  const text = status === 429 ? "This dusk bot was woken too often this hour. Try again later."
-    : asleep ? "This dusk bot is asleep. It wakes when someone uses it." : "This dusk bot is waking up. Try again in a few seconds.";
+  const text = status === 429 ? "This DuckBot was woken too often this hour. Try again later."
+    : asleep ? "This DuckBot is asleep. It wakes when someone uses it." : "This DuckBot is waking up. Try again in a few seconds.";
   return new Response(text, { status: status === 429 ? 429 : 503, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": status === 429 ? "300" : "5", "cache-control": "no-store",
     ...(status === 429 || !wakeable ? {} : { "x-dusk-cloud-power": asleep ? "asleep" : "waking", "x-omb-cloud-power": asleep ? "asleep" : "waking" }) } });
 }
 
 /** a deleted home: final, so the app stops asking (x-dusk-cloud-power: gone, src/lib/cloud-power.ts goneAnswer) */
 function goneHome() {
-  return new Response("This dusk bot was deleted.", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store",
+  return new Response("This DuckBot was deleted.", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store",
     "x-dusk-cloud-power": "gone", "access-control-allow-origin": "*", "access-control-expose-headers": "x-dusk-cloud-power" } });
 }
 
@@ -151,7 +151,7 @@ async function queueHook(request, url, label, body, env) {
   const accepted = await queue.fetch("https://hook-queue/accept", { method: "POST", headers: { "x-hook-id": id, "x-hook-label": label, "x-hook-host": url.hostname },
     body: envelope({ method: request.method, path: url.pathname + url.search, headers: request.headers, body }) });
   await accepted.body?.cancel().catch(() => {});
-  const taken = () => new Response("Accepted. This dusk bot is waking up and gets it as soon as it answers.", { status: 202, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-dusk-delivery": id } });
+  const taken = () => new Response("Accepted. This DuckBot is waking up and gets it as soon as it answers.", { status: 202, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-dusk-delivery": id } });
   // already queued or delivered: a sender's retry, and no second wake
   if (accepted.status === 200) return taken();
   if (accepted.status !== 202) return accepted.status === 507 ? waking(503) : null;

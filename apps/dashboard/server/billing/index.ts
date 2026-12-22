@@ -62,7 +62,7 @@ export interface BillingOptions {
   /** every deletion action of a managed cloud and fleet alerts, for the record; never an email */
   alert?: (entry: { at: number; cloudId: string; action: string; actor: string; reason: string; detail?: Record<string, string | number | boolean | null> }) => void;
 }
-export const ACCOUNT_CLOSE_UNAVAILABLE = "Your plan couldn't be cancelled with the payment provider just now, so nothing was deleted and your dusk cloud is still there; try again in a few minutes.";
+export const ACCOUNT_CLOSE_UNAVAILABLE = "Your plan couldn't be cancelled with the payment provider just now, so nothing was deleted and your Duck Cloud is still there; try again in a few minutes.";
 /** the hosted app's Bearer resolver remains null until shared/account-api.ts supplies the accounts service */
 export function createBilling(options: BillingOptions) {
   const env = options.env ?? process.env, now = options.now ?? Date.now, url = new URL(options.publicUrl);

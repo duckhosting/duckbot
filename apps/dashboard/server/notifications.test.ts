@@ -103,7 +103,7 @@ describe("account emails follow the settings", () => {
     let since = f.mailer.outbox.length;
     options.cloudEvent!("ready", cloud(id));
     options.mail!(cloud(id), { subject: "back", text: "back", notice: { kind: "recovered", at: Date.now() } });
-    expect(sentTo(f, since)).toEqual(["your dusk cloud is ready", "studio is back"]);
+    expect(sentTo(f, since)).toEqual(["your Duck Cloud is ready", "studio is back"]);
     expect((await f.call("/v1/account/notifications", { method: "PUT", body: { cloudStatus: false, product: false } })).status).toBe(200);
     since = f.mailer.outbox.length;
     options.cloudEvent!("ready", cloud(id));
@@ -114,7 +114,7 @@ describe("account emails follow the settings", () => {
       periodStart: null, periodEnd: null, renews: true, first: true, cloudId: null, revived: false });
     options.notify!({ kind: "payment_failed", accountId: id, amountCents: 1200, currency: "USD", description: "plan", cloudId: null, fixBy: null, trial: false });
     const subjects = sentTo(f, since);
-    expect(subjects).not.toContain("your dusk cloud is ready");
+    expect(subjects).not.toContain("your Duck Cloud is ready");
     expect(subjects).not.toContain("studio is back");
     expect(subjects).toHaveLength(4);
     expect(subjects[0]).toBe("studio will be deleted in 7 days");

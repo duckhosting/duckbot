@@ -6,7 +6,7 @@ import { EXPRESSION_STATES, pixelReaction, pixelState, type MarkGaze, type MarkP
 import { onMascotCue } from "./mascot-events";
 import { ATTENTION } from "./mascot-attention";
 import { ClayDuck, type ClayDuckHandle, type ClayDuckMotion } from "./ClayDuck";
-import { isDuckBodyId } from "../../shared/duck-bodies";
+import { clayDuckFor } from "../../shared/duck-bodies";
 
 const useClientLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
@@ -110,7 +110,8 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
   ref,
 ) {
   const shape = duskBody(body);
-  const clay = isDuckBodyId(shape);
+  const clayShape = clayDuckFor(shape);
+  const clay = true;
   const box = fitBox(bodyFit(shape), size);
   const el = useRef<HTMLSpanElement>(null);
   const bot = useRef<PixelBot | null>(null);
@@ -181,6 +182,7 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
     <span
       data-dusk-mark=""
       data-body={shape}
+      data-clay-body={clayShape}
       data-state={state}
       data-pixel-state={shown}
       data-colour={colour}
@@ -195,7 +197,7 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
       {clay ? (
         <ClayDuck
           ref={clayRef}
-          shape={shape}
+          shape={clayShape}
           colour={colour}
           eyes={eyes}
           state={shown}
@@ -228,7 +230,7 @@ export const DuskMark = forwardRef<DuskMarkHandle, DuskMarkProps>(function DuskM
  * `corners` the ring leaves out the cells that touch the body only at a corner, so a slanted edge is one cell thick. */
 export function BodyRing({ body, size, className, corners = true }: { body: string; size: number; className?: string; corners?: boolean }) {
   const shape = duskBody(body);
-  const duck = isDuckBodyId(shape);
+  const duck = Boolean(clayDuckFor(shape));
   const d = useMemo(() => (duck ? null : ringPath(shape, size, corners)), [shape, size, corners, duck]);
   const { drawn, left, top } = fitBox(bodyFit(shape), size);
   if (duck || !d) {

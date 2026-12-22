@@ -6,7 +6,7 @@ const DOMAIN = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2
 export function siteIconUrl(domain: string | null | undefined): string | null {
   const name = String(domain ?? "").trim().toLowerCase().replace(/\.$/, "");
   // our own hosts (artifacts, the site) publish no icon a fetch could find: they show the app's own mark
-  if (name === "dusk.bot" || name.endsWith(".dusk.bot")) return DUSK_ICON;
+  if (name === "duckhost.top" || name.endsWith(".duckhost.top") || name === "dusk.bot" || name.endsWith(".dusk.bot")) return DUSK_ICON;
   return DOMAIN.test(name) ? `/api/site-icon?domain=${encodeURIComponent(name)}` : null;
 }
 

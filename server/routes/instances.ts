@@ -45,7 +45,7 @@ export interface InstanceRouteDeps {
   activeGroupTurnForBot(botId: string): { threadId: string } | null;
   /** The server's tested-AI record (server/tested-ai.ts): a check there also settles the new-bot default. */
   checkInstance?(instance: ProviderInstance): Promise<EngineCheck>;
-  /** This server is a dusk cloud: an address on the person's own computer or network is out of its reach. */
+  /** This server is a Duck Cloud: an address on the person's own computer or network is out of its reach. */
   cloudHome?: boolean;
   /** Moves every bot, backup, conversation and default off a provider being disconnected; without it one in use stays. */
   releaseProvider?(instanceId: string): Promise<void>;

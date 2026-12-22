@@ -163,7 +163,7 @@ function ImproveView({ data }: { data: ProductAnswer }) {
                 const first = Math.max(1, ...data.appFirstRun!.filter((one) => one.path === "all").map((one) => one.reached));
                 return (
                   <tr key={`${row.path}:${row.step}`} className="hover-row">
-                    <Td className="text-ink-3">{row.path === "all" ? "everyone" : row.path === "mac" ? "this computer" : "dusk cloud"}</Td>
+                    <Td className="text-ink-3">{row.path === "all" ? "everyone" : row.path === "mac" ? "this computer" : "Duck Cloud"}</Td>
                     <Td className="text-ink">{words(row.step)}</Td>
                     <Td className="text-end font-mono num">{n(row.reached)}</Td>
                     <Td className="text-end font-mono num">{Math.round((row.reached / first) * 100)}%</Td>

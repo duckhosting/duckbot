@@ -17,7 +17,7 @@ import { SignedOut } from "./routes/SignedOut";
 const AUTH_REASONS: Record<string, string> = {
   expired: "The sign-in link was used or ran out. Start again and it takes a few seconds.",
   state: "The sign-in started in another tab or browser. Start again from here.",
-  unavailable: "dusk bot couldn't finish the sign-in just now. Try again in a minute.",
+  unavailable: "DuckBot couldn't finish the sign-in just now. Try again in a minute.",
   rate_limited: "There were too many sign-in attempts from here. Wait a few minutes, then try again.",
 };
 
@@ -44,7 +44,7 @@ export function App() {
   } else if (page.name === "missing") {
     body = <Notice title="There's nothing here" body="This address doesn't lead to an artifact." action={<LeaveButton />} />;
   } else if (session.state === "failed") {
-    body = <Notice title="Artifacts didn't load" body="dusk bot couldn't reach its server. Check your connection and try again." action={<Button tone="primary" onClick={loadSession}>Try again</Button>} />;
+    body = <Notice title="Artifacts didn't load" body="DuckBot couldn't reach its server. Check your connection and try again." action={<Button tone="primary" onClick={loadSession}>Try again</Button>} />;
   } else if (session.state === "loading") {
     body = null;
   } else if (page.name === "list") {

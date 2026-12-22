@@ -75,7 +75,7 @@ test("a stranded server that won't stop leaves its port skipped", async () => {
 test("only an orphaned utility process of this same install counts as stranded", () => {
   const root = installRoot(APP, "darwin");
   assert.equal(root, "/Applications/DuckBot.app/");
-  assert.equal(installRoot("/opt/DuckBot/duskbot", "linux"), "/opt/DuckBot/");
+  assert.equal(installRoot("/opt/dusk-bot/duskbot", "linux"), "/opt/dusk-bot/");
   assert.equal(strandedServer({ command: HELPER, parentCommand: "" }, root), true, "parent gone");
   assert.equal(strandedServer({ command: HELPER, parentCommand: "/sbin/launchd" }, root), true, "adopted by launchd");
   assert.equal(strandedServer({ command: HELPER, parentCommand: APP }, root), false, "a running copy of the app keeps its server");

@@ -9,17 +9,17 @@ const dirs: string[] = [];
 afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }); });
 const tempDir = () => { const dir = mkdtempSync(join(tmpdir(), "dusk-cloud-script-")); dirs.push(dir); return dir; };
 
-describe("script checks on dusk cloud", () => {
+describe("script checks on Duck Cloud", () => {
   const turn = { owned: true, room: false, guest: false, depth: 0, handedOff: false, outsideDriven: false, routineRun: false, personStarted: true, asksFirst: false };
   const clean = { unfenced: false };
 
   it("may be set up by the owner in the box, never with full access", () => {
     expect(scriptCheckGate(turn, true, clean)).toEqual({ apply: true });
-    expect(scriptCheckGate(turn, true, { ...clean, unfenced: true })).toEqual({ refused: expect.stringMatching(/dusk cloud/) });
+    expect(scriptCheckGate(turn, true, { ...clean, unfenced: true })).toEqual({ refused: expect.stringMatching(/Duck Cloud/) });
     expect(scriptCheckGate({ ...turn, guest: true }, true, clean)).toEqual({ refused: expect.stringMatching(/Only the person/) });
     const script = { probe: { kind: "script", command: "x" } };
     expect(scriptRoutineRefusal(script, true, true)).toBeNull();
-    expect(scriptRoutineRefusal({ probe: { ...script.probe, access: "full" } }, true, true)).toMatch(/dusk cloud/);
+    expect(scriptRoutineRefusal({ probe: { ...script.probe, access: "full" } }, true, true)).toMatch(/Duck Cloud/);
     expect(scriptRoutineRefusal(script, true, false)).toMatch(/owner/);
   });
 

@@ -3,7 +3,7 @@ export const LABEL = /^d[0-9a-f]{20}$/;
 /** a home answering with one of these is not up (yet), whatever the route says */
 export const DOWN = [502, 503, 504, 521, 522, 523];
 /** The provider's own page for a machine it paused (InstaBox, seen 2026-11-27): its text names the sandbox and the provider's CLI,
- *  and nobody on a dusk cloud should read it. */
+ *  and nobody on a Duck Cloud should read it. */
 const PAUSE_PAGE = /sandbox offline|instabox resume|only a sandbox that paused itself/i;
 /** whether a home's answer is that page: the home's own answers carry x-dusk-cloud-power or are JSON or the app's pages */
 export async function providerPausePage(response) {

@@ -53,7 +53,7 @@ export interface ShareDialogProps {
   owner: { name: string; email: string; avatarUrl?: string };
   shareGate?: { until: number | null } | null;
   onShareChange: (share: ArtifactShare) => void;
-  /** Asks dusk bot to invite someone who has no dusk bot account yet, then share this with them. */
+  /** Asks DuckBot to invite someone who has no DuckBot account yet, then share this with them. */
   onInviteToDusk?: (email: string, role: MemberRole) => Promise<void> | void;
 }
 
@@ -180,7 +180,7 @@ export function ShareDialog({ open, prefetch = false, onClose, artifact, owner, 
         await onInviteToDusk(address, inviteRole);
         setOutsider(null);
         setEmail("");
-        toast(`Invited ${address} to dusk bot`);
+        toast(`Invited ${address} to DuckBot`);
       } catch {
         toast("The invite didn't go through. Try again.");
       }
@@ -194,7 +194,7 @@ export function ShareDialog({ open, prefetch = false, onClose, artifact, owner, 
       setOutsider(null);
       setEmail("");
       if (share.level === "private") onShareChange({ ...share, level: "invited" });
-      toast(r.status === "added" ? `${r.member.name ?? r.member.email} can open it now` : r.mailed ? `Invite sent to ${r.member.email}` : `${r.member.email} gets access when they join dusk bot`);
+      toast(r.status === "added" ? `${r.member.name ?? r.member.email} can open it now` : r.mailed ? `Invite sent to ${r.member.email}` : `${r.member.email} gets access when they join DuckBot`);
     } catch (err) {
       setInviteError(inviteMessage(err));
     } finally {
@@ -244,7 +244,7 @@ export function ShareDialog({ open, prefetch = false, onClose, artifact, owner, 
           {inviteError && <p id="share-email-error" role="alert" className="mt-1.5 text-[13px] text-danger">{inviteError}</p>}
           {outsider && (
             <div data-share-outsider data-share-state="not_a_user" role="status" className="mt-2 flex items-center gap-3 rounded-[12px] bg-ink/[0.04] py-1.5 pe-1.5 ps-3 animate-pop-in">
-              <p className="min-w-0 flex-1 text-[13px] leading-5 text-ink-secondary">This person isn't on dusk bot yet.</p>
+              <p className="min-w-0 flex-1 text-[13px] leading-5 text-ink-secondary">This person isn't on DuckBot yet.</p>
               <Button size="sm" tone="quiet" disabled={inviting} aria-busy={inviting} onClick={() => void inviteOutsider()}>Invite them</Button>
             </div>
           )}
@@ -270,7 +270,7 @@ export function ShareDialog({ open, prefetch = false, onClose, artifact, owner, 
                 <Avatar name={m.name ?? m.email} src={m.avatarUrl} size={28} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13.5px] leading-5">{m.name ?? m.email}</div>
-                  <div className="truncate text-[12px] leading-4 text-ink-tertiary">{m.name || m.accepted ? m.email : "Invited · gets access when they join dusk bot"}</div>
+                  <div className="truncate text-[12px] leading-4 text-ink-tertiary">{m.name || m.accepted ? m.email : "Invited · gets access when they join DuckBot"}</div>
                 </div>
                 <Select
                   label={`Access for ${m.name ?? m.email}`}

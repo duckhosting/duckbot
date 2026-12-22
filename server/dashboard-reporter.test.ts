@@ -279,7 +279,7 @@ describe("dashboard reporter and the help-improve switch", () => {
     await vi.waitFor(() => expect(reporter.status().lastReportAt).not.toBeNull());
     await vi.waitFor(() => expect(waits).toBe(1));
     expect(sw.choice().enabled).toBe(true);
-    // the person turned it off on their dusk cloud
+    // the person turned it off on their Duck Cloud
     account = true; wake!();
     await vi.waitFor(() => expect(bodies.length).toBe(2));
     await vi.waitFor(() => expect(sw.choice().enabled).toBe(false));

@@ -81,7 +81,7 @@ function loopbackTrust(input: Parameters<typeof resolveLoopbackTrust>[0]): { tru
   const raw = (input.env ?? process.env).DUSK_LOOPBACK_TRUST;
   const requested = raw?.trim().toLowerCase();
   if (input.cloudHome) {
-    return { trust: "service", reason: "dusk cloud home", ...(raw !== undefined && requested !== "service" ? { warning: "DUSK_LOOPBACK_TRUST is ignored on a dusk cloud home: a local request is always a service" } : {}) };
+    return { trust: "service", reason: "Duck Cloud home", ...(raw !== undefined && requested !== "service" ? { warning: "DUSK_LOOPBACK_TRUST is ignored on a Duck Cloud home: a local request is always a service" } : {}) };
   }
   if (input.desktopManaged) {
     return { trust: "owner", reason: "desktop app", ...(raw !== undefined ? { warning: "DUSK_LOOPBACK_TRUST is ignored in the desktop app" } : {}) };
@@ -201,7 +201,7 @@ export function requestOrigin(req: IncomingMessage): string | null {
   if (!host) return null;
   const forwarded = headerValue(req.headers["x-forwarded-proto"])?.split(",")[0]?.trim().toLowerCase();
   const proto = forwarded === "https" || forwarded === "http" ? forwarded : "http";
-  // Host wins whenever it names a real address: dusk cloud's edge sets Host to the public name while the provider's port
+  // Host wins whenever it names a real address: Duck Cloud's edge sets Host to the public name while the provider's port
   // proxy leaves its own name in X-Forwarded-Host (apps/cloud-service/deploy/Caddyfile).
   if (isLoopbackHost(host) && isProxied(req) && localPeer(req)) {
     const forwardedHost = headerValue(req.headers["x-forwarded-host"])?.split(",")[0]?.trim().toLowerCase();

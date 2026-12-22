@@ -19,7 +19,7 @@ import { PlanBilling } from "./plan-billing";
 
 const PROVIDERS: Array<{ id: IdentityProvider; label: string }> = [{ id: "google", label: "google" }, { id: "apple", label: "apple" }, { id: "email", label: "email" }];
 const NOTIFICATIONS: Array<{ id: keyof NotificationPrefs; label: string; hint: string }> = [
-  { id: "cloudStatus", label: "dusk cloud status", hint: "when it is ready, or was set up again from a backup." },
+  { id: "cloudStatus", label: "Duck Cloud status", hint: "when it is ready, or was set up again from a backup." },
   { id: "product", label: "product news", hint: "new features, a few times a year." },
 ];
 const ICON = { size: 16, strokeWidth: 1.5 } as const;
@@ -139,20 +139,20 @@ export function AccountPage() {
       <p className="text-14 text-ink-3">drive your bots from your own scripts with the bot api. <a href={API_DOCS} target="_blank" rel="noreferrer" className="text-link">read the api docs</a></p>
     </section>
     <section className="mt-10" aria-labelledby="download-title">
-      <div className="flex flex-wrap items-center justify-between gap-4 py-3"><div className="min-w-0 flex-1"><SectionTitle id="download-title">download your data</SectionTitle><p className="text-13 text-ink-3">a copy of your account, sign-ins, devices, workspaces, dusk cloud and plans as a json file.</p></div><Button onClick={() => window.location.assign("/v1/account/export")}>download</Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-4 py-3"><div className="min-w-0 flex-1"><SectionTitle id="download-title">download your data</SectionTitle><p className="text-13 text-ink-3">a copy of your account, sign-ins, devices, workspaces, Duck Cloud and plans as a json file.</p></div><Button onClick={() => window.location.assign("/v1/account/export")}>download</Button></div>
     </section>
     <section className="mt-10" aria-labelledby="delete-title">
       <div className="flex flex-wrap items-center justify-between gap-4 py-3"><div className="min-w-0 flex-1"><SectionTitle id="delete-title">delete account</SectionTitle><p className="text-13 text-ink-3">close your account, cancel any plan or trial it has and remove its workspaces from the dashboard.</p></div><Button variant="danger" disabled={busy !== null} onClick={() => { setConfirmError(null); setConfirmEmail(""); setConfirm("delete"); }}>delete account</Button></div>
     </section>
     <Modal open={confirm !== null} onClose={close} title={confirm === "delete" ? "delete your account?" : "sign out everywhere?"} footer={<><Button disabled={busy !== null} onClick={close}>cancel</Button><Button variant={confirm === "delete" ? "danger" : "primary"} disabled={busy !== null || confirm === "delete" && (confirmEmail !== profile.email || destroyDesktopsNow && !confirmDestroy)} onClick={() => void finish()}>{busy === "delete" ? "deleting" : busy === "signout" ? "signing out" : confirm === "delete" ? blockers !== null ? "cancel everything and delete" : "delete account" : "sign out everywhere"}</Button></>}>
-      {confirm === "delete" ? <><p>this permanently deletes your account, signs out every device and removes your workspaces from the dashboard. active plans and dusk cloud must be cancelled before deletion can finish.</p><div className="mt-4"><Field label="type your email to confirm" htmlFor="delete-email"><input id="delete-email" type="email" className="field" value={confirmEmail} disabled={busy !== null} autoComplete="off" onChange={(e) => setConfirmEmail(e.target.value)} /></Field></div></> : <p>every app and browser signs out, this one too.</p>}
+      {confirm === "delete" ? <><p>this permanently deletes your account, signs out every device and removes your workspaces from the dashboard. active plans and Duck Cloud must be cancelled before deletion can finish.</p><div className="mt-4"><Field label="type your email to confirm" htmlFor="delete-email"><input id="delete-email" type="email" className="field" value={confirmEmail} disabled={busy !== null} autoComplete="off" onChange={(e) => setConfirmEmail(e.target.value)} /></Field></div></> : <p>every app and browser signs out, this one too.</p>}
       {confirm === "delete" && blockers !== null && <div className="mt-4 space-y-3 text-13">
-        <p role="alert">cancel your plan and dusk cloud before deleting your account.</p>
+        <p role="alert">cancel your plan and Duck Cloud before deleting your account.</p>
         <ul className="list-disc pl-5">{blockers.map(blocker => <li key={`${blocker.kind}-${blocker.id}`}>{blocker.label} ({blocker.status.replaceAll("_", " ")})</li>)}</ul>
         <Button size="sm" disabled={busy !== null} onClick={() => { close(); navigate("/account#billing"); }}>plan &amp; billing</Button>
-        <p>cancelling turns off renewal. dusk cloud runs until the paid period ends, then its data is kept 30 days before it's deleted.</p>
-        <label className="flex items-start gap-2"><input type="checkbox" checked={destroyDesktopsNow} disabled={busy !== null} onChange={e => { setDestroyDesktopsNow(e.target.checked); setConfirmDestroy(false); }} />delete my dusk cloud now</label>
-        {destroyDesktopsNow && <label className="flex items-start gap-2 text-bad"><input type="checkbox" checked={confirmDestroy} disabled={busy !== null} onChange={e => setConfirmDestroy(e.target.checked)} />your dusk cloud stops at once. its data is kept 30 days, then deleted for good.</label>}
+        <p>cancelling turns off renewal. Duck Cloud runs until the paid period ends, then its data is kept 30 days before it's deleted.</p>
+        <label className="flex items-start gap-2"><input type="checkbox" checked={destroyDesktopsNow} disabled={busy !== null} onChange={e => { setDestroyDesktopsNow(e.target.checked); setConfirmDestroy(false); }} />delete my Duck Cloud now</label>
+        {destroyDesktopsNow && <label className="flex items-start gap-2 text-bad"><input type="checkbox" checked={confirmDestroy} disabled={busy !== null} onChange={e => setConfirmDestroy(e.target.checked)} />your Duck Cloud stops at once. its data is kept 30 days, then deleted for good.</label>}
       </div>}
       {confirmError && <p role="alert" className="mt-3 text-13 text-bad">{confirmError}</p>}
     </Modal>

@@ -18,13 +18,13 @@ export function bearerIs(ctx: Ctx, secret: string | null): boolean {
 export function adminRoutes(deps: Deps, database: () => Promise<boolean> = async () => true): Route<Ctx>[] {
   async function admin(ctx: Ctx) {
     const { signedIn } = await ctx.mutation();
-    if (!deps.config.adminEmails.includes(signedIn.account.email)) fail(403, "forbidden", "Only dusk bot admins can do that.");
+    if (!deps.config.adminEmails.includes(signedIn.account.email)) fail(403, "forbidden", "Only DuckBot admins can do that.");
     return { accountId: signedIn.account._id, email: signedIn.account.email };
   }
   async function adminRead(ctx: Ctx) {
     const signedIn = await ctx.signedIn();
     if (!signedIn) return fail(401, "sign_in_required", "Sign in to continue.");
-    if (!deps.config.adminEmails.includes(signedIn.account.email)) fail(403, "forbidden", "Only dusk bot admins can do that.");
+    if (!deps.config.adminEmails.includes(signedIn.account.email)) fail(403, "forbidden", "Only DuckBot admins can do that.");
     return { accountId: signedIn.account._id, email: signedIn.account.email };
   }
   const internal = (ctx: Ctx) => { if (!bearerIs(ctx, deps.config.internalSecret)) fail(401, "forbidden", "Not allowed."); };

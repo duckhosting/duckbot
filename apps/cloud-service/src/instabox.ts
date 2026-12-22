@@ -248,7 +248,7 @@ export function createInstaboxProvider(options: InstaboxProviderOptions): Machin
     if (known) return known;
     const listed = await call("GET", `/v1/machines/${id}/ports`);
     let found = (listed?.ports ?? []).find((p: Record<string, unknown>) => p?.port === INSTABOX_HOME_PORT && typeof p.url === "string")?.url as string | undefined;
-    if (!found) { const made = await call("POST", `/v1/machines/${id}/ports`, { body: { port: INSTABOX_HOME_PORT, name: "dusk bot" } }); found = typeof made?.url === "string" ? made.url : undefined; }
+    if (!found) { const made = await call("POST", `/v1/machines/${id}/ports`, { body: { port: INSTABOX_HOME_PORT, name: "DuckBot" } }); found = typeof made?.url === "string" ? made.url : undefined; }
     const origin = found ? new URL(found).origin : "";
     if (!origin.startsWith("https://")) throw new RetryableCloudError();
     origins.set(id, origin);
@@ -499,7 +499,7 @@ export function createInstaboxProvider(options: InstaboxProviderOptions): Machin
           await settle(serverId, x => x.state === "stopped");
         }
         let answer: Record<string, any> | null = null;
-        try { answer = await call("POST", `/v1/machines/${serverId}/snapshots`, { body: { name, description: "dusk bot: a home kept after its plan ended" }, idempotent: `dusk-snap-${name}` }); }
+        try { answer = await call("POST", `/v1/machines/${serverId}/snapshots`, { body: { name, description: "DuckBot: a home kept after its plan ended" }, idempotent: `dusk-snap-${name}` }); }
         catch (error) {
           // a lost or timed-out answer, or the name taken by the first request: the save may still be running
           if (!(error instanceof RetryableCloudError || error instanceof InstaboxError && error.status === 409)) throw error;

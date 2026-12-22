@@ -1,10 +1,10 @@
-# dusk bot account dashboard
+# DuckBot account dashboard
 
-One hosted web app for everyone's dusk bot workspaces. A person signs in with their dusk bot account and sees
+One hosted web app for everyone's DuckBot workspaces. A person signs in with their DuckBot account and sees
 each of their workspaces (their Mac, each VPS) side by side: bots, usage, the machine and its bot computers, devices.
 
 ```
- workspace (a dusk bot server)            dashboard service (apps/dashboard/server)          browser (apps/dashboard/src)
+ workspace (a DuckBot server)            dashboard service (apps/dashboard/server)          browser (apps/dashboard/src)
  ---------------------------------            ------------------------------------          -----------------------
  POST /api/dashboard/link  (app menu)  ---->  POST /v1/enroll {ed25519 public key}
    opens the claim link in the browser        <---- {workspaceId, claimUrl}
@@ -212,7 +212,7 @@ about a pixel larger, because General Sans runs small.
 
 ## Bots
 
-Bots are drawn with the dusk bot engine in `src/mascot` (a copy of the site's `mascot-src/engine`; `ui/Mascot.tsx` wraps
+Bots are drawn with the DuckBot engine in `src/mascot` (a copy of the site's `mascot-src/engine`; `ui/Mascot.tsx` wraps
 it). A bot's saved colour and body are kept as they are and mapped when drawn: `bodyOf` in `ui/Mascot.tsx` turns every
 body id a bot may have been saved with into the nearest of the ten dusk bodies, and an unset body draws as the squircle.
 

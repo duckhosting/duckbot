@@ -89,6 +89,6 @@ describe("admin and ops email triggers", () => {
   it("harness accounts never get courtesy mail, and dusk.bot's own qa addresses never leave the service", () => {
     for (const address of ["a@qa.dusk.test", "qa@dusk.bot", "qa-smoke@dusk.bot", "qa-smoke+buy-11140117@dusk.bot", "QA-JP1@dusk.bot"]) expect(isTestAddress(address), address).toBe(true);
     for (const address of ["dusk-e2e-mwcp8u9n@fldubai.com", "dusk-appconn-mwf6kpmf@fldubai.com"]) expect([isTestAddress(address), isTestAccount(address)], address).toEqual([false, true]);
-    for (const address of ["hello@dusk.bot", "quinn@dusk.bot", "someone@gmail.com", "qa@example.com"]) expect(isTestAccount(address), address).toBe(false);
+    for (const address of ["support@duckhost.top", "quinn@dusk.bot", "someone@gmail.com", "qa@example.com"]) expect(isTestAccount(address), address).toBe(false);
   });
 });

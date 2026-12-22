@@ -8512,8 +8512,8 @@ async function introApps(bot: BotRecord, instance: ProviderInstance): Promise<st
 }
 
 function introPlace(): string {
-  if (CLOUD_TEAM) return "your team's dusk cloud";
-  if (CLOUD_HOME) return "dusk cloud";
+  if (CLOUD_TEAM) return "your team's Duck Cloud";
+  if (CLOUD_HOME) return "Duck Cloud";
   if (!DESKTOP_MANAGED) return "a server";
   return process.platform === "darwin" ? "this Mac" : process.platform === "win32" ? "this Windows PC" : "this computer";
 }
@@ -10612,7 +10612,7 @@ ROUTES.unshift(createStartFreshRoutes({ dataDir: DATA_DIR, owner: (auth) => ownH
 ROUTES.push(createLimitResetRoutes({ clock: limitClock, routines: routines!, requests: routineRequests, engineName, continuing: (threadId) => void limitHold.cancel(threadId), threadEngine: (botId, threadId) => turnSelection(botId, threadId)?.instanceId,
   threadTitle: (botId, threadId) => store.bot(botId) && !store.bot(botId)!.hidden ? store.taskByThread(botId, threadId)?.title ?? null : null,
   created: (id, auth) => cloudRoutineAuthors?.wrote(id, auth.kind === "session" ? actorKey(auth) : CLOUD_NOBODY_KEY) }));
-// a dusk cloud home routes only the sites that block it through the person's connection, never all of its traffic
+// a Duck Cloud home routes only the sites that block it through the person's connection, never all of its traffic
 const computerEgress = createComputerEgress({ enabled: () => !CLOUD_HOME && cfg.vps?.routeThroughComputer !== false, blockedSitesEnabled: () => cfg.vps?.routeBlockedSites !== false, log: (line) => console.warn(line),
   docker: () => (isThisServerVps(vpsSshAlias(cfg)) ? (args, timeoutMs) => vps.defaultRunner(args, { timeoutMs }) : null) });
 ROUTES.push(createScreenTransportAgentRoutes({ stats: () => screenDirect.stats() })); ROUTES.push(createComputerEgressRoutes({ egress: computerEgress, setEnabled: (enabled) => { saveConfig({ vps: { routeThroughComputer: enabled } }); Object.assign(cfg, loadConfig()); },
@@ -10623,7 +10623,7 @@ if (homeEgressLink) {
   runHomeEgress({ link: homeEgressLink, report: (value) => computerEgress.report(value), log: (line) => console.warn(line) });
   browserEgress.routeThrough((target) => (homeEgressLink.online() && computerEgress.routesHome(target.host) ? homeEgressLink.open(target.host, target.port) : null));
 }
-ROUTES.push(createHomeEgressLinkRoutes({ link: homeEgressLink, upgrades })); const mobileLink = createMobileLink({ dataDir: DATA_DIR, sessions, workspace: () => ({ name: cfg.computerName || environmentDescriptor({ environmentId: ENVIRONMENT_ID, ...TEAM_LABEL, desktopManaged: DESKTOP_MANAGED }).label, environmentId: ENVIRONMENT_ID, kind: DESKTOP_MANAGED ? "mac" : "server" }), publicOrigin: () => (publicUrl()?.startsWith("https://") ? publicUrl() : null), refusal: () => (CLOUD_HOME ? "Phones sign in to this workspace through its own sign-in." : null), lookupRelay: mobileLookupRelay(process.env, DESKTOP_MANAGED), companion: utilityParentPort && DESKTOP_MANAGED ? () => companionEndpoints.request() : undefined, isRead: (id) => recentNotificationLog(200).some((entry) => entry.id === id && entry.read), unreadCount: () => recentNotificationLog(200).filter((entry) => !entry.read && !entry.forPerson).length, pushLog: phonePushLog, adoptSessions: Boolean(CLOUD_HOME) }); ROUTES.push(async (ctx) => ((await mobileLink.route(ctx)) ? undefined : PASS)); const cloudPhoneRelay = CLOUD_HOME ? startCloudPhoneRelay({ dataDir: DATA_DIR, machineId: CLOUD_HOME.machineId, port: () => PORT, label: () => `${(cfg.computerName || "dusk cloud").slice(0, 50)} phones`, sync: (input) => mobileLink.relaySync(input), log: (line) => console.warn(`cloud phone relay: ${line}`) }) : null;
+ROUTES.push(createHomeEgressLinkRoutes({ link: homeEgressLink, upgrades })); const mobileLink = createMobileLink({ dataDir: DATA_DIR, sessions, workspace: () => ({ name: cfg.computerName || environmentDescriptor({ environmentId: ENVIRONMENT_ID, ...TEAM_LABEL, desktopManaged: DESKTOP_MANAGED }).label, environmentId: ENVIRONMENT_ID, kind: DESKTOP_MANAGED ? "mac" : "server" }), publicOrigin: () => (publicUrl()?.startsWith("https://") ? publicUrl() : null), refusal: () => (CLOUD_HOME ? "Phones sign in to this workspace through its own sign-in." : null), lookupRelay: mobileLookupRelay(process.env, DESKTOP_MANAGED), companion: utilityParentPort && DESKTOP_MANAGED ? () => companionEndpoints.request() : undefined, isRead: (id) => recentNotificationLog(200).some((entry) => entry.id === id && entry.read), unreadCount: () => recentNotificationLog(200).filter((entry) => !entry.read && !entry.forPerson).length, pushLog: phonePushLog, adoptSessions: Boolean(CLOUD_HOME) }); ROUTES.push(async (ctx) => ((await mobileLink.route(ctx)) ? undefined : PASS)); const cloudPhoneRelay = CLOUD_HOME ? startCloudPhoneRelay({ dataDir: DATA_DIR, machineId: CLOUD_HOME.machineId, port: () => PORT, label: () => `${(cfg.computerName || "Duck Cloud").slice(0, 50)} phones`, sync: (input) => mobileLink.relaySync(input), log: (line) => console.warn(`cloud phone relay: ${line}`) }) : null;
 
 let webhookIngress: WebhookIngress | null = null;
 let webhookIngressError: string | null = null;
@@ -12756,7 +12756,7 @@ const { requestSignIn } = createSignInRequests({ store, connectorThread, signInP
       read: () => readHumanCheckPage(at, checkPageDeps),
       reload: () => reloadHumanCheckPage(at, checkPageDeps),
       // a cloud computer's browser through its PAC (computer-egress.ts); the built-in browser through its gate, where the
-      // app's own link reaches this server (a dusk cloud home)
+      // app's own link reaches this server (a Duck Cloud home)
       ...(ref.place === "cloud" ? { homeRoute: () => computerEgress.routeSite(ref.site) } : {}),
       ...(ref.place === "browser" && homeEgressLink ? { homeRoute: async () => {
         if (!homeEgressLink.online() || !computerEgress.markBlocked(ref.site)) return false;
@@ -13595,7 +13595,7 @@ const modelProviderRoutes = createModelProviderRoutes({
   catalog: modelCatalog, place: placeFromEnv(process.env), describeInstances, instances: () => persistableInstanceConfigs(cfg),
   persistProviderInstance, busy: { get: () => providerConfigBusy, set: (busy) => { providerConfigBusy = busy; } }, sealer,
 }); ROUTES.push(modelProviderRoutes);
-// a dusk cloud with no Composio key connects apps through the person's own Composio, signed in from their browser
+// a Duck Cloud with no Composio key connects apps through the person's own Composio, signed in from their browser
 const cloudComposio = createCloudComposioConnect({ dataDir: DATA_DIR, servers: () => cfg.mcpServers,
   add: (name, url) => { const parsed = parseMcpServerMutation(name, { type: "http", url, enabled: true }); if (parsed.ok) mcpConfig.add(name, parsed.server); },
   enable: (name) => { mcpConfig.setEnabled(name, true); },

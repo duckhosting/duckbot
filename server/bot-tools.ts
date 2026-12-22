@@ -1,5 +1,5 @@
 // The tools a bot's boxed shell needs for everyday work (documents, data, charts, images, media), which it cannot
-// install itself: the box mounts /usr read-only. The cloud-home Docker image bakes them in; a dusk cloud installed
+// install itself: the box mounts /usr read-only. The cloud-home Docker image bakes them in; a Duck Cloud installed
 // natively on its machine gets them from the root supervisor, once per version of these lists, in the background
 // after the home is already serving.
 import { createHash } from "node:crypto";

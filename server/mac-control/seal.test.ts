@@ -13,7 +13,7 @@ const link = generateKeyPairSync("ed25519");
 const linkPublic = link.publicKey.export({ type: "spki", format: "der" }).toString("base64");
 const job = (over: Record<string, unknown> = {}) => ({ id: randomUUID(), tool: "mac_exec", arguments: { command: "git status" }, bot: { id: "nova", name: "Nova" }, expiresAt: Date.now() + 60_000, ...over });
 
-describe("sealed jobs between a dusk cloud and the Mac", () => {
+describe("sealed jobs between a Duck Cloud and the Mac", () => {
   it("the Mac and the cloud agree on the signed and authenticated bytes", () => {
     const parts = { mac: "a", eph: "b", iv: "c", data: "d" };
     expect(cloudMacSignedBytes(parts)).toBe(shared.cloudMacSignedBytes(parts));

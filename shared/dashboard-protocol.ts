@@ -9,7 +9,7 @@ import { parsePulse, type PulseSample } from "./machine-pulse.ts";
 export const DASHBOARD_PROTOCOL = 1;
 
 // the default hosted instance, overridable by workspace configuration.
-export const DEFAULT_DASHBOARD_URL = "https://dusk.bot";
+export const DEFAULT_DASHBOARD_URL = "https://bot.duckhost.top";
 
 /** where a relay or a dashboard service says which dashboard it belongs to: `{ v: 1, url }` */
 export const DASHBOARD_DISCOVERY_PATH = "/.well-known/duskbot/dashboard";

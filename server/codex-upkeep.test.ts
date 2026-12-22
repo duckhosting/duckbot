@@ -171,7 +171,7 @@ describe("codex upkeep: when to switch", () => {
     upkeep.stop();
   });
 
-  it("keeps only the build in use on a dusk cloud", async () => {
+  it("keeps only the build in use on a Duck Cloud", async () => {
     const d = fake({ keepPrevious: false });
     d.saved = { ...d.saved, current: "0.177.0" };
     await codexUpkeepOnce(d);

@@ -2,7 +2,7 @@ import { canReach, reachRefusal, resolveTeammate, type RosterMember } from "./pe
 
 // Reading another bot's chats and rooms, read-only, for context: on unless the person turned "Can read other bots' chats"
 // off, only on the person's own message in their one-on-one chat with it. Security: never on a Team Cloud, where other people's chats
-// share a bot, and on a dusk cloud never a chat a guest drove. The reader never posts there: it gets the words, labelled
+// share a bot, and on a Duck Cloud never a chat a guest drove. The reader never posts there: it gets the words, labelled
 // as another bot's.
 
 export interface CrossReadTurn {
@@ -51,7 +51,7 @@ export function roomSharedWith<T extends RosterMember>(from: T, room: { memberId
 /** The bot a session_search `bot` names, with the chats this turn may read of it; null when it names none. */
 export function crossReadTarget<T extends RosterMember & { readsOtherChats?: boolean }>(raw: string | null, from: T, deps: {
   bots: readonly T[]; bot(id: string): T | undefined; team: boolean; turn: CrossReadTurn;
-  /** A chat this reader may see: on a dusk cloud, not one a guest drove. */
+  /** A chat this reader may see: on a Duck Cloud, not one a guest drove. */
   readable?(threadId: string): boolean;
   threads(bot: T): { ownThreads: string[]; roomByThread: ReadonlyMap<string, { memberIds: readonly string[] }> };
 }): { bot: T; threads: string[] } | { status: number; error: string } | null {

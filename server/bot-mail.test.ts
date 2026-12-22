@@ -19,7 +19,7 @@ function mime(from: string, to: string, subject: string, body: string, extra = "
 }
 
 async function harness(base = "https://home.example") {
-  const dir = mkdtempSync(join(tmpdir(), "dusk-bot-mail-"));
+  const dir = mkdtempSync(join(tmpdir(), "DuckBot-mail-"));
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   const delivered: Array<{ botId: string; targetId: string; event: MailEvent }> = [];
   const registered: Array<{ handle: string; url: string; secret: string; key: string }> = [];

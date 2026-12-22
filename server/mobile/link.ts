@@ -118,7 +118,7 @@ export interface MobileLinkDeps {
   unreadCount?: () => number;
   /** what phones were shown and what waits on a desktop, kept across restarts */
   pushLog?: PhonePushLog;
-  /** A dusk cloud: its phones sign in with the account instead of pairing, so a phone's own bearer session may ask for a
+  /** A Duck Cloud: its phones sign in with the account instead of pairing, so a phone's own bearer session may ask for a
    * relay channel, and is listed as a phone once it does. */
   adoptSessions?: boolean;
   fetch?: typeof fetch;
@@ -653,7 +653,7 @@ export function createMobileLink(deps: MobileLinkDeps) {
     return { status: 200, body: { rev, channels: channels() } };
   }
 
-  /** A session signed in with a link (the old `duskbot pair` invite, a dusk cloud's sign-in) is not a phone yet, so it
+  /** A session signed in with a link (the old `duskbot pair` invite, a Duck Cloud's sign-in) is not a phone yet, so it
    * could never get a push. It may make itself one: only its own native bearer session, never a browser's cookie, a
    * person's email sign-in, a team member's or a move-in's, whose notifications are not the workspace's to fan out. */
   function adoptSelf(auth: RequestAuth, body: Record<string, unknown>): { status: number; body: unknown } {
@@ -790,7 +790,7 @@ export function createMobileLink(deps: MobileLinkDeps) {
   restore();
 
   return {
-    /** the channel sync of a phone hub running in this process (a dusk cloud's), as POST /api/mobile/relay/sync answers it */
+    /** the channel sync of a phone hub running in this process (a Duck Cloud's), as POST /api/mobile/relay/sync answers it */
     async relaySync(input: Record<string, unknown>): Promise<unknown> {
       const closed = new AbortController();
       if (input.signal instanceof AbortSignal) input.signal.addEventListener("abort", () => closed.abort(), { once: true });

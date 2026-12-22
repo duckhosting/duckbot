@@ -48,7 +48,7 @@ export interface CodexUpkeepDeps {
   onBattery(): boolean;
   /** Runs one check while no other server sharing this data folder runs one; null when another does. */
   exclusive<T>(work: () => Promise<T>): Promise<T | null>;
-  /** On a dusk cloud the data disk is the person's quota: only the build in use is kept. */
+  /** On a Duck Cloud the data disk is the person's quota: only the build in use is kept. */
   keepPrevious: boolean;
   freeBytes(): number | null;
   state(): CodexVersionsState;

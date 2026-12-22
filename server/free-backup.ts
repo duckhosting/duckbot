@@ -6,7 +6,7 @@ import { findCliCandidates } from "./env-path.ts";
 import { trail, trailError } from "./trail.ts";
 
 /** Set by whatever starts the server where OpenCode's free backup should be ready before the first message: the desktop
- * app and a dusk cloud home. */
+ * app and a Duck Cloud home. */
 export const PREINSTALL_FREE_BACKUP_ENV = "DUSK_PREINSTALL_FREE_BACKUP";
 
 export interface FreeBackupPreinstall {

@@ -19,7 +19,7 @@ describe("OpenCode Go session header", () => {
     expect(opencodeSessionHeaders("not a url")).toEqual({});
     expect(opencodeSessionHeaders(GO, "ses_a")["x-opencode-session"]).toBe("ses_a");
     expect(opencodeSessionHeaders("https://opencode.ai/zen/v1")["x-opencode-session"]).toMatch(/^ses_[0-9a-f]{26}$/);
-    expect(opencodeSessionHeaders(GO)["user-agent"]).toMatch(/^dusk-bot\//);
+    expect(opencodeSessionHeaders(GO)["user-agent"]).toMatch(/^DuckBot\//);
     expect(conversationSession("thread-1")).toBe(conversationSession("thread-1"));
     expect(conversationSession("thread-1")).not.toBe(conversationSession("thread-2"));
     expect(conversationSession("thread-1")).not.toContain("thread");

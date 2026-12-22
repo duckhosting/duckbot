@@ -17,7 +17,7 @@ export function SignedOut() {
       <p className="mt-2 max-w-[380px] text-center text-[14.5px] leading-[22px] text-ink-secondary">
         The docs, pages and small apps your bots make, in one place to edit, keep every version of and share with a link.
       </p>
-      <a href={signInUrl("/")} className={buttonClass("primary", "md", "mt-6")}>Sign in with dusk bot</a>
+      <a href={signInUrl("/")} className={buttonClass("primary", "md", "mt-6")}>Sign in with DuckBot</a>
     </main>
   );
 }

@@ -162,7 +162,7 @@ export function ConnectorsPage() {
 
   const here = useMemo(() => (workspace ? connections?.[workspace.id] ?? [] : []), [connections, workspace]);
   const byId = useMemo(() => new Map((workspaces ?? []).map((w) => [w.id, w])), [workspaces]);
-  // a dusk cloud we put to sleep takes the action and wakes first; only one its owner stopped, or a quiet mac, says why not
+  // a Duck Cloud we put to sleep takes the action and wakes first; only one its owner stopped, or a quiet mac, says why not
   const reach = (ws: WorkspaceSummary) => {
     const cloud = cloudForWorkspace(clouds, ws.id), state = reachOf(ws.freshness, cloud);
     return { away: state === "away" ? awayLine(ws, cloud) : null, wake: state === "wake" && cloud ? cloud : undefined };
@@ -170,7 +170,7 @@ export function ConnectorsPage() {
   const inApp = (ws: WorkspaceSummary, app: { id: string }, slug: string | null) => connectedInAppOn(appsInApp, ws.id, [app.id, slug]);
   const start = (ws: WorkspaceSummary | null | undefined, app: { id: string; label: string }, slug: string | null) => {
     if (!ws || !slug || inApp(ws, app, slug)) return openConnect(app, ws);
-    // a computer with no Composio of its own connects apps in its own app; a dusk cloud signs in to Composio from here
+    // a computer with no Composio of its own connects apps in its own app; a Duck Cloud signs in to Composio from here
     if (!cloudForWorkspace(clouds, ws.id) && appsAvailable[ws.id] === false) return openConnect(app, ws);
     const { away, wake } = reach(ws);
     if (away) return toast(away, "bad");

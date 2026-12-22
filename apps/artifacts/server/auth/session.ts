@@ -68,7 +68,7 @@ export function createSessions(options: { repo: ArtifactsRepo; secret: string; s
       options.log?.(`session: account re-check failed (${(error as Error).message}); trusting sessions for ${RECHECK_HOLD_MS / 1000}s`);
       return "unconfirmed";
     }
-    // security: signing out of dusk bot ends the artifacts session made from that sign-in, by this re-check
+    // security: signing out of DuckBot ends the artifacts session made from that sign-in, by this re-check
     if (fresh.signedOut) { await repo.deleteSession(session._id); return "ended"; }
     await remember(fresh);
     await repo.touchSession(session._id, new Date(now()));

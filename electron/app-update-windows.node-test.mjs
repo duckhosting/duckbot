@@ -142,7 +142,7 @@ test("a version whose installer ran but did not install is offered by hand, unti
 });
 
 test("only an NSIS install it can write updates itself; the portable zip is pointed at the installer", async () => {
-  const exe = join("C:", "Users", "a", "AppData", "Local", "Programs", "dusk-bot", "DuckBot.exe");
+  const exe = join("C:", "Users", "a", "AppData", "Local", "Programs", "DuckBot", "DuckBot.exe");
   assert.equal(windowsPlace(exe, { list: () => ["DuckBot.exe", "Uninstall DuckBot.exe"], writable: () => true }), null);
   assert.equal(windowsPlace(exe, { list: () => ["DuckBot.exe", "Uninstall DuckBot.exe"], writable: () => false }), "readonly");
   assert.equal(windowsPlace(exe, { list: () => ["DuckBot.exe", "resources"], writable: () => true }), "portable");

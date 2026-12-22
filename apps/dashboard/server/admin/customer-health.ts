@@ -69,7 +69,7 @@ const NOT_A_RUN_FAILURE: ReadonlySet<string> = new Set(["held", "bot_failed", "u
 const REASON_LABELS: Partial<Record<UsageReason, string>> = {
   rate_limit: "rate limit on their AI account", quota: "out of credit on their AI account", auth: "AI signed out or its key refused", timeout: "timeouts",
   crashed: "engine crash", cli_exit_early: "engine crash", cli_missing: "engine missing", no_reply: "no reply from the AI", missed: "cloud asleep",
-  not_ready: "cloud asleep", restarted: "dusk bot restarting", network: "network trouble", provider_down: "AI provider down", tool: "tool errors",
+  not_ready: "cloud asleep", restarted: "DuckBot restarting", network: "network trouble", provider_down: "AI provider down", tool: "tool errors",
   context: "chat too long", model_not_found: "model not found", bad_request: "bad requests", refused: "refused by the AI's policy", script: "routine scripts failing",
 };
 const reasonLabel = (reason: string) => REASON_LABELS[reason as UsageReason] ?? reason.replace(/_/g, " ");

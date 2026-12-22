@@ -344,7 +344,7 @@ export function ranOf(report: UsageReport, from?: { kind?: string; version?: str
 
 export function createUsage(options: {
   store: UsageStore; now?: () => number;
-  /** the account turned "help improve dusk bot" off */
+  /** the account turned "help improve DuckBot" off */
   optedOut(accountId: string): boolean;
   /** the account's session notes are on; without it notes are kept whenever usage is */
   notesOn?(accountId: string): boolean;
@@ -438,6 +438,6 @@ export const REASON_WORDS: Record<(typeof USAGE_REASONS)[number], string> = {
   context: "the chat got too long", refused: "the ai refused", crashed: "the engine crashed", tool: "a tool broke", model_not_found: "the model was not found",
   bad_request: "the provider refused the request", provider_down: "the provider had an outage", cli_missing: "the engine is not installed",
   cli_exit_early: "the engine quit before replying", no_reply: "the ai sent no reply", missed: "the computer was off or asleep", held: "held by a limit or cap",
-  not_ready: "the ai could not start", script: "its script failed", restarted: "dusk bot restarted mid-run", unanswered: "nobody answered its question",
+  not_ready: "the ai could not start", script: "its script failed", restarted: "DuckBot restarted mid-run", unanswered: "nobody answered its question",
   bot_failed: "the bot ended it as failed: the job could not be done", unknown: "no clear reason",
 };

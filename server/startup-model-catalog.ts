@@ -166,7 +166,7 @@ export function openStartupModelCatalog(input: {
 }
 
 /** Reads again, one engine at a time, each list last read over its `maxAge` ago (null: not now): a server that runs for
- * days (dusk cloud) otherwise keeps the list it started with. */
+ * days (Duck Cloud) otherwise keeps the list it started with. */
 export async function refreshStaleModelLists<T extends Pick<ProviderInstance, "instanceId" | "refreshModels">>(
   instances: ReadonlyArray<T>,
   now = Date.now(),

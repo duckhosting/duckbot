@@ -48,7 +48,7 @@ describe("the automatic check", () => {
     expect((await f.repo.getArtifact(id))!.state).toBe("under_review");
     expect(f.closed).toContain(id);
     expect((await client(f).call("GET", `/v1/artifacts/${id}`)).body.error).toBe("under_review");
-    expect(f.mail.filter(item => item.to === "owner@qa.dusk.test").map(item => item.subject)).toEqual(["Your dusk bot artifact is hidden while it is reviewed"]);
+    expect(f.mail.filter(item => item.to === "owner@qa.dusk.test").map(item => item.subject)).toEqual(["Your DuckBot artifact is hidden while it is reviewed"]);
     const audit = (f.repo as unknown as { audit: Array<{ action: string; detail?: Record<string, unknown> }> }).audit;
     expect(audit.find(row => row.action === "mod_flag")?.detail).toMatchObject({ severity: "high", action: "hold" });
     expect(audit.some(row => row.action === "mod_hold")).toBe(true);

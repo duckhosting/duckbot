@@ -16,7 +16,7 @@ export interface LiveData {
   identities?(): Promise<Array<Pick<Identity, "accountId" | "provider" | "label" | "email" | "addedAt">>>;
   /** that service's billing records, for its payments; records without a mode stamp were made in live mode */
   money?(): Promise<Money>;
-  /** that service's dusk cloud usage days and its ops daily counters ("mail"), for the ops page's top accounts */
+  /** that service's Duck Cloud usage days and its ops daily counters ("mail"), for the ops page's top accounts */
   infra(fromDay: string, toDay: string): Promise<InfraDay[]>;
   daily(source: string, fromDay: string, toDay: string): Promise<OpsDaily[]>;
   /** one ops_latest entry's data, null when there is none */

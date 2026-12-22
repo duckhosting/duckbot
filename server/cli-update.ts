@@ -18,8 +18,8 @@ import { LAUNCHD_LABEL, SYSTEMD_UNIT_NAME } from "./service-unit.ts";
 import { DESKTOP_RELEASE_KEYS, installKind, LINKED_MARKER, newerVersion, OFFICIAL_SERVER_IMAGE, tracksOfficialLatest, verifiedDesktopRelease } from "./update-check.ts";
 
 export const RELEASE_FEED = "https://dusk.bot/releases";
-export const CHANGELOG_PAGE = "https://dusk.bot/changelog";
-export const SERVER_DOCS = "https://dusk.bot/docs/your-own-server";
+export const CHANGELOG_PAGE = "https://duckhost.top/changelog";
+export const SERVER_DOCS = "https://duckhost.top/docs/your-own-server";
 const ISSUES = "https://github.com/duckhosting/duckbot";
 /** exit code of `update --check` (and of an `update` that did not install) when a newer release is out */
 export const EXIT_UPDATE_AVAILABLE = 10;
@@ -228,9 +228,9 @@ export interface UpdateReport {
 function actionFor(install: UpdateInstall, latest: string, probes: UpdateProbes): UpdateReport["action"] {
   switch (install) {
     case "desktop":
-      return { kind: "app", message: "The DuckBot app runs this server and updates it. Update the app, or get it from https://dusk.bot/download" };
+      return { kind: "app", message: "The DuckBot app runs this server and updates it. Update the app, or get it from https://duckhost.top/download" };
     case "managed":
-      return { kind: "managed", message: "dusk cloud keeps this server up to date for you. Nothing to do." };
+      return { kind: "managed", message: "Duck Cloud keeps this server up to date for you. Nothing to do." };
     case "docker":
     case "podman": {
       const tool = install === "podman" ? "podman compose" : "docker compose";
@@ -321,12 +321,12 @@ export interface SignedRelease { feed: ReturnType<typeof feedOf>; manifest: unkn
 
 export async function fetchSignedRelease(probes: UpdateProbes): Promise<SignedRelease> {
   const feed = feedOf(probes.env);
-  const manifestText = await getText(probes, `${feed.base}/latest.json`, "dusk.bot");
-  if (manifestText.status === 404) throw new UpdateError("dusk.bot has no release to compare with right now. Try again later.");
+  const manifestText = await getText(probes, `${feed.base}/latest.json`, "duckhost.top");
+  if (manifestText.status === 404) throw new UpdateError("duckhost.top has no release to compare with right now. Try again later.");
   let manifest: unknown;
-  try { manifest = JSON.parse(manifestText.text); } catch (error) { throw new UpdateError("The release information from dusk.bot couldn't be read. Try again later.", error); }
+  try { manifest = JSON.parse(manifestText.text); } catch (error) { throw new UpdateError("The release information from duckhost.top couldn't be read. Try again later.", error); }
   const signed = verifiedDesktopRelease(manifest, feed.keys);
-  if (!signed) throw new UpdateError("The release information from dusk.bot didn't pass its signature check, so nothing was changed.");
+  if (!signed) throw new UpdateError("The release information from duckhost.top didn't pass its signature check, so nothing was changed.");
   return { feed, manifest, latest: signed.version, sumsSha: signed.sha256 };
 }
 
@@ -364,7 +364,7 @@ export async function stageNpm(probes: UpdateProbes, release: SignedRelease, say
     throw new UpdateError(`Installing into ${where.prefix} needs more rights than this account has. Run it again as the account that installed duskbot, or with sudo: sudo "$(command -v duskbot)" update --yes`);
   }
   // the hashes of every file in the release, as signed
-  const sums = await getText(probes, `${feed.base}/${latest}/SHA256SUMS`, "dusk.bot");
+  const sums = await getText(probes, `${feed.base}/${latest}/SHA256SUMS`, "duckhost.top");
   if (sums.status === 404) throw new UpdateError(`The checksums for ${latest} aren't published yet, so nothing was installed. Try again later.`);
   if (createHash("sha256").update(sums.bytes).digest("hex") !== sumsSha) {
     throw new UpdateError("The release checksums don't match the signed release, so nothing was installed.");
@@ -528,7 +528,7 @@ export async function runUpdate(args: UpdateArgs, probes: UpdateProbes): Promise
     const feed = feedOf(probes.env);
     const [release, changelogText] = await Promise.all([
       fetchSignedRelease(probes),
-      getText(probes, `${feed.base}/changelog.json`, "dusk.bot").catch(() => null),
+      getText(probes, `${feed.base}/changelog.json`, "duckhost.top").catch(() => null),
     ]);
     const latest = release.latest;
     report.latest = latest;

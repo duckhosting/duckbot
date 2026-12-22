@@ -27,7 +27,7 @@ function cloud(answers: Record<string, AppConnection> = {}, removes = true) {
   return { connect: createCloudComposioConnect(deps), state, servers };
 }
 
-describe("connecting an app on a dusk cloud with no Composio key", () => {
+describe("connecting an app on a Duck Cloud with no Composio key", () => {
   it("first time: Composio's own sign-in, and its callback sends the same tab on to the app's page", async () => {
     const c = cloud({ "add:gmail": { status: "started", url: "https://connect.composio.dev/link/lk_1" } });
     expect(await c.connect.connect("gmail")).toEqual({ url: "https://connect.composio.dev/oauth/authorize?client_id=c&state=st1" });

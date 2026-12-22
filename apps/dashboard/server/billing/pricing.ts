@@ -61,7 +61,7 @@ export function quote(cart: Cart, config: BillingConfig = BILLING_CONFIG): Quote
   if (cart.desktop.kind !== "none") {
     const desktop = config.desktops[cart.desktop.kind];
     machine = { ...(cart.desktop.spec ?? desktop.machine) }; botComputers = desktop.botComputers;
-    lines.push({ kind: "desktop", label: cart.desktop.kind === "dedicated" ? `dusk cloud dedicated, ${machine.vcpu} vCPU, ${machine.ramGb} GB, ${machine.diskGb} GB` : `dusk cloud ${desktop.label.toLowerCase()}`,
+    lines.push({ kind: "desktop", label: cart.desktop.kind === "dedicated" ? `Duck Cloud dedicated, ${machine.vcpu} vCPU, ${machine.ramGb} GB, ${machine.diskGb} GB` : `Duck Cloud ${desktop.label.toLowerCase()}`,
       amountCents: (cart.desktop.kind === "dedicated" ? dedicatedMonthlyCents(machine, config) : desktop.monthlyCents!) * multiplier });
   }
   const sum = lines.reduce((sum, line) => sum + line.amountCents, 0);
