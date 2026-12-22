@@ -75,7 +75,7 @@ it("opens Android's link page with the APK download beside the same qr", async (
   expect(apk.getAttribute("href")).toBe("https://github.com/duckhosting/duckbot");
   expect(apk.textContent).toBe("Download");
   expect(apk.getAttribute("aria-label")).toBe("Download DuckBot for Android");
-  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
 });
 
 it("always opens on the phone picker, then shows the iPhone's two numbered steps beside one qr", async () => {
@@ -89,7 +89,7 @@ it("always opens on the phone picker, then shows the iPhone's two numbered steps
   expect(host.textContent).toContain("Link your iPhone");
   expect(minted).toBe(1);
   expect(qrs()).toBe(1);
-  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
   const steps = host.querySelector("[data-phone-steps=ios]")!;
   expect(steps.querySelectorAll(":scope > li")).toHaveLength(2);
   expect(steps.textContent).toContain("Get the DuckBot app");
@@ -164,7 +164,7 @@ it("on a Duck Cloud shows one qr that opens the app's log in with the account's 
   expect(host.querySelector("[data-phone-camera-hint]")?.textContent).toBe("Or scan this with your iPhone's camera app");
   expect(host.querySelector("[data-phone-cloud-sign-in]")?.textContent).toContain("Log in with");
   expect(host.querySelector("[data-phone-cloud-sign-in]")?.textContent).toContain("owner@example.test");
-  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/signin#email=owner%40example.test");
+  expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/signin#email=owner%40example.test");
   expect(host.querySelector("[data-phone-code]")).toBeNull();
   expect(minted).toBe(0);
   expect(qrs()).toBe(1);
@@ -260,7 +260,7 @@ describe("a Duck Cloud in the desktop app", () => {
     expect(signIns, "made once, as a fresh code").toEqual([false]);
     expect(minted, "never a workspace pairing code").toBe(0);
     expect(qrs()).toBe(1);
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/signin#c=ABCDEFGH&email=owner%40example.test");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/signin#c=ABCDEFGH&email=owner%40example.test");
     expect(host.querySelector("[data-phone-code]")?.textContent).toBe("ABCD EFGH");
     expect(host.querySelector("[data-phone-steps=ios]")?.textContent).toContain("Open it and scan the QR code");
     expect(host.querySelector("[data-phone-cloud-as]")?.textContent).toBe("Logs in as owner@example.test");
@@ -316,7 +316,7 @@ describe("a Duck Cloud in the desktop app", () => {
     await retries();
     expect(signIns).toEqual([false, true, true]);
     expect(host.querySelector("[data-pairing-failed]")).toBeNull();
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/signin#email=owner%40example.test");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/signin#email=owner%40example.test");
     expect(host.querySelector("[data-phone-cloud-sign-in]")?.textContent).toContain("owner@example.test");
   });
 
@@ -339,7 +339,7 @@ describe("a Duck Cloud in the desktop app", () => {
     await flush();
     expect(signIns).toEqual([false]);
     expect(host.querySelector("[data-pairing-failed]")).toBeNull();
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/signin#email=owner%40example.test");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/signin#email=owner%40example.test");
   });
 
   it("a signed-out desktop offers Sign in, not Try again", async () => {
@@ -360,7 +360,7 @@ describe("a Duck Cloud in the desktop app", () => {
     await flush();
     expect(signIns).toEqual([]);
     expect(minted).toBe(1);
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
   });
 });
 
@@ -423,7 +423,7 @@ describe("the presence check before a plain QR", () => {
     await click("[data-pairing-failed] button");
     await flush();
     expect(host.querySelector("[data-pairing-failed]")).toBeNull();
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
   });
 });
 
@@ -475,7 +475,7 @@ describe("the Mac app's own account", () => {
     expect(minted).toBe(0);
     await click("[data-phone-plain-qr]");
     await flush();
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
     expect(bridge.phoneSignIn).toHaveBeenCalledOnce();
     bridge.phoneSignIn.mockResolvedValue({ outcome: "code", code: "WXYZ-QRST", expiresAt: Date.now() + 5 * 60_000, email: "owner@example.test" });
     await click("[data-phone-include-sign-in]");
@@ -496,7 +496,7 @@ describe("the Mac app's own account", () => {
     const bridge = desktop(true);
     await mount({ remote: false });
     expect(bridge.phoneSignIn).toHaveBeenCalledOnce();
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001&a=WXYZQRST&ae=owner%40example.test&as=preview");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001&a=WXYZQRST&ae=owner%40example.test&as=preview");
     expect(host.querySelector("[data-phone-account-as]")?.textContent).toBe("Logs in as owner@example.test");
     const pairCall = api.mock.calls.find(([path]) => path === "/api/mobile/pairing");
     expect(JSON.parse(String((pairCall?.[1] as { body?: string } | undefined)?.body ?? "{}"))).toMatchObject({
@@ -507,7 +507,7 @@ describe("the Mac app's own account", () => {
   it("an account service that makes no phone codes yet still shows a QR that pairs", async () => {
     desktop(true, { outcome: "unsupported" });
     await mount({ remote: false });
-    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
+    expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://bot.duckhost.top/m/pair#m=offer1&c=ABCDEFGH0001");
   });
 
   it("the Connect your phone dialog: one QR at once that also logs the phone in, for either phone, one Touch ID, Done closes it", async () => {

@@ -42,11 +42,14 @@
                 <data android:scheme="duskbot" />
             </intent-filter>
 
-            <!-- the desktop's and a Duck Cloud's QR codes; verified by https://dusk.bot/.well-known/assetlinks.json -->
+            <!-- the desktop's and a Duck Cloud's QR codes (DuckHost links, plus the old dusk.bot ones) -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="bot.duckhost.top" android:pathPrefix="/m/open" />
+                <data android:scheme="https" android:host="bot.duckhost.top" android:pathPrefix="/m/pair" />
+                <data android:scheme="https" android:host="bot.duckhost.top" android:pathPrefix="/m/signin" />
                 <data android:scheme="https" android:host="dusk.bot" android:pathPrefix="/m/open" />
                 <data android:scheme="https" android:host="dusk.bot" android:pathPrefix="/m/pair" />
                 <data android:scheme="https" android:host="dusk.bot" android:pathPrefix="/m/signin" />

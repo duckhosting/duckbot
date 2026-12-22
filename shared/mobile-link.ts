@@ -423,15 +423,16 @@ export function mobileOpenLink(target: MobileOpenTarget): string {
   return `duskbot://open${query ? `?${query}` : ""}`;
 }
 
-/** The hosts whose `/m/` pages the phone app opens itself (the app's associated domains). */
-export const UNIVERSAL_LINK_HOSTS: readonly string[] = ["dusk.bot"];
+/** The hosts whose `/m/` pages the phone app opens itself (the app's associated domains). Links are made with the first
+ * one (DuckHost's own account host); the old dusk.bot links still parse so QRs already printed keep working. */
+export const UNIVERSAL_LINK_HOSTS: readonly string[] = ["bot.duckhost.top", "dusk.bot"];
 
 /** The account sign-in a signed-in desktop's pairing QR carries beside the pairing: its phone sign-in code (`a=`,
  * shared/account-api.ts PhoneSignInGrant), the account's email (`ae=`) and its service (`as=`). The phone logs in to that
  * account and pairs in one step; apps that predate it pair alone. */
 export type PairSignIn = { code: string; email: string; service?: SignInService };
 
-/** The desktop's one QR: `https://dusk.bot/m/pair#m=...&c=CODE`. With the app, iOS opens it there (the `m` pairs); without
+/** The desktop's one QR: `https://bot.duckhost.top/m/pair#m=...&c=CODE`. With the app, iOS opens it there (the `m` pairs); without
  * it, the site's page sends them to the store and shows the typed code. Both ride after the `#`, which no server sees. */
 export function universalPairLink(deepLink: string, code: string | null, signIn?: { code: string; email: string; serviceOrigin?: string | null } | null): string {
   let query = "";
@@ -468,12 +469,12 @@ export function pairSignIn(link: string): PairSignIn | null {
   return parseMobileLink(app)?.signIn ?? null;
 }
 
-/** A Duck Cloud's QR: `https://dusk.bot/m/signin#c=CODE&email=...`. `c`, a desktop's phone sign-in code
+/** A Duck Cloud's QR: `https://bot.duckhost.top/m/signin#c=CODE&email=...`. `c`, a desktop's phone sign-in code
  * (shared/account-api.ts PhoneSignInGrant), logs the app in; without it the app opens its Duck Cloud sign-in with the email
  * filled in, as an app too old to know `c` does. */
 /** The account service a sign-in link's code belongs to, as the link names it (`s=`): a code from one is unknown to the other. */
 export type SignInService = "production" | "preview";
-const SIGN_IN_SERVICES: Record<string, SignInService> = { "https://dusk.bot": "production", "https://preview.dusk.bot": "preview" };
+const SIGN_IN_SERVICES: Record<string, SignInService> = { "https://bot.duckhost.top": "production", "https://dusk.bot": "production", "https://preview.dusk.bot": "preview" };
 
 /** A Duck Cloud's own address (`o=`): the cloud a QR drawn on it opens once the phone is logged in. */
 const CLOUD_ORIGIN = /^https:\/\/d[0-9a-f]{20}\.dusk\.bot$/;
@@ -502,9 +503,9 @@ export function parseSignInLink(link: string): { email: string; code?: string; s
     ...(service === "production" || service === "preview" ? { service } : {}), ...(CLOUD_ORIGIN.test(cloud) ? { cloud } : {}) };
 }
 
-/** `https://dusk.bot/m/open?...`, `https://dusk.bot/m/pair#...` and `https://dusk.bot/m/signin#...` as the `duskbot://`
- * link each stands for, or null for any other address. A pairing link carries its secret after the `#`, which a browser
- * never sends to the site. */
+/** `https://bot.duckhost.top/m/open?...`, `https://bot.duckhost.top/m/pair#...` and `https://bot.duckhost.top/m/signin#...` (or the
+ * old `https://dusk.bot/m/...` links) as the `duskbot://` link each stands for, or null for any other address. A pairing
+ * link carries its secret after the `#`, which a browser never sends to the site. */
 export function appLinkFromUniversal(link: string): string | null {
   let url: URL;
   try { url = new URL(link.trim()); } catch { return null; }
