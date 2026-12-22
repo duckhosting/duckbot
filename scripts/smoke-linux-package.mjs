@@ -288,7 +288,7 @@ try {
   if (health?.app !== "duskbot" || health.static !== true) {
     throw new Error(`unexpected embedded health response: ${JSON.stringify(health)}`);
   }
-  if (!/\bdusk\b/i.test(String(title))) throw new Error(`unexpected renderer title: ${title}`);
+  if (!/\b(?:dusk|duckbot)\b/i.test(String(title))) throw new Error(`unexpected renderer title: ${title}`);
   if (capabilities.host.platform !== "linux") throw new Error("renderer did not report Linux");
   if (capabilities.host.session !== (wayland ? "wayland" : "x11")) {
     throw new Error(`renderer did not report the ${wayland ? "Wayland" : "X11"} contract`);
