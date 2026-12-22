@@ -113,6 +113,12 @@ install_browser_apparmor_profile() {
   fi
   if [ "$TEST_MODE" -eq 0 ]; then chown root:root -- "$profile"; fi
   chmod 0644 -- "$profile"
+  # A container has no AppArmor securityfs to load policy into, and the
+  # host's user-namespace restriction sysctl does not describe this install.
+  # Stage the profile above but do not try to load it inside Docker/Podman.
+  if [ "$TEST_MODE" -eq 0 ] && { [ -f /.dockerenv ] || [ -f /run/.containerenv ]; }; then
+    return 0
+  fi
   restricted=0
   if [ -f "$USERNS_RESTRICTION" ]; then
     # dash's read builtin reads one byte at a time. Numeric procfs sysctls

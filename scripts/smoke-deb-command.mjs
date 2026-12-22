@@ -6,8 +6,7 @@
 //
 // Needs a container runtime.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { existsSync } from "node:fs";
 import path from "node:path";
 
 import { packageInstallCommand } from "../electron/package-install-command.mjs";
@@ -30,22 +29,11 @@ const staged = "/root/pending dir/o'brien/DuckBot.deb";
 const command = packageInstallCommand("deb", staged);
 console.log(`[smoke-deb-command] command under test:\n    ${command}\n`);
 
-// A container sees the host kernel's unprivileged-user-namespace restriction
-// (1 on Ubuntu 24.04 CI runners) but has no AppArmor securityfs and cannot
-// load policy, so the package's fail-closed post-install hook rejects the
-// install inside Docker. Present an unrestricted host value to the throwaway
-// container so the handed-over install command is what is under test; the
-// real AppArmor policy load is exercised on the runner by
-// scripts/smoke-deb-upgrade.mjs.
-const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
+// A container has no AppArmor securityfs to load policy into, so the
+// package's post-install hook stages the browser policy but skips loading it
+// inside Docker/Podman (see build/linux-after-install.sh). The real policy load
+// is exercised on the runner by scripts/smoke-deb-upgrade.mjs.
 const containerArgs = ["run", "--rm", "-v", `${deb}:/tmp/package.deb:ro`];
-if (existsSync(USERNS_RESTRICTION)) {
-  const directory = mkdtempSync(path.join(os.tmpdir(), "dusk-deb-command-"));
-  const unrestricted = path.join(directory, "apparmor_restrict_unprivileged_userns");
-  writeFileSync(unrestricted, "0\n");
-  process.on("exit", () => rmSync(directory, { recursive: true, force: true }));
-  containerArgs.push("--mount", `type=bind,src=${unrestricted},dst=${USERNS_RESTRICTION},readonly`);
-}
 containerArgs.push("-e", "DEBIAN_FRONTEND=noninteractive", IMAGE, "/bin/bash", "-c");
 
 // apt prints megabytes for the dependency set; GitHub keeps only the head of
