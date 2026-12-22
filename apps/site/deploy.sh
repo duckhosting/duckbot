@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # deploy the dusk.bot site server with the deploy CLI. safe to rerun; a rerun is also how
 # install.sh gets refreshed. dusk.bot itself is the account service (deploy/account/deploy.sh production in the
-# Dusk Bot repo), which proxies every non-account path to this app on 127.0.0.1:3103; app., dev. and www. are its
+# DuckBot repo), which proxies every non-account path to this app on 127.0.0.1:3103; app., dev. and www. are its
 # aliases and redirect. preview.dusk.bot (deploy/account/deploy.sh preview) proxies to dusk-preview the same way.
 #   apps/site/deploy.sh landing    # dusk-landing, reached through dusk.bot
 #   apps/site/deploy.sh preview    # dusk-preview, reached through preview.dusk.bot: the full site, never indexed
@@ -11,9 +11,9 @@
 # keeps only the waitlist at /, its files, the privacy, terms and cookies pages (sign-in links to them), help and
 # account deletion (the app stores link to them), the download page (unlisted, handed to invited people), the license
 # page (the LICENSE notice links to it) and the own server guide (the installer prints its address), and the server sends every other page to / (DUSK_HOME_ONLY). at launch deploy it with DUSK_WAITLIST_HOME=0 for the full site.
-# DUSK_REPO is the Dusk Bot checkout (pages read docs/legal there); INSTALLER overrides where install.sh comes from.
+# DUSK_REPO is the DuckBot checkout (pages read docs/legal there); INSTALLER overrides where install.sh comes from.
 # the landing app's env (mongodb + brevo for the waitlist, names in .env.example) is built from the [landing] part of
-# ~/.config/duskbot/dusk.env by deploy/env.mjs in the Dusk Bot repo; LANDING_ENV sends a ready env file instead. with
+# ~/.config/duskbot/dusk.env by deploy/env.mjs in the DuckBot repo; LANDING_ENV sends a ready env file instead. with
 # neither, the env already on the server stays. the preview app keeps the env already on the server.
 set -euo pipefail
 
@@ -44,7 +44,7 @@ ran=0
 for row in "${SITES[@]}"; do
   read -r which name domain waitlist useenv <<<"$row"
   [ "$WHICH" = all ] || [ "$WHICH" = "$which" ] || continue
-  # the pages and the legal drafts (docs/legal in the Dusk Bot repo) become the site's html
+  # the pages and the legal drafts (docs/legal in the DuckBot repo) become the site's html
   [ "$waitlist" = 1 ] && RESTORE=1
   DUSK_WAITLIST_HOME="$waitlist" node "$HERE/build-pages.mjs" "$DUSK_REPO"
   # no deploy with a link, picture or anchor that leads nowhere

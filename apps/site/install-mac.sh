@@ -1,17 +1,17 @@
 #!/bin/sh
-# installs the latest dusk bot on a mac: curl -fsSL https://dusk.bot/install-mac | sh
+# installs the latest DuckBot on a mac: curl -fsSL https://dusk.bot/install-mac | sh
 # downloads this mac's build of the newest release, checks it against the release's SHA256SUMS (which latest.json
-# vouches for), puts Dusk Bot.app in /Applications (or ~/Applications when that is not writable) and opens it.
+# vouches for), puts DuckBot.app in /Applications (or ~/Applications when that is not writable) and opens it.
 # until the app is notarized this is the way in without the "open anyway" step: a file curl downloads carries no
 # quarantine flag, so macos does not stop it. DUSK_SITE overrides where the release is read from.
 set -eu
 
 SITE="${DUSK_SITE:-https://dusk.bot}"
 DOWNLOADS="https://github.com/duckhosting/duskbot-releases/releases/download"
-APP="Dusk Bot.app"
+APP="DuckBot.app"
 
 say() { printf '%s\n' "$*"; }
-fail() { printf 'dusk bot: %s\n' "$*" >&2; exit 1; }
+fail() { printf 'DuckBot: %s\n' "$*" >&2; exit 1; }
 
 [ "$(uname -s)" = Darwin ] || fail "this installer is for a mac. other systems: $SITE/download"
 # an intel shell under rosetta still gets the apple silicon build on an m-series mac
@@ -32,7 +32,7 @@ file="DuskBot-$version-$arch.zip"
 sum=$(awk -v f="$file" '$2 == f { print $1 }' "$work/SHA256SUMS")
 [ -n "$sum" ] || fail "release $version has no $file"
 
-say "Downloading dusk bot $version ($arch)"
+say "Downloading DuckBot $version ($arch)"
 curl -fL --proto '=https' --progress-bar "$DOWNLOADS/v$version/$file" -o "$work/$file" || fail "the download stopped; run the line again"
 [ "$(shasum -a 256 "$work/$file" | cut -d ' ' -f 1)" = "$sum" ] || fail "the download does not match its checksum; nothing was installed"
 
@@ -42,11 +42,11 @@ codesign --verify --deep --strict "$work/app/$APP" 2>/dev/null || fail "the app'
 
 dest=/Applications
 [ -w "$dest" ] || { dest="$HOME/Applications"; mkdir -p "$dest"; }
-if pgrep -xq "Dusk Bot"; then
-  say "Closing dusk bot to update it"
-  osascript -e 'quit app "Dusk Bot"' >/dev/null 2>&1 || true
-  i=0; while pgrep -xq "Dusk Bot" && [ $i -lt 20 ]; do sleep 1; i=$((i + 1)); done
-  pgrep -xq "Dusk Bot" && fail "dusk bot is still open; quit it and run the line again"
+if pgrep -xq "DuckBot"; then
+  say "Closing DuckBot to update it"
+  osascript -e 'quit app "DuckBot"' >/dev/null 2>&1 || true
+  i=0; while pgrep -xq "DuckBot" && [ $i -lt 20 ]; do sleep 1; i=$((i + 1)); done
+  pgrep -xq "DuckBot" && fail "DuckBot is still open; quit it and run the line again"
 fi
 rm -rf "$dest/$APP.old"
 [ -e "$dest/$APP" ] && mv "$dest/$APP" "$dest/$APP.old"
@@ -57,5 +57,5 @@ fi
 rm -rf "$dest/$APP.old"
 xattr -dr com.apple.quarantine "$dest/$APP" 2>/dev/null || true
 
-say "Installed dusk bot $version in $dest. Opening it."
+say "Installed DuckBot $version in $dest. Opening it."
 open "$dest/$APP"

@@ -13,9 +13,9 @@
 #   APPLE_TEAM_ID                     the 10 character team id
 #   APPLE_DISTRIBUTION_KEY_PATH       default ~/.config/duskbot/apple/apple-distribution.key (PEM private key)
 #   APPLE_DISTRIBUTION_CERT_PATH      default ~/.config/duskbot/apple/apple-distribution.cer (DER, from Apple)
-#   APPLE_APPSTORE_PROFILE_PATH       default ~/.config/duskbot/apple/dusk-bot-app-store.mobileprovision
-#   APPLE_NOTIFICATION_PROFILE_PATH   default ~/.config/duskbot/apple/dusk-bot-notifications-app-store.mobileprovision
-#   APPLE_SHARE_PROFILE_PATH          default ~/.config/duskbot/apple/dusk-bot-share-app-store.mobileprovision
+#   APPLE_APPSTORE_PROFILE_PATH       default ~/.config/duskbot/apple/DuckBot-app-store.mobileprovision
+#   APPLE_NOTIFICATION_PROFILE_PATH   default ~/.config/duskbot/apple/DuckBot-notifications-app-store.mobileprovision
+#   APPLE_SHARE_PROFILE_PATH          default ~/.config/duskbot/apple/DuckBot-share-app-store.mobileprovision
 #   APPLE_API_KEY_ID, APPLE_API_ISSUER, APPLE_API_KEY_PATH   the App Store Connect API key, for --upload
 # The build number is DUSK_IOS_BUILD_NUMBER, default a UTC timestamp (every upload needs a higher one).
 set -euo pipefail
@@ -36,10 +36,10 @@ dusk_env_load APPLE_TEAM_ID APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_API_KEY_PATH
   APPLE_DISTRIBUTION_KEY_PATH APPLE_DISTRIBUTION_CERT_PATH APPLE_APPSTORE_PROFILE_PATH
 key_file="${APPLE_DISTRIBUTION_KEY_PATH:-$apple/apple-distribution.key}"
 cer_file="${APPLE_DISTRIBUTION_CERT_PATH:-$apple/apple-distribution.cer}"
-profile_file="${APPLE_APPSTORE_PROFILE_PATH:-$apple/dusk-bot-app-store.mobileprovision}"
-widget_profile_file="${APPLE_WIDGET_PROFILE_PATH:-$apple/dusk-bot-activity-app-store.mobileprovision}"
-notification_profile_file="${APPLE_NOTIFICATION_PROFILE_PATH:-$apple/dusk-bot-notifications-app-store.mobileprovision}"
-share_profile_file="${APPLE_SHARE_PROFILE_PATH:-$apple/dusk-bot-share-app-store.mobileprovision}"
+profile_file="${APPLE_APPSTORE_PROFILE_PATH:-$apple/DuckBot-app-store.mobileprovision}"
+widget_profile_file="${APPLE_WIDGET_PROFILE_PATH:-$apple/DuckBot-activity-app-store.mobileprovision}"
+notification_profile_file="${APPLE_NOTIFICATION_PROFILE_PATH:-$apple/DuckBot-notifications-app-store.mobileprovision}"
+share_profile_file="${APPLE_SHARE_PROFILE_PATH:-$apple/DuckBot-share-app-store.mobileprovision}"
 
 problems=()
 [ -n "${APPLE_TEAM_ID:-}" ] || problems+=("APPLE_TEAM_ID is not set (developer.apple.com, Account, Membership details, Team ID)")
@@ -81,7 +81,7 @@ echo "== cap sync ios"
 (cd "$mobile" && npx cap sync ios)
 
 mkdir -p "$out"
-archive="$out/dusk-bot.xcarchive"
+archive="$out/DuckBot.xcarchive"
 rm -rf "$archive"
 echo "== archive (build $build_number)"
 if [ "$mode" = unsigned ]; then
